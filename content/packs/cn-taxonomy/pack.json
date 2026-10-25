@@ -1,0 +1,38 @@
+{
+  "id": "cn-taxonomy",
+  "name": "中小学知识图谱（人教版对齐）",
+  "version": "ddea0bfd0dbe",
+  "subjects": [
+    {
+      "id": "math",
+      "name": "数学"
+    },
+    {
+      "id": "english",
+      "name": "英语"
+    },
+    {
+      "id": "chinese",
+      "name": "语文"
+    },
+    {
+      "id": "physics",
+      "name": "物理"
+    }
+  ],
+  "license": {
+    "spdx": "CC-BY-NC-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "commercial": false,
+    "commercial_grant": null,
+    "attribution": "知识图谱与题库来自 xiaoyang111222/cn-math-taxonomy（CC BY-NC 4.0），已转换为 LernSelf 内容包格式。AI 生成初稿，未经教师审核。",
+    "source": "https://github.com/xiaoyang111222/cn-math-taxonomy",
+    "source_commit": "ddea0bfd0dbe7bf728e9ea1a6baf866fe5f736f9"
+  },
+  "review_status": "ai-draft",
+  "counts": {
+    "topics": 2222,
+    "edges": 3453,
+    "questions": 9035
+  }
+}

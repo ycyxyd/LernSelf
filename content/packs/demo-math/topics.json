@@ -1,0 +1,226 @@
+[
+ {
+  "id": "demo_m01",
+  "subject": "math",
+  "name": "20以内数的认识",
+  "grade": 1,
+  "term": "上",
+  "unit": "一年级上册 数一数",
+  "domain": "数与代数",
+  "kind": "conceptual",
+  "summary": "能数出 20 以内物体的个数，知道 11 到 20 是 1 个十和几个一，会比较大小。",
+  "goals": [
+   "能顺着数、倒着数到 20",
+   "知道 1 个十和几个一组成的数"
+  ],
+  "order": 0
+ },
+ {
+  "id": "demo_m02",
+  "subject": "math",
+  "name": "10以内加法",
+  "grade": 1,
+  "term": "上",
+  "unit": "一年级上册 加一加",
+  "domain": "数与代数",
+  "kind": "procedural",
+  "summary": "把两部分合起来求一共有多少，用加法。",
+  "goals": [
+   "能口算 10 以内的加法",
+   "能看图列出加法算式"
+  ],
+  "order": 1
+ },
+ {
+  "id": "demo_m03",
+  "subject": "math",
+  "name": "10以内减法",
+  "grade": 1,
+  "term": "上",
+  "unit": "一年级上册 减一减",
+  "domain": "数与代数",
+  "kind": "procedural",
+  "summary": "从一个数里去掉一部分求还剩多少，用减法。",
+  "goals": [
+   "能口算 10 以内的减法",
+   "知道加减法的关系"
+  ],
+  "order": 2
+ },
+ {
+  "id": "demo_m04",
+  "subject": "math",
+  "name": "20以内进位加法",
+  "grade": 1,
+  "term": "上",
+  "unit": "一年级上册 凑十",
+  "domain": "数与代数",
+  "kind": "procedural",
+  "summary": "用「凑十法」：先把一个数凑成 10，再加剩下的。",
+  "goals": [
+   "会用凑十法算 9 加几、8 加几",
+   "能口算 20 以内进位加法"
+  ],
+  "order": 3
+ },
+ {
+  "id": "demo_m05",
+  "subject": "math",
+  "name": "20以内退位减法",
+  "grade": 1,
+  "term": "下",
+  "unit": "一年级下册 破十",
+  "domain": "数与代数",
+  "kind": "procedural",
+  "summary": "用「破十法」：先用 10 减，再把结果和个位上的数合起来。",
+  "goals": [
+   "会用破十法算十几减 9、减 8",
+   "能口算 20 以内退位减法"
+  ],
+  "order": 4
+ },
+ {
+  "id": "demo_m06",
+  "subject": "math",
+  "name": "100以内数的认识",
+  "grade": 1,
+  "term": "下",
+  "unit": "一年级下册 认识大数",
+  "domain": "数与代数",
+  "kind": "conceptual",
+  "summary": "10 个一是 1 个十，10 个十是 1 个百。两位数左边是十位，右边是个位。",
+  "goals": [
+   "能说出两位数里有几个十和几个一",
+   "会比较 100 以内数的大小"
+  ],
+  "order": 5
+ },
+ {
+  "id": "demo_m07",
+  "subject": "math",
+  "name": "两位数加减一位数和整十数",
+  "grade": 1,
+  "term": "下",
+  "unit": "一年级下册 口算",
+  "domain": "数与代数",
+  "kind": "procedural",
+  "summary": "相同数位上的数相加减：个位和个位算，十位和十位算。",
+  "goals": [
+   "会算不进位、不退位的两位数加减",
+   "能解决简单的求和、求剩余问题"
+  ],
+  "order": 6
+ },
+ {
+  "id": "demo_m08",
+  "subject": "math",
+  "name": "100以内进位加和退位减",
+  "grade": 2,
+  "term": "上",
+  "unit": "二年级上册 笔算",
+  "domain": "数与代数",
+  "kind": "procedural",
+  "summary": "个位满十向十位进 1；个位不够减从十位退 1 当 10。",
+  "goals": [
+   "会列竖式计算进位加法",
+   "会列竖式计算退位减法"
+  ],
+  "order": 7
+ },
+ {
+  "id": "demo_m09",
+  "subject": "math",
+  "name": "乘法的初步认识",
+  "grade": 2,
+  "term": "上",
+  "unit": "二年级上册 几个几",
+  "domain": "数与代数",
+  "kind": "conceptual",
+  "summary": "几个相同的数连加，可以用乘法表示，写成「每份数 × 份数」。",
+  "goals": [
+   "能把相同加数的加法改写成乘法",
+   "知道乘法算式各部分的意思"
+  ],
+  "order": 8
+ },
+ {
+  "id": "demo_m10",
+  "subject": "math",
+  "name": "表内乘法",
+  "grade": 2,
+  "term": "上",
+  "unit": "二年级上册 乘法口诀",
+  "domain": "数与代数",
+  "kind": "procedural",
+  "summary": "熟记 1 到 9 的乘法口诀，用口诀快速算乘法。",
+  "goals": [
+   "能背出乘法口诀",
+   "能用口诀解决「每份几个，有几份」的问题"
+  ],
+  "order": 9
+ },
+ {
+  "id": "demo_m11",
+  "subject": "math",
+  "name": "除法的初步认识",
+  "grade": 2,
+  "term": "下",
+  "unit": "二年级下册 平均分",
+  "domain": "数与代数",
+  "kind": "conceptual",
+  "summary": "每份分得同样多叫平均分。把一些东西平均分，用除法计算。",
+  "goals": [
+   "知道什么是平均分",
+   "会用除法表示平均分的过程"
+  ],
+  "order": 10
+ },
+ {
+  "id": "demo_m12",
+  "subject": "math",
+  "name": "用乘法口诀求商",
+  "grade": 2,
+  "term": "下",
+  "unit": "二年级下册 求商",
+  "domain": "数与代数",
+  "kind": "procedural",
+  "summary": "算除法时想乘法口诀：几乘几等于被除数，商就是另一个数。",
+  "goals": [
+   "能用口诀算表内除法",
+   "能解决「每份几个，能分几份」的问题"
+  ],
+  "order": 11
+ },
+ {
+  "id": "demo_m13",
+  "subject": "math",
+  "name": "分数的初步认识",
+  "grade": 3,
+  "term": "上",
+  "unit": "三年级上册 认识分数",
+  "domain": "数与代数",
+  "kind": "conceptual",
+  "summary": "把一个整体平均分成几份，其中的一份就是它的几分之一。",
+  "goals": [
+   "能读写简单的分数",
+   "会比较分子相同的分数大小"
+  ],
+  "order": 12
+ },
+ {
+  "id": "demo_m14",
+  "subject": "math",
+  "name": "同分母分数加减法",
+  "grade": 3,
+  "term": "上",
+  "unit": "三年级上册 分数的简单计算",
+  "domain": "数与代数",
+  "kind": "procedural",
+  "summary": "分母相同的分数相加减，分母不变，分子相加减。",
+  "goals": [
+   "会算同分母分数加减法",
+   "知道 1 可以看成分母和分子相同的分数"
+  ],
+  "order": 13
+ }
+]

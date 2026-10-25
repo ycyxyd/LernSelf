@@ -1,0 +1,122 @@
+[
+ {
+  "from": "demo_m01",
+  "to": "demo_m02",
+  "strength": "hard"
+ },
+ {
+  "from": "demo_m01",
+  "to": "demo_m03",
+  "strength": "hard"
+ },
+ {
+  "from": "demo_m02",
+  "to": "demo_m03",
+  "strength": "soft"
+ },
+ {
+  "from": "demo_m02",
+  "to": "demo_m04",
+  "strength": "hard"
+ },
+ {
+  "from": "demo_m03",
+  "to": "demo_m05",
+  "strength": "hard"
+ },
+ {
+  "from": "demo_m04",
+  "to": "demo_m05",
+  "strength": "soft"
+ },
+ {
+  "from": "demo_m01",
+  "to": "demo_m06",
+  "strength": "hard"
+ },
+ {
+  "from": "demo_m06",
+  "to": "demo_m07",
+  "strength": "hard"
+ },
+ {
+  "from": "demo_m02",
+  "to": "demo_m07",
+  "strength": "hard"
+ },
+ {
+  "from": "demo_m03",
+  "to": "demo_m07",
+  "strength": "hard"
+ },
+ {
+  "from": "demo_m07",
+  "to": "demo_m08",
+  "strength": "hard"
+ },
+ {
+  "from": "demo_m04",
+  "to": "demo_m08",
+  "strength": "hard"
+ },
+ {
+  "from": "demo_m05",
+  "to": "demo_m08",
+  "strength": "hard"
+ },
+ {
+  "from": "demo_m02",
+  "to": "demo_m09",
+  "strength": "hard"
+ },
+ {
+  "from": "demo_m08",
+  "to": "demo_m09",
+  "strength": "soft"
+ },
+ {
+  "from": "demo_m09",
+  "to": "demo_m10",
+  "strength": "hard"
+ },
+ {
+  "from": "demo_m09",
+  "to": "demo_m11",
+  "strength": "hard"
+ },
+ {
+  "from": "demo_m03",
+  "to": "demo_m11",
+  "strength": "soft"
+ },
+ {
+  "from": "demo_m10",
+  "to": "demo_m12",
+  "strength": "hard"
+ },
+ {
+  "from": "demo_m11",
+  "to": "demo_m12",
+  "strength": "hard"
+ },
+ {
+  "from": "demo_m11",
+  "to": "demo_m13",
+  "strength": "hard"
+ },
+ {
+  "from": "demo_m13",
+  "to": "demo_m14",
+  "strength": "hard"
+ },
+ {
+  "from": "demo_m02",
+  "to": "demo_m14",
+  "strength": "soft"
+ },
+ {
+  "from": "demo_m03",
+  "to": "demo_m14",
+  "strength": "soft"
+ }
+]

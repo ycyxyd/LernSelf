@@ -1,0 +1,73 @@
+"""运行配置，全部来自环境变量。"""
+from __future__ import annotations
+
+import os
+import secrets
+from dataclasses import dataclass, field
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def _bool(name: str, default: bool = False) -> bool:
+    raw = os.environ.get(name)
+    if raw is None:
+        return default
+    return raw.strip().lower() in {"1", "true", "yes", "on"}
+
+
+def _list(name: str, default: str) -> list[str]:
+    return [x.strip() for x in os.environ.get(name, default).split(",") if x.strip()]
+
+
+@dataclass
+class Settings:
+    data_dir: Path = field(default_factory=lambda: Path(os.environ.get("LERNSELF_DATA_DIR", ROOT / "server" / "data")))
+    packs_dir: Path = field(default_factory=lambda: Path(os.environ.get("LERNSELF_PACKS_DIR", ROOT / "content" / "packs")))
+    # 商用模式：只加载 license.commercial=true 的内容包
+    commercial: bool = field(default_factory=lambda: _bool("LERNSELF_COMMERCIAL"))
+    secret: str = field(default_factory=lambda: os.environ.get("LERNSELF_SECRET", ""))
+    cors_origins: list[str] = field(default_factory=lambda: _list(
+        "LERNSELF_CORS",
+        "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8080,capacitor://localhost,https://localhost,http://localhost",
+    ))
+    # offline | openai | deeptutor
+    tutor_backend: str = field(default_factory=lambda: os.environ.get("TUTOR_BACKEND", "offline"))
+    tutor_daily_limit: int = field(default_factory=lambda: int(os.environ.get("TUTOR_DAILY_LIMIT", "60")))
+    llm_base_url: str = field(default_factory=lambda: os.environ.get("LLM_BASE_URL", "https://api.openai.com/v1"))
+    llm_api_key: str = field(default_factory=lambda: os.environ.get("LLM_API_KEY", ""))
+    llm_model: str = field(default_factory=lambda: os.environ.get("LLM_MODEL", "gpt-4o-mini"))
+    deeptutor_url: str = field(default_factory=lambda: os.environ.get("DEEPTUTOR_URL", "http://localhost:8001"))
+    deeptutor_token: str = field(default_factory=lambda: os.environ.get("DEEPTUTOR_TOKEN", ""))
+    deeptutor_username: str = field(default_factory=lambda: os.environ.get("DEEPTUTOR_USERNAME", ""))
+    deeptutor_password: str = field(default_factory=lambda: os.environ.get("DEEPTUTOR_PASSWORD", ""))
+    # DeepTutor（MCP）和外部工具读课程图谱用的密钥（/mcp 和 /api/curriculum/*）。留空则这些接口关闭
+    curriculum_api_key: str = field(default_factory=lambda: os.environ.get("LERNSELF_CURRICULUM_KEY", ""))
+    # 孩子说出求助信号时给的热线。默认是德国的 Nummer gegen Kummer（儿童和青少年热线，免费）
+    helpline: str = field(default_factory=lambda: os.environ.get(
+        "TUTOR_HELPLINE", "116 111（德国儿童与青少年热线 Nummer gegen Kummer，免费）"))
+    # AI 对话记录保留天数，到期自动删除
+    tutor_log_days: int = field(default_factory=lambda: int(os.environ.get("TUTOR_LOG_DAYS", "90")))
+    # 运营方信息，显示在隐私说明和 Impressum 页面
+    operator: dict = field(default_factory=lambda: {
+        "name": os.environ.get("OPERATOR_NAME", ""),
+        "address": os.environ.get("OPERATOR_ADDRESS", ""),
+        "email": os.environ.get("OPERATOR_EMAIL", ""),
+    })
+
+    def __post_init__(self) -> None:
+        self.data_dir = Path(self.data_dir)
+        self.packs_dir = Path(self.packs_dir)
+        self.data_dir.mkdir(parents=True, exist_ok=True)
+        if not self.secret:
+            key_file = self.data_dir / ".secret"
+            if key_file.exists():
+                self.secret = key_file.read_text().strip()
+            else:
+                self.secret = secrets.token_urlsafe(48)
+                key_file.write_text(self.secret)
+                key_file.chmod(0o600)
+
+    @property
+    def db_path(self) -> Path:
+        return self.data_dir / "lernself.sqlite3"

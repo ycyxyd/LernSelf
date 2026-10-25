@@ -1,0 +1,285 @@
+"""SQLite 持久化：家庭账号、孩子档案、掌握度、作答记录、诊断会话、AI 对话记录。
+
+数据最小化：孩子只存昵称、头像编号和年级，不存真实姓名、学校、生日。
+"""
+from __future__ import annotations
+
+import json
+import sqlite3
+import threading
+import time
+import uuid
+from pathlib import Path
+from typing import Any, Iterable, Optional
+
+from .mastery import TopicState
+
+SCHEMA = """
+PRAGMA journal_mode=WAL;
+PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS families (
+    id TEXT PRIMARY KEY,
+    email TEXT UNIQUE NOT NULL,
+    pw_hash TEXT NOT NULL,
+    pin_hash TEXT,
+    consent_at REAL NOT NULL,
+    created_at REAL NOT NULL,
+    settings TEXT NOT NULL DEFAULT '{}'
+);
+CREATE TABLE IF NOT EXISTS children (
+    id TEXT PRIMARY KEY,
+    family_id TEXT NOT NULL REFERENCES families(id) ON DELETE CASCADE,
+    nickname TEXT NOT NULL,
+    avatar INTEGER NOT NULL DEFAULT 0,
+    grade INTEGER NOT NULL,
+    created_at REAL NOT NULL,
+    settings TEXT NOT NULL DEFAULT '{}'
+);
+CREATE TABLE IF NOT EXISTS mastery (
+    child_id TEXT NOT NULL REFERENCES children(id) ON DELETE CASCADE,
+    topic_id TEXT NOT NULL,
+    p REAL NOT NULL,
+    attempts INTEGER NOT NULL DEFAULT 0,
+    correct INTEGER NOT NULL DEFAULT 0,
+    last_at REAL NOT NULL DEFAULT 0,
+    review_step INTEGER NOT NULL DEFAULT -1,
+    next_review REAL NOT NULL DEFAULT 0,
+    source TEXT NOT NULL DEFAULT 'practice',
+    PRIMARY KEY (child_id, topic_id)
+);
+CREATE TABLE IF NOT EXISTS attempts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    child_id TEXT NOT NULL REFERENCES children(id) ON DELETE CASCADE,
+    question_id TEXT NOT NULL,
+    topic_id TEXT NOT NULL,
+    correct INTEGER,
+    answer TEXT NOT NULL DEFAULT '',
+    context TEXT NOT NULL,
+    created_at REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS attempts_child ON attempts(child_id, created_at);
+CREATE TABLE IF NOT EXISTS diagnoses (
+    id TEXT PRIMARY KEY,
+    child_id TEXT NOT NULL REFERENCES children(id) ON DELETE CASCADE,
+    subject TEXT NOT NULL,
+    title TEXT NOT NULL,
+    state TEXT NOT NULL,
+    done INTEGER NOT NULL DEFAULT 0,
+    created_at REAL NOT NULL,
+    updated_at REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS diagnoses_child ON diagnoses(child_id, created_at);
+CREATE TABLE IF NOT EXISTS tutor_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    child_id TEXT NOT NULL REFERENCES children(id) ON DELETE CASCADE,
+    topic_id TEXT,
+    role TEXT NOT NULL,
+    content TEXT NOT NULL,
+    flagged INTEGER NOT NULL DEFAULT 0,
+    created_at REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS tutor_child ON tutor_log(child_id, created_at);
+"""
+
+
+def _now() -> float:
+    return time.time()
+
+
+class Store:
+    def __init__(self, path: Path) -> None:
+        self.path = Path(path)
+        self._lock = threading.RLock()
+        self.db = sqlite3.connect(str(self.path), check_same_thread=False)
+        self.db.row_factory = sqlite3.Row
+        self.db.executescript(SCHEMA)
+
+    def close(self) -> None:
+        self.db.close()
+
+    def _exec(self, sql: str, args: Iterable[Any] = ()) -> sqlite3.Cursor:
+        with self._lock:
+            cur = self.db.execute(sql, tuple(args))
+            self.db.commit()
+            return cur
+
+    def _one(self, sql: str, args: Iterable[Any] = ()) -> Optional[sqlite3.Row]:
+        with self._lock:
+            return self.db.execute(sql, tuple(args)).fetchone()
+
+    def _all(self, sql: str, args: Iterable[Any] = ()) -> list[sqlite3.Row]:
+        with self._lock:
+            return self.db.execute(sql, tuple(args)).fetchall()
+
+    # ------------------------------------------------------------------ 家庭
+    def create_family(self, email: str, pw_hash: str) -> str:
+        fid = uuid.uuid4().hex
+        self._exec("INSERT INTO families (id, email, pw_hash, consent_at, created_at) VALUES (?,?,?,?,?)",
+                   (fid, email.lower().strip(), pw_hash, _now(), _now()))
+        return fid
+
+    def family_by_email(self, email: str) -> Optional[sqlite3.Row]:
+        return self._one("SELECT * FROM families WHERE email=?", (email.lower().strip(),))
+
+    def family(self, fid: str) -> Optional[sqlite3.Row]:
+        return self._one("SELECT * FROM families WHERE id=?", (fid,))
+
+    def set_pin(self, fid: str, pin_hash: str) -> None:
+        self._exec("UPDATE families SET pin_hash=? WHERE id=?", (pin_hash, fid))
+
+    def family_settings(self, fid: str) -> dict[str, Any]:
+        row = self.family(fid)
+        return json.loads(row["settings"]) if row else {}
+
+    def update_family_settings(self, fid: str, patch: dict[str, Any]) -> dict[str, Any]:
+        cur = self.family_settings(fid)
+        cur.update(patch)
+        self._exec("UPDATE families SET settings=? WHERE id=?", (json.dumps(cur, ensure_ascii=False), fid))
+        return cur
+
+    def delete_family(self, fid: str) -> None:
+        self._exec("DELETE FROM families WHERE id=?", (fid,))
+
+    # ------------------------------------------------------------------ 孩子
+    def add_child(self, fid: str, nickname: str, avatar: int, grade: int, settings: dict[str, Any]) -> str:
+        cid = uuid.uuid4().hex
+        self._exec("INSERT INTO children (id, family_id, nickname, avatar, grade, created_at, settings) "
+                   "VALUES (?,?,?,?,?,?,?)",
+                   (cid, fid, nickname, avatar, grade, _now(), json.dumps(settings, ensure_ascii=False)))
+        return cid
+
+    def children(self, fid: str) -> list[dict[str, Any]]:
+        return [self._child_dict(r) for r in
+                self._all("SELECT * FROM children WHERE family_id=? ORDER BY created_at", (fid,))]
+
+    def child(self, cid: str) -> Optional[dict[str, Any]]:
+        r = self._one("SELECT * FROM children WHERE id=?", (cid,))
+        return self._child_dict(r) if r else None
+
+    def update_child(self, cid: str, **fields: Any) -> None:
+        allowed = {"nickname", "avatar", "grade"}
+        sets = {k: v for k, v in fields.items() if k in allowed and v is not None}
+        if "settings" in fields and fields["settings"] is not None:
+            cur = (self.child(cid) or {}).get("settings", {})
+            cur.update(fields["settings"])
+            sets["settings"] = json.dumps(cur, ensure_ascii=False)
+        if not sets:
+            return
+        cols = ", ".join(f"{k}=?" for k in sets)
+        self._exec(f"UPDATE children SET {cols} WHERE id=?", (*sets.values(), cid))
+
+    def delete_child(self, cid: str) -> None:
+        self._exec("DELETE FROM children WHERE id=?", (cid,))
+
+    @staticmethod
+    def _child_dict(r: sqlite3.Row) -> dict[str, Any]:
+        return {"id": r["id"], "familyId": r["family_id"], "nickname": r["nickname"], "avatar": r["avatar"],
+                "grade": r["grade"], "createdAt": r["created_at"], "settings": json.loads(r["settings"])}
+
+    # ------------------------------------------------------------------ 掌握度
+    def states(self, cid: str, topic_ids: Optional[Iterable[str]] = None) -> dict[str, TopicState]:
+        rows = self._all("SELECT * FROM mastery WHERE child_id=?", (cid,))
+        wanted = set(topic_ids) if topic_ids is not None else None
+        out = {}
+        for r in rows:
+            if wanted is not None and r["topic_id"] not in wanted:
+                continue
+            out[r["topic_id"]] = TopicState(topic=r["topic_id"], p=r["p"], attempts=r["attempts"],
+                                            correct=r["correct"], last_at=r["last_at"],
+                                            review_step=r["review_step"], next_review=r["next_review"],
+                                            source=r["source"])
+        return out
+
+    def save_state(self, cid: str, s: TopicState) -> None:
+        self._exec(
+            "INSERT INTO mastery (child_id, topic_id, p, attempts, correct, last_at, review_step, next_review, source) "
+            "VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT(child_id, topic_id) DO UPDATE SET "
+            "p=excluded.p, attempts=excluded.attempts, correct=excluded.correct, last_at=excluded.last_at, "
+            "review_step=excluded.review_step, next_review=excluded.next_review, source=excluded.source",
+            (cid, s.topic, s.p, s.attempts, s.correct, s.last_at, s.review_step, s.next_review, s.source))
+
+    def log_attempt(self, cid: str, qid: str, tid: str, correct: Optional[bool], answer: str, context: str) -> None:
+        self._exec("INSERT INTO attempts (child_id, question_id, topic_id, correct, answer, context, created_at) "
+                   "VALUES (?,?,?,?,?,?,?)",
+                   (cid, qid, tid, None if correct is None else int(correct), answer[:500], context, _now()))
+
+    def recent_questions(self, cid: str, tid: str, limit: int = 6) -> set[str]:
+        rows = self._all("SELECT question_id FROM attempts WHERE child_id=? AND topic_id=? "
+                         "ORDER BY id DESC LIMIT ?", (cid, tid, limit))
+        return {r["question_id"] for r in rows}
+
+    def attempts(self, cid: str, since: float = 0, limit: int = 500) -> list[dict[str, Any]]:
+        rows = self._all("SELECT * FROM attempts WHERE child_id=? AND created_at>=? ORDER BY id DESC LIMIT ?",
+                         (cid, since, limit))
+        return [dict(r) for r in rows]
+
+    def active_days(self, cid: str, days: int = 60) -> list[str]:
+        rows = self._all("SELECT DISTINCT date(created_at, 'unixepoch', 'localtime') d FROM attempts "
+                         "WHERE child_id=? AND created_at>=? ORDER BY d DESC", (cid, _now() - days * 86400))
+        return [r["d"] for r in rows]
+
+    def active_seconds(self, cid: str, since: float) -> float:
+        """估算学习时长：相邻两次作答的间隔累加，单个间隔最多算 3 分钟，第一题算 1 分钟。"""
+        rows = self._all("SELECT created_at FROM attempts WHERE child_id=? AND created_at>=? ORDER BY created_at",
+                         (cid, since))
+        total, prev = 0.0, None
+        for r in rows:
+            t = r["created_at"]
+            total += 60.0 if prev is None else min(t - prev, 180.0)
+            prev = t
+        return total
+
+    # ------------------------------------------------------------------ 诊断
+    def save_diagnosis(self, cid: str, subject: str, title: str, state: dict[str, Any]) -> None:
+        now = _now()
+        self._exec("INSERT INTO diagnoses (id, child_id, subject, title, state, done, created_at, updated_at) "
+                   "VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET state=excluded.state, "
+                   "done=excluded.done, updated_at=excluded.updated_at",
+                   (state["id"], cid, subject, title, json.dumps(state, ensure_ascii=False),
+                    int(state["done"]), now, now))
+
+    def diagnosis(self, did: str) -> Optional[dict[str, Any]]:
+        r = self._one("SELECT * FROM diagnoses WHERE id=?", (did,))
+        if not r:
+            return None
+        return {"childId": r["child_id"], "subject": r["subject"], "title": r["title"],
+                "state": json.loads(r["state"]), "createdAt": r["created_at"]}
+
+    def diagnoses(self, cid: str, limit: int = 20) -> list[dict[str, Any]]:
+        rows = self._all("SELECT id, subject, title, done, created_at, state FROM diagnoses WHERE child_id=? "
+                         "ORDER BY created_at DESC LIMIT ?", (cid, limit))
+        return [{"id": r["id"], "subject": r["subject"], "title": r["title"], "done": bool(r["done"]),
+                 "createdAt": r["created_at"], "state": json.loads(r["state"])} for r in rows]
+
+    # ------------------------------------------------------------------ AI 对话
+    def log_tutor(self, cid: str, topic: Optional[str], role: str, content: str, flagged: bool = False) -> None:
+        self._exec("INSERT INTO tutor_log (child_id, topic_id, role, content, flagged, created_at) "
+                   "VALUES (?,?,?,?,?,?)", (cid, topic, role, content[:4000], int(flagged), _now()))
+
+    def tutor_count_today(self, cid: str) -> int:
+        start = time.mktime(time.localtime()[:3] + (0, 0, 0, 0, 0, -1))
+        r = self._one("SELECT COUNT(*) n FROM tutor_log WHERE child_id=? AND role='child' AND created_at>=?",
+                      (cid, start))
+        return int(r["n"]) if r else 0
+
+    def purge_tutor_log(self, days: int) -> int:
+        """AI 对话记录只保留 days 天（数据最小化）。"""
+        if days <= 0:
+            return 0
+        cur = self._exec("DELETE FROM tutor_log WHERE created_at < ?", (_now() - days * 86400,))
+        return cur.rowcount
+
+    def tutor_log(self, cid: str, limit: int = 200) -> list[dict[str, Any]]:
+        rows = self._all("SELECT topic_id, role, content, flagged, created_at FROM tutor_log WHERE child_id=? "
+                         "ORDER BY id DESC LIMIT ?", (cid, limit))
+        return [dict(r) for r in rows]
+
+    # ------------------------------------------------------------------ 导出
+    def export_child(self, cid: str) -> dict[str, Any]:
+        return {
+            "child": self.child(cid),
+            "mastery": [dict(r) for r in self._all("SELECT * FROM mastery WHERE child_id=?", (cid,))],
+            "attempts": self.attempts(cid, limit=100000),
+            "diagnoses": self.diagnoses(cid, limit=1000),
+            "tutor": self.tutor_log(cid, limit=100000),
+        }

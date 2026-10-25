@@ -1,0 +1,25 @@
+{
+ "id": "demo-math",
+ "name": "LernSelf 原创示例：小学数学（一至三年级）",
+ "version": "1.0.0",
+ "subjects": [
+  {
+   "id": "math",
+   "name": "数学"
+  }
+ ],
+ "license": {
+  "spdx": "LicenseRef-LernSelf-Original",
+  "url": null,
+  "commercial": true,
+  "attribution": "LernSelf 原创示例内容，可随产品商用。",
+  "source": null
+ },
+ "review_status": "author-checked",
+ "counts": {
+  "topics": 14,
+  "edges": 24,
+  "questions": 56
+ },
+ "fallback": true
+}

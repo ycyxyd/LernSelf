@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+server/data/
+*.sqlite3
+node_modules/
+web/dist/
+mobile/android/app/build/
+mobile/android/.gradle/
+mobile/ios/App/Pods/
+.env
+deploy/.env
+deploy/data/
+.DS_Store

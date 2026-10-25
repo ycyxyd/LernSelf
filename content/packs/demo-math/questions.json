@@ -1,0 +1,718 @@
+[
+ {
+  "id": "demo_m01_q1",
+  "topic": "demo_m01",
+  "level": 1,
+  "type": "numeric",
+  "prompt": "15 后面的一个数是几？",
+  "answer": "16",
+  "explanation": "15 后面是 16。"
+ },
+ {
+  "id": "demo_m01_q2",
+  "topic": "demo_m01",
+  "level": 1,
+  "type": "choice",
+  "prompt": "下面哪个数最大？",
+  "answer": "B",
+  "explanation": "19 比 12 和 9 都大。",
+  "choices": [
+   {
+    "key": "A",
+    "text": "12"
+   },
+   {
+    "key": "B",
+    "text": "19"
+   },
+   {
+    "key": "C",
+    "text": "9"
+   }
+  ]
+ },
+ {
+  "id": "demo_m01_q3",
+  "topic": "demo_m01",
+  "level": 2,
+  "type": "numeric",
+  "prompt": "1 个十和 7 个一合起来是几？",
+  "answer": "17",
+  "explanation": "1 个十是 10，再加 7 个一是 17。"
+ },
+ {
+  "id": "demo_m01_q4",
+  "topic": "demo_m01",
+  "level": 2,
+  "type": "numeric",
+  "prompt": "从 11 数到 20，一共数了几个数？",
+  "answer": "10",
+  "explanation": "11、12、13、14、15、16、17、18、19、20，一共 10 个数。"
+ },
+ {
+  "id": "demo_m02_q1",
+  "topic": "demo_m02",
+  "level": 1,
+  "type": "numeric",
+  "prompt": "3 + 4 = ?",
+  "answer": "7",
+  "explanation": "3 和 4 合起来是 7。"
+ },
+ {
+  "id": "demo_m02_q2",
+  "topic": "demo_m02",
+  "level": 1,
+  "type": "numeric",
+  "prompt": "5 + 5 = ?",
+  "answer": "10",
+  "explanation": "5 和 5 合起来是 10。"
+ },
+ {
+  "id": "demo_m02_q3",
+  "topic": "demo_m02",
+  "level": 2,
+  "type": "numeric",
+  "prompt": "树上有 2 只小鸟，又飞来 6 只。现在一共有几只？",
+  "answer": "8",
+  "explanation": "求一共有几只用加法：2 + 6 = 8。"
+ },
+ {
+  "id": "demo_m02_q4",
+  "topic": "demo_m02",
+  "level": 2,
+  "type": "choice",
+  "prompt": "哪个算式的结果是 9？",
+  "answer": "B",
+  "explanation": "6 + 3 = 9；4 + 4 = 8；2 + 5 = 7。",
+  "choices": [
+   {
+    "key": "A",
+    "text": "4 + 4"
+   },
+   {
+    "key": "B",
+    "text": "6 + 3"
+   },
+   {
+    "key": "C",
+    "text": "2 + 5"
+   }
+  ]
+ },
+ {
+  "id": "demo_m03_q1",
+  "topic": "demo_m03",
+  "level": 1,
+  "type": "numeric",
+  "prompt": "9 - 4 = ?",
+  "answer": "5",
+  "explanation": "9 去掉 4 还剩 5。"
+ },
+ {
+  "id": "demo_m03_q2",
+  "topic": "demo_m03",
+  "level": 1,
+  "type": "numeric",
+  "prompt": "10 - 7 = ?",
+  "answer": "3",
+  "explanation": "10 去掉 7 还剩 3。"
+ },
+ {
+  "id": "demo_m03_q3",
+  "topic": "demo_m03",
+  "level": 2,
+  "type": "numeric",
+  "prompt": "有 8 个苹果，吃掉 3 个，还剩几个？",
+  "answer": "5",
+  "explanation": "求还剩几个用减法：8 - 3 = 5。"
+ },
+ {
+  "id": "demo_m03_q4",
+  "topic": "demo_m03",
+  "level": 2,
+  "type": "choice",
+  "prompt": "7 - □ = 2，□ 里应该填几？",
+  "answer": "B",
+  "explanation": "因为 2 + 5 = 7，所以 7 - 5 = 2。",
+  "choices": [
+   {
+    "key": "A",
+    "text": "4"
+   },
+   {
+    "key": "B",
+    "text": "5"
+   },
+   {
+    "key": "C",
+    "text": "9"
+   }
+  ]
+ },
+ {
+  "id": "demo_m04_q1",
+  "topic": "demo_m04",
+  "level": 1,
+  "type": "numeric",
+  "prompt": "9 + 5 = ?",
+  "answer": "14",
+  "explanation": "把 5 分成 1 和 4，9 + 1 = 10，10 + 4 = 14。"
+ },
+ {
+  "id": "demo_m04_q2",
+  "topic": "demo_m04",
+  "level": 1,
+  "type": "numeric",
+  "prompt": "8 + 7 = ?",
+  "answer": "15",
+  "explanation": "把 7 分成 2 和 5，8 + 2 = 10，10 + 5 = 15。"
+ },
+ {
+  "id": "demo_m04_q3",
+  "topic": "demo_m04",
+  "level": 2,
+  "type": "choice",
+  "prompt": "算 9 + 6 时，先把 6 分成 1 和 5，9 + 1 = 10，接下来算什么？",
+  "answer": "A",
+  "explanation": "凑成 10 以后，再加剩下的 5：10 + 5 = 15。",
+  "choices": [
+   {
+    "key": "A",
+    "text": "10 + 5"
+   },
+   {
+    "key": "B",
+    "text": "9 + 5"
+   },
+   {
+    "key": "C",
+    "text": "10 + 6"
+   }
+  ]
+ },
+ {
+  "id": "demo_m04_q4",
+  "topic": "demo_m04",
+  "level": 2,
+  "type": "numeric",
+  "prompt": "小明有 7 张贴纸，妈妈又给他 8 张，他现在有几张？",
+  "answer": "15",
+  "explanation": "7 + 8：把 7 分成 5 和 2，8 + 2 = 10，10 + 5 = 15。"
+ },
+ {
+  "id": "demo_m05_q1",
+  "topic": "demo_m05",
+  "level": 1,
+  "type": "numeric",
+  "prompt": "13 - 5 = ?",
+  "answer": "8",
+  "explanation": "10 - 5 = 5，5 + 3 = 8。"
+ },
+ {
+  "id": "demo_m05_q2",
+  "topic": "demo_m05",
+  "level": 1,
+  "type": "numeric",
+  "prompt": "16 - 9 = ?",
+  "answer": "7",
+  "explanation": "10 - 9 = 1，1 + 6 = 7。"
+ },
+ {
+  "id": "demo_m05_q3",
+  "topic": "demo_m05",
+  "level": 2,
+  "type": "choice",
+  "prompt": "算 15 - 8 时，可以先算 10 - 8 = 2，接下来算什么？",
+  "answer": "A",
+  "explanation": "15 是 10 和 5，10 - 8 = 2，再把 2 和 5 合起来：2 + 5 = 7。",
+  "choices": [
+   {
+    "key": "A",
+    "text": "2 + 5"
+   },
+   {
+    "key": "B",
+    "text": "5 - 2"
+   },
+   {
+    "key": "C",
+    "text": "2 + 8"
+   }
+  ]
+ },
+ {
+  "id": "demo_m05_q4",
+  "topic": "demo_m05",
+  "level": 2,
+  "type": "numeric",
+  "prompt": "有 14 个气球，飞走了 6 个，还剩几个？",
+  "answer": "8",
+  "explanation": "14 - 6：10 - 6 = 4，4 + 4 = 8。"
+ },
+ {
+  "id": "demo_m06_q1",
+  "topic": "demo_m06",
+  "level": 1,
+  "type": "numeric",
+  "prompt": "6 个十是几？",
+  "answer": "60",
+  "explanation": "6 个十是 60。"
+ },
+ {
+  "id": "demo_m06_q2",
+  "topic": "demo_m06",
+  "level": 1,
+  "type": "numeric",
+  "prompt": "47 里面有几个十？",
+  "answer": "4",
+  "explanation": "47 的十位是 4，表示 4 个十。"
+ },
+ {
+  "id": "demo_m06_q3",
+  "topic": "demo_m06",
+  "level": 2,
+  "type": "choice",
+  "prompt": "下面哪个数最接近 50？",
+  "answer": "B",
+  "explanation": "48 和 50 只差 2，39 和 61 都和 50 差 11。",
+  "choices": [
+   {
+    "key": "A",
+    "text": "39"
+   },
+   {
+    "key": "B",
+    "text": "48"
+   },
+   {
+    "key": "C",
+    "text": "61"
+   }
+  ]
+ },
+ {
+  "id": "demo_m06_q4",
+  "topic": "demo_m06",
+  "level": 2,
+  "type": "numeric",
+  "prompt": "比 79 大 1 的数是几？",
+  "answer": "80",
+  "explanation": "79 再加 1，个位满 10，就是 80。"
+ },
+ {
+  "id": "demo_m07_q1",
+  "topic": "demo_m07",
+  "level": 1,
+  "type": "numeric",
+  "prompt": "32 + 5 = ?",
+  "answer": "37",
+  "explanation": "个位 2 + 5 = 7，十位还是 3，结果 37。"
+ },
+ {
+  "id": "demo_m07_q2",
+  "topic": "demo_m07",
+  "level": 1,
+  "type": "numeric",
+  "prompt": "46 + 30 = ?",
+  "answer": "76",
+  "explanation": "十位 4 + 3 = 7，个位还是 6，结果 76。"
+ },
+ {
+  "id": "demo_m07_q3",
+  "topic": "demo_m07",
+  "level": 2,
+  "type": "numeric",
+  "prompt": "58 - 6 = ?",
+  "answer": "52",
+  "explanation": "个位 8 - 6 = 2，十位还是 5，结果 52。"
+ },
+ {
+  "id": "demo_m07_q4",
+  "topic": "demo_m07",
+  "level": 2,
+  "type": "numeric",
+  "prompt": "图书角有 65 本书，借走 24 本，还剩几本？",
+  "answer": "41",
+  "explanation": "65 - 24：个位 5 - 4 = 1，十位 6 - 2 = 4，还剩 41 本。"
+ },
+ {
+  "id": "demo_m08_q1",
+  "topic": "demo_m08",
+  "level": 1,
+  "type": "numeric",
+  "prompt": "38 + 25 = ?",
+  "answer": "63",
+  "explanation": "个位 8 + 5 = 13，写 3 进 1；十位 3 + 2 + 1 = 6，结果 63。"
+ },
+ {
+  "id": "demo_m08_q2",
+  "topic": "demo_m08",
+  "level": 1,
+  "type": "numeric",
+  "prompt": "52 - 17 = ?",
+  "answer": "35",
+  "explanation": "个位 2 不够减 7，从十位退 1：12 - 7 = 5；十位 4 - 1 = 3，结果 35。"
+ },
+ {
+  "id": "demo_m08_q3",
+  "topic": "demo_m08",
+  "level": 2,
+  "type": "numeric",
+  "prompt": "一本故事书有 46 页，小红已经看了 28 页，还有几页没看？",
+  "answer": "18",
+  "explanation": "46 - 28 = 18。"
+ },
+ {
+  "id": "demo_m08_q4",
+  "topic": "demo_m08",
+  "level": 3,
+  "type": "choice",
+  "prompt": "下面哪个算式的结果比 50 大？",
+  "answer": "C",
+  "explanation": "27 + 19 = 46，63 - 18 = 45，34 + 18 = 52。",
+  "choices": [
+   {
+    "key": "A",
+    "text": "27 + 19"
+   },
+   {
+    "key": "B",
+    "text": "63 - 18"
+   },
+   {
+    "key": "C",
+    "text": "34 + 18"
+   }
+  ]
+ },
+ {
+  "id": "demo_m09_q1",
+  "topic": "demo_m09",
+  "level": 1,
+  "type": "choice",
+  "prompt": "3 + 3 + 3 + 3 写成乘法算式是哪一个？",
+  "answer": "A",
+  "explanation": "4 个 3 相加，写成 3 × 4。",
+  "choices": [
+   {
+    "key": "A",
+    "text": "3 × 4"
+   },
+   {
+    "key": "B",
+    "text": "3 + 4"
+   },
+   {
+    "key": "C",
+    "text": "4 + 4"
+   }
+  ]
+ },
+ {
+  "id": "demo_m09_q2",
+  "topic": "demo_m09",
+  "level": 1,
+  "type": "numeric",
+  "prompt": "2 个 5 相加，和是几？",
+  "answer": "10",
+  "explanation": "5 + 5 = 10。"
+ },
+ {
+  "id": "demo_m09_q3",
+  "topic": "demo_m09",
+  "level": 2,
+  "type": "choice",
+  "prompt": "每盘有 4 个桃，有 3 盘。求一共有几个桃，列式正确的是哪个？",
+  "answer": "B",
+  "explanation": "3 个 4 相加，用乘法：4 × 3 = 12。",
+  "choices": [
+   {
+    "key": "A",
+    "text": "4 + 3"
+   },
+   {
+    "key": "B",
+    "text": "4 × 3"
+   },
+   {
+    "key": "C",
+    "text": "4 - 3"
+   }
+  ]
+ },
+ {
+  "id": "demo_m09_q4",
+  "topic": "demo_m09",
+  "level": 2,
+  "type": "numeric",
+  "prompt": "5 × 2 表示几个 5 相加？",
+  "answer": "2",
+  "explanation": "5 × 2 表示 2 个 5 相加。"
+ },
+ {
+  "id": "demo_m10_q1",
+  "topic": "demo_m10",
+  "level": 1,
+  "type": "numeric",
+  "prompt": "6 × 7 = ?",
+  "answer": "42",
+  "explanation": "六七四十二。"
+ },
+ {
+  "id": "demo_m10_q2",
+  "topic": "demo_m10",
+  "level": 1,
+  "type": "numeric",
+  "prompt": "8 × 9 = ?",
+  "answer": "72",
+  "explanation": "八九七十二。"
+ },
+ {
+  "id": "demo_m10_q3",
+  "topic": "demo_m10",
+  "level": 2,
+  "type": "numeric",
+  "prompt": "一盒有 6 支彩笔，5 盒一共有几支？",
+  "answer": "30",
+  "explanation": "5 个 6：五六三十，6 × 5 = 30。"
+ },
+ {
+  "id": "demo_m10_q4",
+  "topic": "demo_m10",
+  "level": 2,
+  "type": "choice",
+  "prompt": "口诀「七八五十六」可以算出哪个算式？",
+  "answer": "A",
+  "explanation": "七八五十六说的是 7 × 8 = 56。",
+  "choices": [
+   {
+    "key": "A",
+    "text": "7 × 8"
+   },
+   {
+    "key": "B",
+    "text": "7 + 8"
+   },
+   {
+    "key": "C",
+    "text": "5 × 6"
+   }
+  ]
+ },
+ {
+  "id": "demo_m11_q1",
+  "topic": "demo_m11",
+  "level": 1,
+  "type": "numeric",
+  "prompt": "把 12 个饺子平均分给 3 个小朋友，每人分到几个？",
+  "answer": "4",
+  "explanation": "12 ÷ 3 = 4，每人 4 个。"
+ },
+ {
+  "id": "demo_m11_q2",
+  "topic": "demo_m11",
+  "level": 1,
+  "type": "choice",
+  "prompt": "「平均分」是什么意思？",
+  "answer": "A",
+  "explanation": "每份分得同样多，才叫平均分。",
+  "choices": [
+   {
+    "key": "A",
+    "text": "每份分得同样多"
+   },
+   {
+    "key": "B",
+    "text": "随便分"
+   },
+   {
+    "key": "C",
+    "text": "全部分给一个人"
+   }
+  ]
+ },
+ {
+  "id": "demo_m11_q3",
+  "topic": "demo_m11",
+  "level": 2,
+  "type": "numeric",
+  "prompt": "10 根小棒，每 2 根分一份，可以分成几份？",
+  "answer": "5",
+  "explanation": "10 ÷ 2 = 5，分成 5 份。"
+ },
+ {
+  "id": "demo_m11_q4",
+  "topic": "demo_m11",
+  "level": 2,
+  "type": "choice",
+  "prompt": "把 15 平均分成 5 份，列式正确的是哪个？",
+  "answer": "A",
+  "explanation": "平均分用除法：15 ÷ 5 = 3。",
+  "choices": [
+   {
+    "key": "A",
+    "text": "15 ÷ 5"
+   },
+   {
+    "key": "B",
+    "text": "15 × 5"
+   },
+   {
+    "key": "C",
+    "text": "15 - 5"
+   }
+  ]
+ },
+ {
+  "id": "demo_m12_q1",
+  "topic": "demo_m12",
+  "level": 1,
+  "type": "numeric",
+  "prompt": "24 ÷ 6 = ?",
+  "answer": "4",
+  "explanation": "想口诀四六二十四，商是 4。"
+ },
+ {
+  "id": "demo_m12_q2",
+  "topic": "demo_m12",
+  "level": 1,
+  "type": "numeric",
+  "prompt": "56 ÷ 8 = ?",
+  "answer": "7",
+  "explanation": "想口诀七八五十六，商是 7。"
+ },
+ {
+  "id": "demo_m12_q3",
+  "topic": "demo_m12",
+  "level": 2,
+  "type": "choice",
+  "prompt": "算 36 ÷ 4 时，想哪句口诀？",
+  "answer": "A",
+  "explanation": "四九三十六，所以 36 ÷ 4 = 9。",
+  "choices": [
+   {
+    "key": "A",
+    "text": "四九三十六"
+   },
+   {
+    "key": "B",
+    "text": "四六二十四"
+   },
+   {
+    "key": "C",
+    "text": "六六三十六"
+   }
+  ]
+ },
+ {
+  "id": "demo_m12_q4",
+  "topic": "demo_m12",
+  "level": 2,
+  "type": "numeric",
+  "prompt": "有 45 个苹果，每袋装 9 个，可以装几袋？",
+  "answer": "5",
+  "explanation": "45 ÷ 9：五九四十五，可以装 5 袋。"
+ },
+ {
+  "id": "demo_m13_q1",
+  "topic": "demo_m13",
+  "level": 1,
+  "type": "choice",
+  "prompt": "把一个圆平均分成 4 份，涂色的一份是这个圆的几分之几？",
+  "answer": "A",
+  "explanation": "平均分成 4 份，1 份就是四分之一，写作 1/4。",
+  "choices": [
+   {
+    "key": "A",
+    "text": "1/4"
+   },
+   {
+    "key": "B",
+    "text": "1/2"
+   },
+   {
+    "key": "C",
+    "text": "4"
+   }
+  ],
+  "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><circle cx=\"60\" cy=\"60\" r=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"60\" y1=\"10\" x2=\"60\" y2=\"110\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"10\" y1=\"60\" x2=\"110\" y2=\"60\" stroke=\"currentColor\" stroke-width=\"3\"/><path d=\"M60 60 L60 10 A50 50 0 0 1 110 60 Z\" fill=\"currentColor\" fill-opacity=\"0.35\"/></svg>"
+ },
+ {
+  "id": "demo_m13_q2",
+  "topic": "demo_m13",
+  "level": 1,
+  "type": "numeric",
+  "prompt": "分数 1/5 的分母是几？",
+  "answer": "5",
+  "explanation": "分数线下面的数是分母，1/5 的分母是 5。"
+ },
+ {
+  "id": "demo_m13_q3",
+  "topic": "demo_m13",
+  "level": 2,
+  "type": "choice",
+  "prompt": "1/3 和 1/5 哪个大？",
+  "answer": "A",
+  "explanation": "同一个整体，分的份数越少，每一份越大，所以 1/3 大。",
+  "choices": [
+   {
+    "key": "A",
+    "text": "1/3"
+   },
+   {
+    "key": "B",
+    "text": "1/5"
+   },
+   {
+    "key": "C",
+    "text": "一样大"
+   }
+  ]
+ },
+ {
+  "id": "demo_m13_q4",
+  "topic": "demo_m13",
+  "level": 2,
+  "type": "numeric",
+  "prompt": "把一张纸平均分成 8 份，涂色 3 份。涂色部分是这张纸的几分之几？（写成 3/8 这样）",
+  "answer": "3/8",
+  "explanation": "平均分成 8 份，取其中 3 份，是 3/8。",
+  "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 70\"><rect x=\"10.0\" y=\"10\" width=\"27.5\" height=\"50\" fill=\"currentColor\" fill-opacity=\"0.35\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"37.5\" y=\"10\" width=\"27.5\" height=\"50\" fill=\"currentColor\" fill-opacity=\"0.35\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"65.0\" y=\"10\" width=\"27.5\" height=\"50\" fill=\"currentColor\" fill-opacity=\"0.35\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"92.5\" y=\"10\" width=\"27.5\" height=\"50\" fill=\"currentColor\" fill-opacity=\"0\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"120.0\" y=\"10\" width=\"27.5\" height=\"50\" fill=\"currentColor\" fill-opacity=\"0\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"147.5\" y=\"10\" width=\"27.5\" height=\"50\" fill=\"currentColor\" fill-opacity=\"0\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"175.0\" y=\"10\" width=\"27.5\" height=\"50\" fill=\"currentColor\" fill-opacity=\"0\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"202.5\" y=\"10\" width=\"27.5\" height=\"50\" fill=\"currentColor\" fill-opacity=\"0\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>"
+ },
+ {
+  "id": "demo_m14_q1",
+  "topic": "demo_m14",
+  "level": 1,
+  "type": "numeric",
+  "prompt": "2/7 + 3/7 = ?（写成 a/b 的样子）",
+  "answer": "5/7",
+  "explanation": "分母不变，分子相加：2 + 3 = 5，结果是 5/7。"
+ },
+ {
+  "id": "demo_m14_q2",
+  "topic": "demo_m14",
+  "level": 1,
+  "type": "numeric",
+  "prompt": "5/9 - 2/9 = ?（写成 a/b 的样子）",
+  "answer": "3/9",
+  "explanation": "分母不变，分子相减：5 - 2 = 3，结果是 3/9。"
+ },
+ {
+  "id": "demo_m14_q3",
+  "topic": "demo_m14",
+  "level": 2,
+  "type": "numeric",
+  "prompt": "一个西瓜，哥哥吃了 3/8，妹妹吃了 2/8，两人一共吃了这个西瓜的几分之几？",
+  "answer": "5/8",
+  "explanation": "3/8 + 2/8 = 5/8。"
+ },
+ {
+  "id": "demo_m14_q4",
+  "topic": "demo_m14",
+  "level": 3,
+  "type": "numeric",
+  "prompt": "1 - 3/5 = ?（写成 a/b 的样子）",
+  "answer": "2/5",
+  "explanation": "把 1 看成 5/5，5/5 - 3/5 = 2/5。"
+ }
+]
