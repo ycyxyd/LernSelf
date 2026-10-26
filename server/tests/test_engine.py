@@ -137,3 +137,36 @@ def test_daily_plan(demo_store):
     kinds = [p["kind"] for p in plan]
     assert kinds[0] == "review" and "fix" in kinds and "new" in kinds
     assert len(plan) <= 5
+
+
+def test_lucky_guess_on_target_needs_confirmation(demo_store):
+    # 单目标诊断：目标第一题是选择题并且答对，要再出一道确认题
+    tgt = next(t for t in demo_store.topics
+               if sum(q.type == "choice" for q in demo_store.by_topic.get(t, [])) >= 1
+               and len(demo_store.by_topic.get(t, [])) >= 2)
+    s = D.create(demo_store, [tgt], seed="g")
+    asked_target = 0
+    while (item := D.next_item(demo_store, s)) is not None:
+        if item["topic"] == tgt:
+            asked_target += 1
+        D.apply(demo_store, s, True)
+    first = s["asked"][tgt][0]
+    if first["g"]:
+        assert asked_target == 2
+    assert D.summarize(demo_store, s)["targets"][0]["status"] == "mastered"
+
+
+def test_confirm_failure_is_shaky_not_weak(cn_store):
+    tgt = next(t for t in cn_store.topics
+               if all(q.type == "choice" for q in cn_store.by_topic.get(t, []))
+               and len(cn_store.by_topic.get(t, [])) >= 2)
+    s = D.create(cn_store, [tgt], seed="h")
+    seen = 0
+    while (item := D.next_item(cn_store, s)) is not None:
+        ok = True
+        if item["topic"] == tgt:
+            seen += 1
+            ok = seen == 1          # 第一题对，确认题错
+        D.apply(cn_store, s, ok)
+    assert seen == 2
+    assert D.summarize(cn_store, s)["targets"][0]["status"] == "shaky"

@@ -171,3 +171,14 @@ def test_curriculum_rest_needs_key(client):
     assert client.get(f"/api/curriculum/topics/{tid}").status_code == 401
     r = client.get(f"/api/curriculum/topics/{tid}", headers={"X-LernSelf-Key": KEY})
     assert r.status_code == 200 and "license" in r.json()
+
+
+def test_reveal_only_for_self_check_questions(client):
+    fam, _, cid = family(client)
+    qs = client.app.state.content.questions.values()
+    normal = next(q for q in qs if q.type != "self")
+    assert client.get(f"/api/children/{cid}/questions/{normal.id}/reveal", headers=fam).status_code == 403
+    self_q = next((q for q in qs if q.type == "self"), None)
+    if self_q:
+        r = client.get(f"/api/children/{cid}/questions/{self_q.id}/reveal", headers=fam)
+        assert r.status_code == 200 and r.json()["answer"] == self_q.answer

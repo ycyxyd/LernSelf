@@ -1,0 +1,70 @@
+# LernSelf 部署
+#
+#   cp .env.example .env      # 填好域名、密钥、运营方信息
+#   docker compose up -d                      # 只启动 LernSelf（离线辅导或 OpenAI 兼容模型）
+#   docker compose --profile ai up -d         # 同时启动 DeepTutor 作为 AI 辅导
+#
+# Caddy 自动申请 HTTPS 证书（DOMAIN 必须指向这台服务器）。
+
+services:
+  lernself:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: lernself:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      LERNSELF_DATA_DIR: /data
+      FORWARDED_ALLOW_IPS: "*"
+    volumes:
+      - ./data/lernself:/data
+    expose:
+      - "8090"
+    networks: [web, ai]
+
+  caddy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./data/caddy:/data
+    depends_on: [lernself]
+    networks: [web]
+
+  # ---------------------------------------------------------------- 可选：DeepTutor
+  # DeepTutor 只在内网里给 LernSelf 用，不对外开放。
+  # 第一次配置模型供应商时，可以临时用 SSH 隧道打开它的管理界面：
+  #   ssh -L 3782:localhost:3782 你的服务器，然后在 ports 里临时加 "127.0.0.1:3782:3782"
+  redis:
+    profiles: [ai]
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - ./data/redis:/data
+    networks: [ai]
+
+  deeptutor:
+    profiles: [ai]
+    # 上线时把 latest 换成固定版本号，升级前先测试
+    image: ghcr.io/hkuds/deeptutor:latest
+    restart: unless-stopped
+    volumes:
+      - ./data/deeptutor:/app/data
+      - ./data/deeptutor-workspace:/workspace
+    environment:
+      - DEEPTUTOR_WORKSPACE_ROOT=/workspace
+      - DEEPTUTOR_WORKSPACE_ALLOWED_ROOTS=/workspace
+    depends_on: [redis]
+    networks: [ai]
+
+networks:
+  web:
+  ai:
+    internal: false

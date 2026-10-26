@@ -13,3 +13,7 @@ mobile/ios/App/Pods/
 deploy/.env
 deploy/data/
 .DS_Store
+server/build/
+*.egg-info/
+*.tsbuildinfo
+.pytest_cache/

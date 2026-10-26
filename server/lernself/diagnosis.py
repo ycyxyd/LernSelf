@@ -4,7 +4,8 @@
 每一步选一个「问了最能减少不确定性」的知识点出题：
   - 答对：这个点和它的先修都更可能已掌握；
   - 答错：依赖它的后续知识点更可能没掌握，它的先修变成值得检查的对象。
-每个知识点最多两道题：第一题错了马上出一道更容易的确认题，避免手滑误判。
+每个知识点最多两道题：第一题错了马上出一道更容易的确认题，避免手滑误判；
+针对单个目标的诊断里，目标点第一题是选择题并且答对了，再出一道确认题，避免蒙对。
 题量用完或没有不确定的点时结束，输出根因（没掌握且先修都没问题的点）和学习路径。
 
 会话是纯 JSON，可以存数据库，也可以按作答记录重放。
@@ -77,15 +78,25 @@ def _entropy(p: float) -> float:
     return -(p * math.log2(p) + (1 - p) * math.log2(1 - p))
 
 
+def _needs_confirm(s: dict[str, Any], tid: str) -> bool:
+    """选择题有蒙对的可能：单目标诊断里，目标点第一题选择题答对后再确认一次。"""
+    a = s["asked"].get(tid, [])
+    return (len(a) == 1 and a[0]["ok"] and a[0].get("g", False)
+            and s["mode"] == "target" and tid in s["targets"])
+
+
 def _concluded(s: dict[str, Any], tid: str) -> bool:
     a = s["asked"].get(tid, [])
-    return len(a) >= 2 or (len(a) == 1 and a[0]["ok"])
+    if len(a) >= 2:
+        return True
+    # 待确认的目标点由 apply() 把信念值放在不确定区间；没有确认题时 apply() 直接按答对处理
+    return len(a) == 1 and a[0]["ok"] and not (_needs_confirm(s, tid) and s["belief"][tid] < MASTERED)
 
 
 def _pick_topic(store: ContentStore, s: dict[str, Any]) -> Optional[str]:
-    # 第一题答错的点，马上出确认题
+    # 第一题答错的点、可能蒙对的目标点，马上出确认题
     for tid, a in s["asked"].items():
-        if len(a) == 1 and not a[0]["ok"] and _question_for(store, s, tid, 2):
+        if len(a) == 1 and (not a[0]["ok"] or _needs_confirm(s, tid)) and _question_for(store, s, tid, 2):
             return tid
     scope = set(s["order"])
     targets = set(s["targets"])
@@ -93,6 +104,8 @@ def _pick_topic(store: ContentStore, s: dict[str, Any]) -> Optional[str]:
     for pos, tid in enumerate(s["order"]):
         p = s["belief"][tid]
         if not store.testable(tid) or _concluded(s, tid) or not _uncertain(p):
+            continue
+        if _question_for(store, s, tid, len(s["asked"].get(tid, [])) + 1) is None:
             continue
         anc = [a for a in store.ancestors(tid) if a in scope and _uncertain(s["belief"][a])]
         desc = [d for d in store.descendants(tid) if d in scope and _uncertain(s["belief"][d])]
@@ -110,13 +123,15 @@ def _rng(s: dict[str, Any], tid: str, n: int) -> random.Random:
 
 
 def _question_for(store: ContentStore, s: dict[str, Any], tid: str, attempt: int):
-    used = {x["q"] for x in s["asked"].get(tid, [])}
+    prev = s["asked"].get(tid, [])
+    used = {x["q"] for x in prev}
     pool = [q for q in store.by_topic.get(tid, []) if q.id not in used and q.type != "self"]
     if not pool:
         pool = [q for q in store.by_topic.get(tid, []) if q.id not in used]
     if not pool:
         return None
-    if attempt == 1:
+    if attempt == 1 or (prev and prev[0]["ok"]):
+        # 第一题，或者确认“不是蒙对的”：用标准难度
         cand = [q for q in pool if q.level <= 2] or pool
     else:
         low = min(q.level for q in pool)
@@ -155,7 +170,9 @@ def apply(store: ContentStore, s: dict[str, Any], correct: bool, answer_text: st
         raise ValueError("当前没有待作答的题目")
     tid, qid = cur["t"], cur["q"]
     s["current"] = None
-    s["asked"].setdefault(tid, []).append({"q": qid, "ok": bool(correct)})
+    q = store.questions.get(qid)
+    guessable = bool(q and q.type == "choice")
+    s["asked"].setdefault(tid, []).append({"q": qid, "ok": bool(correct), "g": guessable})
     s["log"].append({"t": tid, "q": qid, "ok": bool(correct), "a": answer_text[:200]})
     attempts = s["asked"][tid]
     b = s["belief"]
@@ -177,13 +194,22 @@ def apply(store: ContentStore, s: dict[str, Any], correct: bool, answer_text: st
                     b[p] = max(b[p], target)
                 frontier.append((p, factor * 0.97))
 
-    if correct and len(attempts) == 1:
+    first_ok = attempts[0]["ok"]
+    if correct and len(attempts) == 1 and _needs_confirm(s, tid) and _question_for(store, s, tid, 2) is not None:
+        b[tid] = 0.75            # 选择题答对，可能是蒙的：先不下结论，等确认题
+        lift_ancestors(0.8, 0.75)
+    elif correct and len(attempts) == 1:
         b[tid] = 0.92
         # 第一题就答对：硬先修基本可以认定已掌握，软先修也大概率会，不再逐个去问
+        lift_ancestors(0.9, 0.84)
+    elif correct and first_ok:
+        b[tid] = 0.93            # 两题都对：确认掌握
         lift_ancestors(0.9, 0.84)
     elif correct:
         b[tid] = 0.62            # 第二题才对：不稳
         lift_ancestors(0.82, 0.7)
+    elif len(attempts) == 2 and first_ok:
+        b[tid] = 0.5             # 第一题对、确认题错：不稳，先修不再往上提
     elif len(attempts) == 1 and prior > 0.45 and _question_for(store, s, tid, 2) is not None:
         b[tid] = 0.4             # 本来以为会，却错了：出一道确认题，避免手滑误判
     else:

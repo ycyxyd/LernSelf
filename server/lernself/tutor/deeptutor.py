@@ -7,6 +7,9 @@ DeepTutor 负责模型选择、记忆、知识库检索；LernSelf 负责把知�
     DEEPTUTOR_TOKEN            直接给 JWT（dt_token）
     DEEPTUTOR_USERNAME/PASSWORD  自动登录拿 dt_token
     都不给                      适用于 DeepTutor 关闭了鉴权（AUTH_ENABLED=false）的内网部署
+
+DEEPTUTOR_MCP：这一轮允许 DeepTutor 用哪些 MCP 服务（逗号分隔，比如 lernself）。
+DeepTutor 按轮次筛选 MCP 服务，不写时沿用 DeepTutor 账号里的偏好设置。
 """
 from __future__ import annotations
 
@@ -39,6 +42,7 @@ class DeepTutorTutor:
         self.password = password
         self.tools = tools if tools is not None else [
             t.strip() for t in os.environ.get("DEEPTUTOR_TOOLS", "").split(",") if t.strip()]
+        self.mcp = [m.strip() for m in os.environ.get("DEEPTUTOR_MCP", "").split(",") if m.strip()]
         self.timeout = timeout
         self.sessions: dict[str, str] = {}
         self._login_lock = asyncio.Lock()
@@ -82,6 +86,8 @@ class DeepTutorTutor:
             "language": "zh",
             "tools": self.tools,
         }
+        if self.mcp:
+            command["mcp"] = self.mcp
         sid = self.sessions.get(req.session_key) if req.session_key else None
         if sid:
             command["session_id"] = sid

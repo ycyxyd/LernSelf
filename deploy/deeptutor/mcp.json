@@ -1,0 +1,10 @@
+{
+  "servers": {
+    "lernself": {
+      "type": "streamableHttp",
+      "url": "http://lernself:8090/mcp",
+      "headers": { "X-LernSelf-Key": "把 .env 里的 LERNSELF_CURRICULUM_KEY 填到这里" },
+      "allow_private_network": true
+    }
+  }
+}

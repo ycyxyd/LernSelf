@@ -4,6 +4,7 @@ from __future__ import annotations
 import hmac
 import json
 import logging
+import os
 import re
 import time
 from contextlib import asynccontextmanager
@@ -551,6 +552,17 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
             raise HTTPException(404, "这个知识点还没有题目")
         return {"question": q.for_learner()}
 
+    @app.get("/api/children/{cid}/questions/{qid}/reveal")
+    def reveal_self_check(cid: str, qid: str, fid: str = Depends(family_auth)) -> dict[str, Any]:
+        # 只给开放题（孩子对照参考答案自己判断）用；其它题型必须先作答
+        own_child(cid, fid)
+        q = content.questions.get(qid)
+        if not q:
+            raise HTTPException(404, "找不到这道题")
+        if q.type != "self":
+            raise HTTPException(403, "这道题要先作答")
+        return q.reveal()
+
     @app.post("/api/children/{cid}/attempts")
     def attempt(cid: str, body: AttemptBody, fid: str = Depends(family_auth)) -> dict[str, Any]:
         own_child(cid, fid)
@@ -665,7 +677,7 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
         }
 
     # ------------------------------------------------------------------ 前端静态文件（单容器部署）
-    web_dist = Path(__file__).resolve().parents[2] / "web" / "dist"
+    web_dist = Path(os.environ.get("LERNSELF_WEB_DIR") or Path(__file__).resolve().parents[2] / "web" / "dist").resolve()
     if web_dist.exists():
         @app.get("/{path:path}", include_in_schema=False)
         def spa(path: str, request: Request):

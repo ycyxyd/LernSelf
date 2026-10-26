@@ -1,0 +1,64 @@
+LernSelf
+Copyright (c) 2026 the LernSelf authors
+
+This product includes or interoperates with the following third-party works.
+Each is used under its own license; full license texts are available at the
+linked repositories and in the installed packages.
+
+------------------------------------------------------------------------------
+Content
+------------------------------------------------------------------------------
+
+cn-math-taxonomy (knowledge graph, question bank)
+  https://github.com/xiaoyang111222/cn-math-taxonomy
+  Commit ddea0bfd0dbe7bf728e9ea1a6baf866fe5f736f9
+  License: Creative Commons Attribution-NonCommercial 4.0 International
+           https://creativecommons.org/licenses/by-nc/4.0/
+  Modifications: converted to the LernSelf content pack format
+  (field renaming, unused fields dropped). Topic and question text
+  unchanged. Provided as-is, without warranties (CC BY-NC 4.0, Section 5).
+  Located in content/packs/cn-taxonomy/. Not loaded in commercial mode.
+
+------------------------------------------------------------------------------
+Services used over their network APIs (not bundled)
+------------------------------------------------------------------------------
+
+DeepTutor
+  https://github.com/HKUDS/DeepTutor
+  Copyright HKUDS, The University of Hong Kong
+  License: Apache License 2.0
+  LernSelf talks to an unmodified DeepTutor deployment over its WebSocket
+  turn protocol. "DeepTutor" is used only to identify that project; LernSelf
+  is not affiliated with or endorsed by HKUDS. The official DeepTutor image
+  contains PyMuPDF / pymupdf4llm (AGPL-3.0 or Artifex commercial license);
+  see docs/LICENSE-REVIEW.md, section 2.2.
+
+------------------------------------------------------------------------------
+Bundled software
+------------------------------------------------------------------------------
+
+Web and app (JavaScript)
+  react, react-dom, scheduler          MIT       Meta Platforms, Inc.
+  react-router, react-router-dom       MIT       Remix Software Inc.
+  cookie, set-cookie-parser            MIT
+  dompurify                            Apache-2.0 (dual-licensed with MPL-2.0)  Cure53
+  @capacitor/core, app, android, ios,
+  splash-screen, status-bar            MIT       Ionic
+  tslib                                0BSD      Microsoft
+
+Server (Python)
+  fastapi, pydantic, pydantic-core, pydantic-settings, typing-inspection,
+  annotated-types, annotated-doc, anyio, h11, httptools, httpx-sse,
+  jsonschema, jsonschema-specifications, referencing, rpds-py, PyJWT,
+  PyYAML, attrs, watchfiles, mcp                                 MIT
+  starlette, uvicorn, httpx, httpcore, websockets, click, idna,
+  sse-starlette, python-dotenv, pycparser                        BSD-3-Clause
+  python-multipart, opentelemetry-api                            Apache-2.0
+  cryptography                         Apache-2.0 OR BSD-3-Clause
+  uvloop                               Apache-2.0 OR MIT
+  cffi                                 MIT-0
+  certifi                              MPL-2.0 (unmodified)
+  typing_extensions                    PSF-2.0
+
+Artwork
+  The "小灯" mascot, app icons and UI design were created for LernSelf.

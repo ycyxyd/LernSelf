@@ -1,0 +1,20 @@
+{$DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'"
+		-Server
+	}
+
+	# 课程 MCP 服务只给内网的 DeepTutor 用，不对公网开放
+	@mcp path /mcp /mcp/*
+	respond @mcp 404
+
+	reverse_proxy lernself:8090 {
+		flush_interval -1
+	}
+}
