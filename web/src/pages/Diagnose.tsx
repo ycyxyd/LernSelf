@@ -257,7 +257,13 @@ function DiagResult({ cid, s }: { cid: string; s: DiagSummary }) {
       <section className="card pad-lg stack loose">
         <div className="page-head">
           <span className="eyebrow">测评完成</span>
-          <h1>{allGood ? "这部分已经掌握" : `需要补 ${s.roots.length} 个知识点`}</h1>
+          <h1>
+            {allGood
+              ? "这部分已经掌握"
+              : s.roots.length
+                ? `需要补 ${s.roots.length} 个知识点`
+                : `有 ${s.path.filter((p) => p.status !== "mastered").length} 个知识点还不太稳`}
+          </h1>
           <p className="small soft">
             共 {s.asked} 题，答对 {s.correct} 题。{allGood ? "可以开始学习新内容。" : "要补的内容已经排进今日计划。"}
           </p>

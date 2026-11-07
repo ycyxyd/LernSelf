@@ -56,7 +56,7 @@ def helpline() -> str:
 def check_child_message(text: str) -> Check:
     text = text or ""
     if len(text) > 400:
-        return Check(False, "问题有点长啦，可以分成几个小问题，一个一个问我。", "too_long")
+        return Check(False, "问题太长了，请分成几个小问题分别提问。", "too_long")
     if _DISTRESS.search(text):
         return Check(False,
                      "谢谢你愿意告诉我，这件事很重要。请马上告诉爸爸妈妈、老师，或者你信任的大人。"
@@ -65,7 +65,7 @@ def check_child_message(text: str) -> Check:
     for pat, what in _PII:
         if pat.search(text):
             return Check(False,
-                         f"小提醒：{what}这类个人信息不要告诉网上的任何人，包括我哦。我们继续聊学习吧！",
+                         f"提醒：{what}属于个人信息，不要告诉网上的任何人，包括 AI 助教。这条消息没有发送。",
                          "pii")
     return Check(True)
 
