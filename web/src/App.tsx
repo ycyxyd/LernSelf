@@ -1,18 +1,20 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import { onSessionChange, session } from "./lib/api";
 import { MetaProvider } from "./lib/meta";
 import { About, Imprint, Privacy } from "./pages/Legal";
 import { DiagnoseRun, DiagnoseStart } from "./pages/Diagnose";
 import { ChildHome } from "./pages/ChildHome";
 import { Parent, ParentChild } from "./pages/Parent";
+import { Courses } from "./pages/Courses";
+import { Me } from "./pages/Me";
 import { Practice } from "./pages/Practice";
 import { Profiles } from "./pages/Profiles";
 import { ServerSettings } from "./pages/ServerSettings";
 import { SetupPin } from "./pages/SetupPin";
-import { SubjectMapPage } from "./pages/SubjectMap";
 import { TopicPage } from "./pages/Topic";
 import { Login, Register, Welcome } from "./pages/Welcome";
+import { WordList, WordSession, Words } from "./pages/Words";
 
 function useSessionTick() {
   const [, setTick] = useState(0);
@@ -24,6 +26,12 @@ function NeedFamily({ children }: { children: ReactNode }) {
   const loc = useLocation();
   if (!session.family) return <Navigate to="/welcome" replace state={{ from: loc.pathname }} />;
   return <>{children}</>;
+}
+
+/** 旧地址 /learn/:cid/map/... 跳到新的课程页 */
+function LegacyMap() {
+  const { cid, subject, grade } = useParams();
+  return <Navigate to={`/learn/${cid}/courses/${subject}/${grade}`} replace />;
 }
 
 function ScrollTop() {
@@ -71,14 +79,13 @@ export function App() {
               </NeedFamily>
             }
           />
-          <Route
-            path="/learn/:cid/map/:subject/:grade"
-            element={
-              <NeedFamily>
-                <SubjectMapPage />
-              </NeedFamily>
-            }
-          />
+          <Route path="/learn/:cid/courses" element={<NeedFamily><Courses /></NeedFamily>} />
+          <Route path="/learn/:cid/courses/:subject/:grade" element={<NeedFamily><Courses /></NeedFamily>} />
+          <Route path="/learn/:cid/map/:subject/:grade" element={<LegacyMap />} />
+          <Route path="/learn/:cid/words" element={<NeedFamily><Words /></NeedFamily>} />
+          <Route path="/learn/:cid/words/session" element={<NeedFamily><WordSession /></NeedFamily>} />
+          <Route path="/learn/:cid/words/list/:which" element={<NeedFamily><WordList /></NeedFamily>} />
+          <Route path="/learn/:cid/me" element={<NeedFamily><Me /></NeedFamily>} />
           <Route
             path="/learn/:cid/topic/:tid"
             element={

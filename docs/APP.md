@@ -35,7 +35,8 @@ npm run apk:debug   # 不开 Android Studio，直接出 debug APK（需要 Andro
 
 ## 已经做好的
 
-- 图标、启动图（小灯吉祥物）
+- 图标、启动图（深蓝底白色 L 品牌标识，和 Claude Design 设计稿一致）
+- 单词发音：App 里用系统语音（@capacitor-community/text-to-speech 插件），网页里用浏览器的语音朗读。设备没有装英语语音包时，发音按钮没有声音，需要在系统设置里下载英语语音
 - Android 返回键：能后退就后退，在首页按返回退出
 - 禁止明文 HTTP，关闭了 Android 云备份（避免登录令牌被备份到云端）
 - App 里不注册 Service Worker，网页版才注册

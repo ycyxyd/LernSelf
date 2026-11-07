@@ -24,6 +24,7 @@ def _list(name: str, default: str) -> list[str]:
 class Settings:
     data_dir: Path = field(default_factory=lambda: Path(os.environ.get("LERNSELF_DATA_DIR", ROOT / "server" / "data")))
     packs_dir: Path = field(default_factory=lambda: Path(os.environ.get("LERNSELF_PACKS_DIR", ROOT / "content" / "packs")))
+    vocab_dir: Path = field(default_factory=lambda: Path(os.environ.get("LERNSELF_VOCAB_DIR", ROOT / "content" / "vocab")))
     # 商用模式：只加载 license.commercial=true 的内容包
     commercial: bool = field(default_factory=lambda: _bool("LERNSELF_COMMERCIAL"))
     secret: str = field(default_factory=lambda: os.environ.get("LERNSELF_SECRET", ""))
@@ -58,6 +59,7 @@ class Settings:
     def __post_init__(self) -> None:
         self.data_dir = Path(self.data_dir)
         self.packs_dir = Path(self.packs_dir)
+        self.vocab_dir = Path(self.vocab_dir)
         self.data_dir.mkdir(parents=True, exist_ok=True)
         if not self.secret:
             key_file = self.data_dir / ".secret"

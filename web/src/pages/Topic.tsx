@@ -1,7 +1,8 @@
+import { Lightbulb, MessageSquare } from "lucide-react";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { TutorPanel } from "../components/TutorPanel";
-import { ErrorBox, Loading, Mascot, Stars, SUBJECT_ICON, TopBar, useLoad } from "../components/ui";
+import { ErrorBox, Loading, Mastery, SubjectIcon, TopBar, useLoad } from "../components/ui";
 import { api } from "../lib/api";
 
 export function TopicPage() {
@@ -21,89 +22,88 @@ export function TopicPage() {
   const weakPre = t.prerequisites.filter((p) => p.strength === "hard" && (p.stars ?? 0) < 1);
 
   return (
-    <>
-      <TopBar title={t.name} back={`/learn/${cid}/map/${t.subject}/${t.grade}`} />
-      <main className="page narrow">
+    <div className="no-tabs">
+      <TopBar title={t.name} sub={`${t.gradeLabel} · ${t.unit.replace(/^.*?册\s*/, "")}`} back={`/learn/${cid}/courses/${t.subject}/${t.grade}`} />
+      <main className="page with-bar">
         <div className="row" style={{ gap: 6 }}>
           <span className="chip">
-            {SUBJECT_ICON[t.subject]} {t.gradeLabel}
+            <SubjectIcon id={t.subject} size={14} /> {t.gradeLabel}
           </span>
           {t.domain && <span className="chip">{t.domain}</span>}
         </div>
-        <h1 style={{ marginTop: 10 }}>{t.name}</h1>
-        <div className="muted tiny">{t.unit}</div>
+        <h1>{t.name}</h1>
 
-        <div className="card" style={{ marginTop: 14 }}>
-          <div className="row between">
-            <span className="label">我的掌握</span>
-            <Stars n={t.state?.stars ?? 0} />
+        <section className="card row between">
+          <div className="stack tight" style={{ gap: 2 }}>
+            <span className="label">我的掌握度</span>
+            <span className="small muted">
+              {t.state?.attempts ? `做过 ${t.state.attempts} 题，答对 ${t.state.correct ?? 0} 题` : "还没有练习"}
+              {t.state?.due ? " · 到复习时间了" : ""}
+            </span>
           </div>
-          <div className="muted tiny">
-            {t.state?.attempts ? `做过 ${t.state.attempts} 道题，对了 ${t.state.correct ?? 0} 道` : "还没练过"}
-            {t.state?.due ? " · 到复习时间了" : ""}
-          </div>
-        </div>
+          <Mastery n={t.state?.stars ?? 0} />
+        </section>
 
         {t.summary && (
-          <div className="card soft" style={{ marginTop: 14 }}>
-            <h3>要点</h3>
-            <p style={{ margin: 0 }}>{t.summary}</p>
-          </div>
+          <section className="card stack">
+            <h2>要点</h2>
+            <p className="soft">{t.summary}</p>
+          </section>
         )}
         {t.goals.length > 0 && (
-          <div className="card soft" style={{ marginTop: 14 }}>
-            <h3>学会以后我能……</h3>
-            <ul style={{ margin: 0, paddingLeft: "1.2em" }}>
+          <section className="card stack">
+            <h2>学会的标准</h2>
+            <ul style={{ margin: 0, paddingLeft: "1.2em" }} className="soft">
               {t.goals.map((g) => (
                 <li key={g}>{g}</li>
               ))}
             </ul>
-          </div>
+          </section>
         )}
 
-        {weakPre.length > 0 && (
-          <div className="notice" style={{ marginTop: 14 }}>
-            <b>小提醒：</b>这个知识点要用到下面的内容，先看看它们会更轻松。
-          </div>
-        )}
+        {weakPre.length > 0 && <div className="notice">这个知识点要用到下面的先修内容，建议先复习。</div>}
 
-        <div className="stack" style={{ marginTop: 18 }}>
+        <div className="stack">
           {t.questionCount > 0 ? (
             <Link className="btn primary lg block" to={`/learn/${cid}/practice/${t.id}`}>
-              ✏️ 开始练习（{t.questionCount} 道题里挑）
+              开始练习
             </Link>
           ) : (
-            <div className="card soft">这个知识点还没有练习题，可以先请小灯讲一讲。</div>
+            <div className="card small soft">这个知识点还没有练习题，可以先请 AI 助教讲解。</div>
           )}
           <button className="btn lg block" onClick={() => setTutor("explain")}>
-            <Mascot size={30} /> 请小灯讲一讲
+            <Lightbulb size={18} aria-hidden="true" /> AI 助教讲解
           </button>
         </div>
 
         {t.prerequisites.length > 0 && (
-          <section className="section">
-            <h3>先要会的</h3>
-            <div className="trail">
-              {t.prerequisites.map((p) => (
-                <Link key={p.id} to={`/learn/${cid}/topic/${p.id}`} className="stone"
-                  style={{ color: "inherit", textDecoration: "none" }}>
-                  <span className="name">{p.name}</span>
-                  <span className="row between" style={{ width: "100%" }}>
-                    <span className="muted tiny">{p.gradeLabel}{p.strength === "soft" ? " · 有帮助" : ""}</span>
-                    <Stars n={p.stars ?? 0} />
-                  </span>
-                </Link>
-              ))}
+          <section className="stack">
+            <h2>先修知识</h2>
+            <div className="card flush">
+              <div className="rows">
+                {t.prerequisites.map((p) => (
+                  <Link key={p.id} className="r" to={`/learn/${cid}/topic/${p.id}`}>
+                    <div className="grow">
+                      <div>{p.name}</div>
+                      <div className="xsmall muted">
+                        {p.gradeLabel}
+                        {p.strength === "soft" ? " · 有帮助" : " · 必需"}
+                      </div>
+                    </div>
+                    <Mastery n={p.stars ?? 0} />
+                  </Link>
+                ))}
+              </div>
             </div>
           </section>
         )}
         {t.next.length > 0 && (
-          <section className="section">
-            <h3>学会以后可以学</h3>
-            <div className="row">
+          <section className="stack">
+            <h2>后续内容</h2>
+            <div className="row" style={{ gap: 8 }}>
               {t.next.slice(0, 8).map((n) => (
-                <Link key={n.id} to={`/learn/${cid}/topic/${n.id}`} className="chip">
-                  {n.name} →
+                <Link key={n.id} to={`/learn/${cid}/topic/${n.id}`} className="chip" style={{ minHeight: 32 }}>
+                  {n.name}
                 </Link>
               ))}
             </div>
@@ -111,19 +111,14 @@ export function TopicPage() {
         )}
       </main>
       {!tutor && (
-        <button className="btn primary tutor-fab" onClick={() => setTutor("chat")}>
-          <Mascot size={36} /> 问小灯
+        <button className="btn primary tutor-fab round" onClick={() => setTutor("chat")}>
+          <MessageSquare size={18} aria-hidden="true" /> 问 AI 助教
         </button>
       )}
       {tutor && (
-        <TutorPanel
-          cid={cid}
-          topicId={t.id}
-          topicName={t.name}
-          start={tutor === "explain" ? { mode: "explain" } : null}
-          onClose={() => setTutor(null)}
-        />
+        <TutorPanel cid={cid} topicId={t.id} topicName={t.name} start={tutor === "explain" ? { mode: "explain" } : null}
+          onClose={() => setTutor(null)} />
       )}
-    </>
+    </div>
   );
 }

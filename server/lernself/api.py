@@ -12,7 +12,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, Optional
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
@@ -28,6 +28,7 @@ from .mcp_curriculum import KeyGuard, build_mcp
 from .ratelimit import RateLimiter
 from .store import Store
 from .tutor import TutorRequest, TutorService
+from .vocab import VocabStore, apply_result, day_start
 
 log = logging.getLogger("lernself")
 
@@ -36,8 +37,8 @@ PARENT_TTL = 15 * 60
 CONSENT_VERSION = "2026-10"
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
-PRAISE = ["太棒了！", "答对啦！", "真厉害！", "完全正确！", "好样的！"]
-COMFORT = ["没关系，再想想看。", "差一点点，看看解析吧。", "错误是学习的一部分，加油！", "别灰心，我们一起弄懂它。"]
+PRAISE = ["回答正确", "正确", "答对了"]
+COMFORT = ["回答不正确", "这题没答对，先看解析"]
 
 
 # ---------------------------------------------------------------------- 请求体
@@ -71,6 +72,8 @@ class ChildPatch(BaseModel):
     subjects: Optional[list[str]] = None
     dailyGoal: Optional[int] = Field(default=None, ge=3, le=60)
     dailyMinutes: Optional[int] = Field(default=None, ge=0, le=240)   # 0 表示不限
+    vocabBook: Optional[str] = Field(default=None, max_length=40)
+    vocabDaily: Optional[int] = Field(default=None, ge=0, le=50)      # 0 表示只复习不学新词
 
 
 class FamilySettings(BaseModel):
@@ -99,6 +102,13 @@ class AttemptBody(AnswerBody):
     context: str = Field(default="practice", pattern=r"^(practice|review)$")
 
 
+class VocabReviewBody(BaseModel):
+    wordId: str = Field(max_length=60)
+    result: str = Field(pattern=r"^(again|hard|good)$")
+    mode: str = Field(default="card", pattern=r"^(card|choice|spell)$")
+    kind: str = Field(default="review", pattern=r"^(new|review)$")
+
+
 class TutorBody(BaseModel):
     mode: str = Field(pattern=r"^(explain|hint|chat)$")
     topicId: str
@@ -114,6 +124,7 @@ class TutorBody(BaseModel):
 def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = None) -> FastAPI:
     cfg = cfg or Settings()
     content = ContentStore(cfg.packs_dir, cfg.commercial)
+    vocab = VocabStore(cfg.vocab_dir, cfg.commercial)
     store = Store(cfg.db_path)
     tutor_service = tutor or TutorService(cfg)
     limiter = RateLimiter()
@@ -138,6 +149,7 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
 
     app = FastAPI(title="LernSelf API", version="0.1.0", lifespan=lifespan)
     app.state.cfg, app.state.content, app.state.store, app.state.tutor = cfg, content, store, tutor_service
+    app.state.vocab = vocab
     app.add_middleware(CORSMiddleware, allow_origins=cfg.cors_origins, allow_credentials=False,
                        allow_methods=["*"], allow_headers=["*"])
     if mcp_asgi is not None:
@@ -205,6 +217,8 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
             "consentVersion": CONSENT_VERSION,
             "operator": cfg.operator,
             "tutorLogDays": cfg.tutor_log_days,
+            "vocabPacks": vocab.packs_public(),
+            "vocabBlocked": vocab.blocked,
         }
 
     # ------------------------------------------------------------------ 账号
@@ -295,6 +309,12 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
             settings["dailyGoal"] = body.dailyGoal
         if body.dailyMinutes is not None:
             settings["dailyMinutes"] = body.dailyMinutes
+        if body.vocabBook is not None:
+            if body.vocabBook not in vocab.books:
+                raise HTTPException(400, "没有这个词库")
+            settings["vocabBook"] = body.vocabBook
+        if body.vocabDaily is not None:
+            settings["vocabDaily"] = body.vocabDaily
         store.update_child(cid, nickname=body.nickname, avatar=body.avatar, grade=body.grade,
                            settings=settings or None)
         return store.child(cid)
@@ -383,7 +403,18 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
     def check_time_limit(child: dict[str, Any]) -> None:
         limit = int(child["settings"].get("dailyMinutes") or 0)
         if limit and minutes_today(child["id"]) >= limit:
-            raise HTTPException(423, "今天的学习时间用完啦，休息一下，明天再来！")
+            raise HTTPException(423, "今天的学习时间已用完，明天再继续")
+
+    def vocab_daily(child: dict[str, Any]) -> int:
+        v = child["settings"].get("vocabDaily")
+        return 10 if v is None else int(v)
+
+    def vocab_brief(child: dict[str, Any]) -> Optional[dict[str, Any]]:
+        book = vocab.book_for(child)
+        if not book:
+            return None
+        o = vocab.overview(book, store.vocab_states(child["id"]), vocab_daily(child))
+        return {"book": book.name, **o["today"], "learned": o["totals"]["learned"]}
 
     @app.get("/api/children/{cid}/home")
     def home(cid: str, fid: str = Depends(family_auth)) -> dict[str, Any]:
@@ -412,6 +443,7 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
             "stars": sum(M.stars(s.p) for s in states.values()),
             "subjects": subject_list,
             "diagnosed": sorted({d["subject"] for d in store.diagnoses(cid) if d["done"]}),
+            "vocab": vocab_brief(child),
         }
 
     @app.get("/api/children/{cid}/map/{subject}/{grade}")
@@ -588,7 +620,7 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
         out: dict[str, Any] = {
             "correct": ok, "reason": reason, "reveal": q.reveal(), "state": st.public(),
             "starsBefore": before, "starsAfter": after,
-            "message": (PRAISE if ok else COMFORT)[n % 5 if ok else n % 4],
+            "message": (PRAISE if ok else COMFORT)[n % (len(PRAISE) if ok else len(COMFORT))],
         }
         if not ok and st.attempts >= 3 and st.p < 0.25:
             weak_pre = sorted(content.prereqs.get(q.topic, []),
@@ -605,10 +637,10 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
     async def tutor_route(cid: str, body: TutorBody, fid: str = Depends(family_auth)) -> StreamingResponse:
         child = own_child(cid, fid)
         topic_or_404(body.topicId)
-        limiter.check(f"tutor:{cid}", limit=12, window=60, message="小灯有点忙，等一会儿再问吧")
+        limiter.check(f"tutor:{cid}", limit=12, window=60, message="AI 助教正忙，请稍后再问")
         limiter.hit(f"tutor:{cid}")
         if store.tutor_count_today(cid) >= cfg.tutor_daily_limit:
-            raise HTTPException(429, "今天和小灯聊得够多啦，明天再来吧！")
+            raise HTTPException(429, "今天的 AI 助教次数已用完，明天再来")
         detail = content.topic_detail(body.topicId)
         qinfo = None
         if body.questionId and body.questionId in content.questions:
@@ -633,6 +665,64 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
 
         return StreamingResponse(events(), media_type="text/event-stream",
                                  headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+    # ------------------------------------------------------------------ 背单词
+    @app.get("/api/vocab/books")
+    def vocab_books() -> dict[str, Any]:
+        return {"books": [b.public() for b in vocab.books.values()], "packs": vocab.packs_public()}
+
+    @app.get("/api/children/{cid}/vocab")
+    def vocab_overview(cid: str, fid: str = Depends(family_auth)) -> dict[str, Any]:
+        child = own_child(cid, fid)
+        o = vocab.overview(vocab.book_for(child), store.vocab_states(cid), vocab_daily(child))
+        return {**o, "minutesToday": minutes_today(cid), "dailyMinutes": child["settings"].get("dailyMinutes", 0)}
+
+    @app.post("/api/children/{cid}/vocab/session")
+    def vocab_session(cid: str, fid: str = Depends(family_auth)) -> dict[str, Any]:
+        child = own_child(cid, fid)
+        check_time_limit(child)
+        book = vocab.book_for(child)
+        if not book:
+            raise HTTPException(404, "还没有可用的词库")
+        return vocab.build_session(book, store.vocab_states(cid), vocab_daily(child), seed=f"{cid}:{day_start()}")
+
+    @app.post("/api/children/{cid}/vocab/review")
+    def vocab_review(cid: str, body: VocabReviewBody, fid: str = Depends(family_auth)) -> dict[str, Any]:
+        own_child(cid, fid)
+        if body.wordId not in vocab.words:
+            raise HTTPException(404, "没有这个单词")
+        limiter.check(f"vocab:{cid}", limit=120, window=60, message="操作太快了，请稍后再试")
+        limiter.hit(f"vocab:{cid}")
+        st = store.vocab_states(cid).get(body.wordId)
+        st = apply_result(st, body.wordId, body.result)
+        store.save_vocab(cid, st, body.result, body.mode, body.kind)
+        return {"state": st.public()}
+
+    @app.get("/api/children/{cid}/vocab/words")
+    def vocab_words(cid: str, which: str = Query(default="wrong", alias="list"),
+                    fid: str = Depends(family_auth)) -> list[dict[str, Any]]:
+        own_child(cid, fid)
+        states = [s for s in store.vocab_states(cid).values() if s.word in vocab.words]
+        if which == "wrong":
+            states = sorted((s for s in states if s.wrong > 0 and not s.mastered), key=lambda s: -s.last_at)
+        elif which == "mastered":
+            states = sorted((s for s in states if s.mastered), key=lambda s: -s.last_at)
+        elif which == "learned":
+            states = sorted(states, key=lambda s: -s.last_at)
+        else:
+            raise HTTPException(400, "list 只能是 wrong、learned 或 mastered")
+        return [{**vocab.words[s.word].public(), "state": s.public()} for s in states[:300]]
+
+    def vocab_report(cid: str, child: dict[str, Any]) -> Optional[dict[str, Any]]:
+        book = vocab.book_for(child)
+        if not book:
+            return None
+        o = vocab.overview(book, store.vocab_states(cid), vocab_daily(child))
+        logs = store.vocab_log(cid, since=time.time() - 7 * 86400)
+        return {"book": book.public(), "books": o["books"], "dailyNew": o["dailyNew"], "totals": o["totals"],
+                "weekReviews": len(logs), "weekNew": sum(1 for x in logs if x["kind"] == "new"),
+                "weekCorrect": sum(1 for x in logs if x["result"] != "again"),
+                "recentWrong": [w["word"] for w in o["recentWrong"]]}
 
     # ------------------------------------------------------------------ 家长报告
     @app.get("/api/family/children/{cid}/report")
@@ -674,6 +764,7 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
             "diagnoses": list_diagnoses(cid, fid),
             "tutor": {"flagged": [t for t in tutor_log if t["flagged"]][:20], "recent": tutor_log[:40],
                       "today": store.tutor_count_today(cid), "limit": cfg.tutor_daily_limit},
+            "vocab": vocab_report(cid, child),
         }
 
     # ------------------------------------------------------------------ 前端静态文件（单容器部署）

@@ -56,7 +56,7 @@ cp deeptutor/mcp.json data/deeptutor/user/settings/mcp.json   # 把里面的密�
 docker compose --profile ai restart deeptutor
 ```
 
-如果 DeepTutor 开了登录，把它的账号填到 `DEEPTUTOR_USERNAME` / `DEEPTUTOR_PASSWORD`。DeepTutor 连不上或出错时，小灯自动改用离线讲解。
+如果 DeepTutor 开了登录，把它的账号填到 `DEEPTUTOR_USERNAME` / `DEEPTUTOR_PASSWORD`。DeepTutor 连不上或出错时，AI 助教自动改用离线讲解。
 
 ### 不用 DeepTutor，直接接模型
 
@@ -87,7 +87,8 @@ LERNSELF_COMMERCIAL=true
 | `LERNSELF_COMMERCIAL` | `false` | 商用模式 |
 | `LERNSELF_CORS` | 本机开发地址 + App | 允许跨域的来源 |
 | `TUTOR_BACKEND` | `offline` | `offline` / `openai` / `deeptutor` |
-| `TUTOR_DAILY_LIMIT` | `60` | 每个孩子每天问小灯的次数上限 |
+| `TUTOR_DAILY_LIMIT` | `60` | 每个孩子每天问 AI 助教的次数上限 |
 | `TUTOR_LOG_DAYS` | `90` | 对话记录保留天数 |
 | `LERNSELF_CURRICULUM_KEY` | 空 | 课程 MCP 服务密钥，空则关闭 |
+| `LERNSELF_VOCAB_DIR` | `content/vocab` | 单词词库目录 |
 | `OPERATOR_NAME` / `_ADDRESS` / `_EMAIL` | 空 | Impressum 和隐私说明 |

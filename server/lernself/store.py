@@ -1,4 +1,4 @@
-"""SQLite 持久化：家庭账号、孩子档案、掌握度、作答记录、诊断会话、AI 对话记录。
+"""SQLite 持久化：家庭账号、孩子档案、掌握度、作答记录、诊断会话、AI 对话记录、背单词记录。
 
 数据最小化：孩子只存昵称、头像编号和年级，不存真实姓名、学校、生日。
 """
@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any, Iterable, Optional
 
 from .mastery import TopicState
+from .vocab import VocabState
 
 SCHEMA = """
 PRAGMA journal_mode=WAL;
@@ -79,6 +80,29 @@ CREATE TABLE IF NOT EXISTS tutor_log (
     created_at REAL NOT NULL
 );
 CREATE INDEX IF NOT EXISTS tutor_child ON tutor_log(child_id, created_at);
+CREATE TABLE IF NOT EXISTS vocab_state (
+    child_id TEXT NOT NULL REFERENCES children(id) ON DELETE CASCADE,
+    word_id TEXT NOT NULL,
+    step INTEGER NOT NULL DEFAULT 0,
+    due REAL NOT NULL DEFAULT 0,
+    reps INTEGER NOT NULL DEFAULT 0,
+    lapses INTEGER NOT NULL DEFAULT 0,
+    correct INTEGER NOT NULL DEFAULT 0,
+    wrong INTEGER NOT NULL DEFAULT 0,
+    first_at REAL NOT NULL DEFAULT 0,
+    last_at REAL NOT NULL DEFAULT 0,
+    PRIMARY KEY (child_id, word_id)
+);
+CREATE TABLE IF NOT EXISTS vocab_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    child_id TEXT NOT NULL REFERENCES children(id) ON DELETE CASCADE,
+    word_id TEXT NOT NULL,
+    result TEXT NOT NULL,
+    mode TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    created_at REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS vocab_log_child ON vocab_log(child_id, created_at);
 """
 
 
@@ -214,14 +238,18 @@ class Store:
         return [dict(r) for r in rows]
 
     def active_days(self, cid: str, days: int = 60) -> list[str]:
-        rows = self._all("SELECT DISTINCT date(created_at, 'unixepoch', 'localtime') d FROM attempts "
-                         "WHERE child_id=? AND created_at>=? ORDER BY d DESC", (cid, _now() - days * 86400))
+        since = _now() - days * 86400
+        rows = self._all("SELECT DISTINCT date(created_at, 'unixepoch', 'localtime') d FROM ("
+                         "SELECT created_at FROM attempts WHERE child_id=? AND created_at>=? UNION ALL "
+                         "SELECT created_at FROM vocab_log WHERE child_id=? AND created_at>=?) ORDER BY d DESC",
+                         (cid, since, cid, since))
         return [r["d"] for r in rows]
 
     def active_seconds(self, cid: str, since: float) -> float:
-        """估算学习时长：相邻两次作答的间隔累加，单个间隔最多算 3 分钟，第一题算 1 分钟。"""
-        rows = self._all("SELECT created_at FROM attempts WHERE child_id=? AND created_at>=? ORDER BY created_at",
-                         (cid, since))
+        """估算学习时长：相邻两次作答（做题和背单词）的间隔累加，单个间隔最多算 3 分钟，第一次算 1 分钟。"""
+        rows = self._all("SELECT created_at FROM attempts WHERE child_id=? AND created_at>=? UNION ALL "
+                         "SELECT created_at FROM vocab_log WHERE child_id=? AND created_at>=? ORDER BY created_at",
+                         (cid, since, cid, since))
         total, prev = 0.0, None
         for r in rows:
             t = r["created_at"]
@@ -274,6 +302,30 @@ class Store:
                          "ORDER BY id DESC LIMIT ?", (cid, limit))
         return [dict(r) for r in rows]
 
+    # ------------------------------------------------------------------ 背单词
+    def vocab_states(self, cid: str) -> dict[str, VocabState]:
+        rows = self._all("SELECT * FROM vocab_state WHERE child_id=?", (cid,))
+        return {r["word_id"]: VocabState(word=r["word_id"], step=r["step"], due=r["due"], reps=r["reps"],
+                                         lapses=r["lapses"], correct=r["correct"], wrong=r["wrong"],
+                                         first_at=r["first_at"], last_at=r["last_at"]) for r in rows}
+
+    def save_vocab(self, cid: str, s: VocabState, result: str, mode: str, kind: str) -> None:
+        with self._lock:
+            self.db.execute(
+                "INSERT INTO vocab_state (child_id, word_id, step, due, reps, lapses, correct, wrong, first_at, last_at) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(child_id, word_id) DO UPDATE SET step=excluded.step, "
+                "due=excluded.due, reps=excluded.reps, lapses=excluded.lapses, correct=excluded.correct, "
+                "wrong=excluded.wrong, first_at=excluded.first_at, last_at=excluded.last_at",
+                (cid, s.word, s.step, s.due, s.reps, s.lapses, s.correct, s.wrong, s.first_at, s.last_at))
+            self.db.execute("INSERT INTO vocab_log (child_id, word_id, result, mode, kind, created_at) "
+                            "VALUES (?,?,?,?,?,?)", (cid, s.word, result, mode, kind, s.last_at))
+            self.db.commit()
+
+    def vocab_log(self, cid: str, since: float = 0, limit: int = 5000) -> list[dict[str, Any]]:
+        rows = self._all("SELECT word_id, result, mode, kind, created_at FROM vocab_log WHERE child_id=? "
+                         "AND created_at>=? ORDER BY id DESC LIMIT ?", (cid, since, limit))
+        return [dict(r) for r in rows]
+
     # ------------------------------------------------------------------ 导出
     def export_child(self, cid: str) -> dict[str, Any]:
         return {
@@ -282,4 +334,6 @@ class Store:
             "attempts": self.attempts(cid, limit=100000),
             "diagnoses": self.diagnoses(cid, limit=1000),
             "tutor": self.tutor_log(cid, limit=100000),
+            "vocab": [dict(r) for r in self._all("SELECT * FROM vocab_state WHERE child_id=?", (cid,))],
+            "vocabLog": self.vocab_log(cid, limit=1000000),
         }

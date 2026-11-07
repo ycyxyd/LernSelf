@@ -1,6 +1,6 @@
+import { Lightbulb, Send, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { streamTutor, type TutorAsk } from "../lib/api";
-import { Mascot } from "./ui";
 
 interface Msg {
   role: "tutor" | "child";
@@ -18,7 +18,7 @@ interface Props {
   onClose: () => void;
 }
 
-const QUICK = ["能举个生活中的例子吗？", "我还是不太明白", "再出一道小题考考我"];
+const QUICK = ["举一个生活中的例子", "我还是不太明白", "出一道小题考考我"];
 
 export function TutorPanel({ cid, topicId, topicName, start, questionId, onClose }: Props) {
   const [msgs, setMsgs] = useState<Msg[]>([]);
@@ -89,23 +89,23 @@ export function TutorPanel({ cid, topicId, topicName, start, questionId, onClose
 
   return (
     <>
-      <div className="backdrop tutor" onClick={onClose} />
-      <section className="tutor-sheet" role="dialog" aria-label="和小灯聊聊">
+      <div className="backdrop light" onClick={onClose} />
+      <section className="tutor-sheet" role="dialog" aria-label="AI 助教">
         <div className="tutor-head">
-          <Mascot size={44} mood={busy ? "think" : "happy"} />
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <b>小灯</b>
-            <div className="muted tiny" style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-              AI 学习小助手 · {topicName}
-            </div>
+          <span className="icon-box accent">
+            <Lightbulb size={20} strokeWidth={1.8} aria-hidden="true" />
+          </span>
+          <div className="grow">
+            <b>AI 助教</b>
+            <div className="xsmall muted ellipsis">{topicName}</div>
           </div>
           <button className="btn icon ghost" onClick={onClose} aria-label="关闭">
-            ✕
+            <X size={20} />
           </button>
         </div>
         <div className="tutor-body" ref={bodyRef} aria-live="polite">
           {msgs.length === 0 && (
-            <div className="bubble tutor">你好！我是小灯，一个 AI 学习小助手。关于「{topicName}」有什么不懂的，都可以问我。</div>
+            <div className="bubble tutor">关于「{topicName}」有什么不懂的，可以直接问我。</div>
           )}
           {msgs.map((m, i) => (
             <div
@@ -117,7 +117,7 @@ export function TutorPanel({ cid, topicId, topicName, start, questionId, onClose
               {m.text}
             </div>
           ))}
-          {err && <div className="notice bad tiny">{err}</div>}
+          {err && <div className="notice bad">{err}</div>}
         </div>
         <div className="quick">
           {QUICK.map((q) => (
@@ -134,24 +134,17 @@ export function TutorPanel({ cid, topicId, topicName, start, questionId, onClose
           }}
         >
           <label className="sr-only" htmlFor="tutor-in">
-            问小灯
+            向 AI 助教提问
           </label>
-          <input
-            id="tutor-in"
-            className="input"
-            value={input}
-            maxLength={400}
-            placeholder="问小灯一个问题…"
-            onChange={(e) => setInput(e.target.value)}
-            autoComplete="off"
-          />
-          <button className="btn primary" disabled={busy || !input.trim()}>
-            发送
+          <input id="tutor-in" className="input" value={input} maxLength={400} placeholder="输入问题"
+            onChange={(e) => setInput(e.target.value)} autoComplete="off" />
+          <button className="btn primary icon" disabled={busy || !input.trim()} aria-label="发送">
+            <Send size={18} />
           </button>
         </form>
-        <div className="muted tiny center" style={{ padding: "0 12px 8px" }}>
-          小灯是 AI，也会出错。不要告诉它你的真实姓名、住址和电话。
-        </div>
+        <p className="xsmall muted center" style={{ padding: "0 16px 10px" }}>
+          AI 助教的回答可能有错。不要告诉它真实姓名、住址和电话。
+        </p>
       </section>
     </>
   );

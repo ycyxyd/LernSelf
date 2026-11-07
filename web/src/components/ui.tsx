@@ -1,79 +1,65 @@
+import {
+  Atom,
+  BookOpen,
+  BookOpenText,
+  Calculator,
+  ChevronLeft,
+  House,
+  Languages,
+  Map as MapIcon,
+  UserRound,
+  type LucideIcon,
+} from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 
-export const AVATARS = ["🐼", "🦊", "🐰", "🐯", "🐨", "🐸", "🦁", "🐧", "🐳", "🦄", "🐶", "🐱"];
-const AVATAR_BG = [
-  "#e8f0ff",
-  "#ffe6d6",
-  "#ffe8f0",
-  "#fff1c9",
-  "#e9eef2",
-  "#e2f5e8",
-  "#fff0d6",
-  "#e3f1ff",
-  "#dff4f6",
-  "#f1e8ff",
-  "#f6ead9",
-  "#ffeede",
+/** 头像：昵称第一个字 + 家长选的颜色（12 种）。 */
+export const AVATAR_COLORS = [
+  "#2D5BE3", "#12795A", "#B54708", "#7A4CE0", "#C11574", "#0E7090",
+  "#475467", "#B42318", "#3B7C0F", "#155EEF", "#C4320A", "#6941C6",
 ];
 
-export function Avatar({ i, size }: { i: number; size?: "sm" | "lg" }) {
-  const idx = ((i % AVATARS.length) + AVATARS.length) % AVATARS.length;
+export function avatarStyle(i: number) {
+  const c = AVATAR_COLORS[((i % AVATAR_COLORS.length) + AVATAR_COLORS.length) % AVATAR_COLORS.length];
+  return {
+    background: `color-mix(in srgb, ${c} 14%, var(--surface))`,
+    color: `color-mix(in srgb, ${c} 80%, var(--text))`,
+    borderColor: `color-mix(in srgb, ${c} 25%, var(--line))`,
+  };
+}
+
+export function Avatar({ i, name, size }: { i: number; name: string; size?: "sm" | "lg" }) {
   return (
-    <span className={`avatar ${size ?? ""}`} style={{ background: AVATAR_BG[idx] }} aria-hidden="true">
-      {AVATARS[idx]}
+    <span className={`avatar ${size ?? ""}`} style={avatarStyle(i)} aria-hidden="true">
+      {Array.from(name.trim())[0] ?? "?"}
     </span>
   );
 }
 
-export function Stars({ n, max = 3, label = true }: { n: number; max?: number; label?: boolean }) {
+/** 掌握度：3 个点。 */
+export function Mastery({ n, max = 3 }: { n: number; max?: number }) {
   return (
-    <span className="stars" aria-label={label ? `${n} 颗星` : undefined} role={label ? "img" : undefined}>
+    <span className="dots" role="img" aria-label={`掌握度 ${n} / ${max}`}>
       {Array.from({ length: max }, (_, i) => (
-        <span key={i} className={i < n ? "on" : "off"} aria-hidden="true">
-          ★
-        </span>
+        <i key={i} className={i < n ? "on" : ""} />
       ))}
     </span>
   );
 }
 
-/** 小灯：LernSelf 原创的吉祥物，一盏会说话的小台灯。 */
-export function Mascot({ size = 56, mood = "happy" }: { size?: number; mood?: "happy" | "think" | "cheer" }) {
-  return (
-    <svg className="mascot" width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
-      <circle cx="32" cy="27" r="22" fill="#ffd166" opacity="0.35" />
-      <path d="M14 30 C14 14 50 14 50 30 L46 40 L18 40 Z" fill="#ffb703" stroke="#2b2118" strokeWidth="3" strokeLinejoin="round" />
-      <rect x="22" y="40" width="20" height="7" rx="3" fill="#ffffff" stroke="#2b2118" strokeWidth="3" />
-      <rect x="25" y="47" width="14" height="7" rx="3" fill="#13897c" stroke="#2b2118" strokeWidth="3" />
-      {mood === "think" ? (
-        <>
-          <circle cx="25" cy="28" r="2.6" fill="#2b2118" />
-          <circle cx="39" cy="28" r="2.6" fill="#2b2118" />
-          <path d="M27 34 L37 34" stroke="#2b2118" strokeWidth="2.6" strokeLinecap="round" />
-        </>
-      ) : (
-        <>
-          <path d="M22 28 Q25 24 28 28" stroke="#2b2118" strokeWidth="2.6" fill="none" strokeLinecap="round" />
-          <path d="M36 28 Q39 24 42 28" stroke="#2b2118" strokeWidth="2.6" fill="none" strokeLinecap="round" />
-          <path
-            d={mood === "cheer" ? "M25 32 Q32 40 39 32 Z" : "M26 33 Q32 37 38 33"}
-            stroke="#2b2118"
-            strokeWidth="2.6"
-            fill={mood === "cheer" ? "#e85d50" : "none"}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </>
-      )}
-      <circle cx="20" cy="33" r="2.4" fill="#e85d50" opacity="0.5" />
-      <circle cx="44" cy="33" r="2.4" fill="#e85d50" opacity="0.5" />
-      <path d="M32 6 L32 2 M48 12 L51 9 M16 12 L13 9" stroke="#ffb703" strokeWidth="3" strokeLinecap="round" />
-    </svg>
-  );
+export const SUBJECT_ICON: Record<string, LucideIcon> = {
+  math: Calculator,
+  chinese: BookOpenText,
+  english: Languages,
+  physics: Atom,
+};
+
+export function SubjectIcon({ id, size = 18 }: { id: string; size?: number }) {
+  const I = SUBJECT_ICON[id] ?? BookOpen;
+  return <I size={size} strokeWidth={1.8} aria-hidden="true" />;
 }
 
-export function Loading({ text = "加载中…" }: { text?: string }) {
+export function Loading({ text = "加载中" }: { text?: string }) {
   return (
     <div className="loading" role="status">
       <div className="spin" />
@@ -86,10 +72,10 @@ export function ErrorBox({ error, onRetry }: { error: unknown; onRetry?: () => v
   const msg = error instanceof Error ? error.message : String(error);
   return (
     <div className="notice bad" role="alert">
-      <div>{msg}</div>
+      <div className="grow">{msg}</div>
       {onRetry && (
-        <button className="btn" style={{ marginTop: 10 }} onClick={onRetry}>
-          再试一次
+        <button className="btn" onClick={onRetry}>
+          重试
         </button>
       )}
     </div>
@@ -98,31 +84,75 @@ export function ErrorBox({ error, onRetry }: { error: unknown; onRetry?: () => v
 
 export function TopBar({
   title,
+  sub,
   back,
   right,
+  wide,
 }: {
   title?: ReactNode;
+  sub?: ReactNode;
   back?: string | true;
   right?: ReactNode;
+  wide?: boolean;
 }) {
   const nav = useNavigate();
   return (
-    <header className="topbar">
+    <header className={`topbar ${wide ? "wide" : ""}`}>
       <div className="topbar-inner">
         {back &&
           (back === true ? (
             <button className="btn icon ghost" onClick={() => nav(-1)} aria-label="返回">
-              ←
+              <ChevronLeft size={22} />
             </button>
           ) : (
             <Link className="btn icon ghost" to={back} aria-label="返回">
-              ←
+              <ChevronLeft size={22} />
             </Link>
           ))}
-        <div className="topbar-title">{title}</div>
-        {right}
+        <div className="topbar-title">
+          {title && <b>{title}</b>}
+          {sub && <span>{sub}</span>}
+        </div>
+        {right && <div className="topbar-right">{right}</div>}
       </div>
     </header>
+  );
+}
+
+const TABS = [
+  { to: "", label: "今日", icon: House, end: true },
+  { to: "/words", label: "单词", icon: BookOpen, end: false },
+  { to: "/courses", label: "课程", icon: MapIcon, end: false },
+  { to: "/me", label: "我的", icon: UserRound, end: false },
+];
+
+/** 孩子端外框：手机上底部四个标签，宽屏上左侧导航。 */
+export function ChildShell({ cid, children }: { cid: string; children: ReactNode }) {
+  const base = `/learn/${cid}`;
+  return (
+    <div className="shell with-tabs">
+      <nav className="siderail" aria-label="主导航">
+        <div className="brand">
+          <span className="brand-mark">L</span>
+          LernSelf
+        </div>
+        {TABS.map((t) => (
+          <NavLink key={t.label} to={base + t.to} end={t.end} className={({ isActive }) => `nav ${isActive ? "active" : ""}`}>
+            <t.icon size={20} strokeWidth={1.8} aria-hidden="true" />
+            {t.label}
+          </NavLink>
+        ))}
+      </nav>
+      <div className="shell-main">{children}</div>
+      <nav className="tabbar" aria-label="主导航">
+        {TABS.map((t) => (
+          <NavLink key={t.label} to={base + t.to} end={t.end} className={({ isActive }) => (isActive ? "active" : "")}>
+            <t.icon size={22} strokeWidth={1.8} aria-hidden="true" />
+            {t.label}
+          </NavLink>
+        ))}
+      </nav>
+    </div>
   );
 }
 
@@ -158,43 +188,29 @@ export function useLoad<T>(fn: () => Promise<T>, deps: unknown[]) {
   return { data, error, loading, reload: () => setTick((t) => t + 1), setData };
 }
 
-const CONFETTI_COLORS = ["#ffb703", "#13897c", "#e85d50", "#3b7ff0", "#7e57e8"];
-
-export function Confetti({ show }: { show: boolean }) {
-  const [pieces, setPieces] = useState<{ left: number; delay: number; color: string }[]>([]);
-  useEffect(() => {
-    if (!show) return;
-    setPieces(
-      Array.from({ length: 36 }, (_, i) => ({
-        left: Math.random() * 100,
-        delay: Math.random() * 0.5,
-        color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
-      })),
-    );
-    const t = setTimeout(() => setPieces([]), 2400);
-    return () => clearTimeout(t);
-  }, [show]);
-  if (!pieces.length) return null;
-  return (
-    <div className="confetti" aria-hidden="true">
-      {pieces.map((p, i) => (
-        <i key={i} style={{ left: `${p.left}%`, animationDelay: `${p.delay}s`, background: p.color }} />
-      ))}
-    </div>
-  );
-}
-
-export const SUBJECT_ICON: Record<string, string> = { math: "🔢", chinese: "📖", english: "🔤", physics: "🔭" };
-
-export function Modal({ children, onClose }: { children: ReactNode; onClose?: () => void }) {
+export function Modal({ children, onClose, label }: { children: ReactNode; onClose?: () => void; label?: string }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose?.();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
   return (
-    <div className="modal" role="dialog" aria-modal="true" onClick={(e) => e.target === e.currentTarget && onClose?.()}>
+    <div className="modal" role="dialog" aria-modal="true" aria-label={label}
+      onClick={(e) => e.target === e.currentTarget && onClose?.()}>
       <div className="modal-card">{children}</div>
     </div>
   );
+}
+
+export function greeting(): string {
+  const h = new Date().getHours();
+  if (h < 11) return "早上好";
+  if (h < 14) return "中午好";
+  if (h < 18) return "下午好";
+  return "晚上好";
+}
+
+export function todayLabel(): string {
+  const d = new Date();
+  return `${d.getMonth() + 1} 月 ${d.getDate()} 日 星期${"日一二三四五六"[d.getDay()]}`;
 }

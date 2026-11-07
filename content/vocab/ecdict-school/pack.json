@@ -1,0 +1,37 @@
+{
+  "id": "ecdict-school",
+  "name": "中小学英语词汇",
+  "version": "ecdict-39cfb967",
+  "license": {
+    "spdx": "MIT",
+    "url": "https://github.com/skywind3000/ECDICT/blob/master/LICENSE",
+    "commercial": true,
+    "attribution": "单词、音标和中文释义来自 ECDICT（Copyright (c) 2025 Linwei，MIT 许可）。LernSelf 按中考、高考标签和词频选词，删去了专业领域的义项，统一了音标符号。",
+    "source": "https://github.com/skywind3000/ECDICT",
+    "commit": "39cfb9672c0906b63569e0453c2e6abfb9ab182a"
+  },
+  "review_status": "machine-cleaned",
+  "books": [
+    {
+      "id": "primary",
+      "name": "小学核心词",
+      "level": "小学",
+      "description": "中考词表里最常用的 600 个词，按词频排序",
+      "count": 600
+    },
+    {
+      "id": "zk",
+      "name": "中考词汇",
+      "level": "初中",
+      "description": "初中毕业要求的词汇，按词频排序",
+      "count": 1601
+    },
+    {
+      "id": "gk",
+      "name": "高考词汇",
+      "level": "高中",
+      "description": "高中毕业要求的词汇，按词频排序",
+      "count": 3668
+    }
+  ]
+}

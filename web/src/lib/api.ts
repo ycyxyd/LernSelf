@@ -15,6 +15,11 @@ import type {
   TopicDetail,
   TutorEvent,
   Unit,
+  VocabListItem,
+  VocabOverview,
+  VocabResult,
+  VocabSession,
+  VocabTask,
 } from "./types";
 
 const K_SERVER = "ls.server";
@@ -213,6 +218,13 @@ export const api = {
     post<DiagPayload>(`/api/children/${cid}/diagnoses`, b),
   diagnoses: (cid: string) => get<DiagListItem[]>(`/api/children/${cid}/diagnoses`),
   diagnosis: (cid: string, did: string) => get<DiagPayload>(`/api/children/${cid}/diagnoses/${did}`),
+  vocab: (cid: string) => get<VocabOverview>(`/api/children/${cid}/vocab`),
+  vocabSession: (cid: string) => post<VocabSession>(`/api/children/${cid}/vocab/session`),
+  vocabReview: (cid: string, b: { wordId: string; result: VocabResult; mode: VocabTask; kind: "new" | "review" }) =>
+    post<{ state: VocabListItem["state"] }>(`/api/children/${cid}/vocab/review`, b),
+  vocabWords: (cid: string, list: "wrong" | "learned" | "mastered") =>
+    get<VocabListItem[]>(`/api/children/${cid}/vocab/words?list=${list}`),
+
   answerDiagnosis: (
     cid: string,
     did: string,

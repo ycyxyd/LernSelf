@@ -97,3 +97,52 @@ content/packs/my-pack/
 ```bash
 cd server && pytest -q    # 其中一项测试会检查每道题的参考答案都能被判题器判对
 ```
+
+# 单词词库包
+
+背单词用的词库放在 `content/vocab/` 下，一个目录一个包，服务器启动时全部加载（商用模式下只加载 `license.commercial=true` 的包）。
+
+```
+content/vocab/ecdict-school/
+  pack.json    元数据、许可、词书列表
+  words.json   词条
+  LICENSE      上游许可原文（MIT）
+```
+
+## pack.json
+
+```json
+{
+  "id": "ecdict-school",
+  "name": "中小学英语词汇",
+  "version": "ecdict-39cfb967",
+  "license": { "spdx": "MIT", "url": "…", "commercial": true, "attribution": "…", "source": "…", "commit": "…" },
+  "review_status": "machine-cleaned",
+  "books": [
+    { "id": "primary", "name": "小学核心词", "level": "小学", "description": "…", "count": 600 },
+    { "id": "zk", "name": "中考词汇", "level": "初中", "description": "…", "count": 1601 },
+    { "id": "gk", "name": "高考词汇", "level": "高中", "description": "…", "count": 3668 }
+  ]
+}
+```
+
+词书 id 在所有词库包里要唯一。孩子默认用的词书：六年级及以下 `primary`，七到九年级 `zk`，高中 `gk`；家长可以在家长中心改。
+
+## words.json
+
+```json
+[{ "id": "environment", "w": "environment", "ph": "ɪnˈvaɪrənmənt",
+   "s": [["n.", "环境；外界；围绕"]], "f": { "复数": "environments" }, "b": ["gk", "zk"], "r": 855 }]
+```
+
+| 字段 | 说明 |
+| --- | --- |
+| `id` | 小写单词，所有词库包里唯一 |
+| `w` | 显示的拼写（拼写练习按它判断，不分大小写） |
+| `ph` | 音标，不带斜杠 |
+| `s` | 释义：`[词性, 义项]` 的列表，义项之间用全角分号。第一个词性的前两个义项会作为选择题的选项 |
+| `f` | 词形，可选：复数、过去式、过去分词、现在分词、第三人称单数、比较级、最高级 |
+| `b` | 属于哪些词书 |
+| `r` | 排序用的词频名次，越小越先学 |
+
+用 `tools/import_ecdict.py` 可以从 ECDICT 重新生成；自己的词库照这个格式写一个新目录即可，比如请老师审核过释义的版本。

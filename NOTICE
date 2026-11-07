@@ -19,6 +19,36 @@ cn-math-taxonomy (knowledge graph, question bank)
   unchanged. Provided as-is, without warranties (CC BY-NC 4.0, Section 5).
   Located in content/packs/cn-taxonomy/. Not loaded in commercial mode.
 
+ECDICT (English-Chinese dictionary data, used for the daily vocabulary)
+  https://github.com/skywind3000/ECDICT
+  Commit 39cfb9672c0906b63569e0453c2e6abfb9ab182a
+  Copyright (c) 2025 Linwei
+  License: MIT
+  Modifications: about 3,700 words selected by the zk/gk tags and frequency,
+  domain-specific senses removed, senses trimmed, phonetic symbols normalised.
+  Located in content/vocab/ecdict-school/.
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+Not used: TypeWords (zyronon/TypeWords, GPL-3.0). No code or data from it is
+included in LernSelf; see docs/LICENSE-REVIEW.md, section 3.
+
 ------------------------------------------------------------------------------
 Services used over their network APIs (not bundled)
 ------------------------------------------------------------------------------
@@ -42,8 +72,11 @@ Web and app (JavaScript)
   react-router, react-router-dom       MIT       Remix Software Inc.
   cookie, set-cookie-parser            MIT
   dompurify                            Apache-2.0 (dual-licensed with MPL-2.0)  Cure53
+  lucide-react                         ISC       Lucide Contributors
+  @fontsource-variable/inter           OFL-1.1   Rasmus Andersson (font, self-hosted)
   @capacitor/core, app, android, ios,
   splash-screen, status-bar            MIT       Ionic
+  @capacitor-community/text-to-speech  MIT       Capacitor Community
   tslib                                0BSD      Microsoft
 
 Server (Python)
@@ -61,4 +94,5 @@ Server (Python)
   typing_extensions                    PSF-2.0
 
 Artwork
-  The "小灯" mascot, app icons and UI design were created for LernSelf.
+  The brand mark, app icons and UI design were created for LernSelf
+  (designed in Claude Design). Icons in the interface are from Lucide (ISC).

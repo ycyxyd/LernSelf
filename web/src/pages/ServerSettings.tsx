@@ -18,10 +18,10 @@ export function ServerSettings() {
     try {
       const r = await fetch(`${target.replace(/\/+$/, "")}/api/health`);
       const j = await r.json();
-      setMsg(r.ok && j.ok ? `连接成功：${j.topics} 个知识点，${j.questions} 道题` : "服务器没有正常回应");
+      setMsg(r.ok && j.ok ? `连接成功：${j.topics} 个知识点，${j.questions} 道题` : "服务器没有正常响应");
       return r.ok && j.ok;
     } catch {
-      setMsg("连不上这个地址");
+      setMsg("无法连接这个地址");
       return false;
     } finally {
       setBusy(false);
@@ -43,8 +43,8 @@ export function ServerSettings() {
     <>
       <TopBar title="服务器设置" back />
       <main className="page narrow">
-        <div className="card">
-          <p className="muted">
+        <section className="card stack loose">
+          <p className="small soft">
             当前使用：<b>{apiBase() || "本站（同源）"}</b>
           </p>
           <div className="field">
@@ -52,9 +52,9 @@ export function ServerSettings() {
             <input id="srv" className="input" placeholder="https://learn.example.de" value={url}
               onChange={(e) => setUrl(e.target.value)} inputMode="url" autoCapitalize="off" autoCorrect="off" />
           </div>
-          <p className="muted tiny">留空表示使用默认地址。换服务器后需要重新登录。</p>
-          {msg && <div className="notice">{msg}</div>}
-          <div className="row" style={{ marginTop: 12 }}>
+          <p className="xsmall muted">留空表示使用默认地址。更换服务器后需要重新登录。</p>
+          {msg && <div className="notice info">{msg}</div>}
+          <div className="row end">
             <button className="btn" disabled={busy || !url.trim()} onClick={() => test(url)}>
               测试连接
             </button>
@@ -62,7 +62,7 @@ export function ServerSettings() {
               保存
             </button>
           </div>
-        </div>
+        </section>
       </main>
     </>
   );

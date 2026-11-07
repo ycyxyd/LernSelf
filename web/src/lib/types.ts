@@ -30,6 +30,8 @@ export interface Meta {
   consentVersion: string;
   operator: { name: string; address: string; email: string };
   tutorLogDays: number;
+  vocabPacks: { id: string; name: string; version: string; license: License & { commit?: string | null }; review_status: string }[];
+  vocabBlocked: { id: string; name: string; license: string }[];
 }
 
 export interface Subject {
@@ -50,6 +52,8 @@ export interface ChildSettings {
   subjects?: string[];
   dailyGoal?: number;
   dailyMinutes?: number;
+  vocabBook?: string;
+  vocabDaily?: number;
 }
 
 export interface Child extends ChildBrief {
@@ -88,6 +92,7 @@ export interface Home {
   stars: number;
   subjects: (Subject & { gradeTopics: number; gradeMastered: number })[];
   diagnosed: string[];
+  vocab: { book: string; newDone: number; newLeft: number; dueLeft: number; reviewedToday: number; learned: number } | null;
 }
 
 export interface MapTopic {
@@ -256,6 +261,75 @@ export interface Report {
   minutesToday: number;
   diagnoses: DiagListItem[];
   tutor: { flagged: TutorLogItem[]; recent: TutorLogItem[]; today: number; limit: number };
+  vocab: {
+    book: VocabBook;
+    books: VocabBook[];
+    dailyNew: number;
+    totals: VocabTotals;
+    weekReviews: number;
+    weekNew: number;
+    weekCorrect: number;
+    recentWrong: string[];
+  } | null;
+}
+
+export interface VocabBook {
+  id: string;
+  name: string;
+  level: string;
+  description: string;
+  count: number;
+  pack: string;
+}
+
+export interface VocabWord {
+  id: string;
+  word: string;
+  phonetic: string;
+  senses: { pos: string; text: string }[];
+  forms: { label: string; value: string }[];
+  gloss: string;
+}
+
+export interface VocabTotals {
+  learned: number;
+  mastered: number;
+  wrong: number;
+  inBook: number;
+}
+
+export type VocabTask = "card" | "choice" | "spell";
+export type VocabResult = "again" | "hard" | "good";
+
+export interface VocabItem {
+  word: VocabWord;
+  kind: "new" | "review";
+  step: number;
+  tasks: VocabTask[];
+  choices?: string[];
+}
+
+export interface VocabSession {
+  book: VocabBook;
+  items: VocabItem[];
+  newCount: number;
+  reviewCount: number;
+}
+
+export interface VocabOverview {
+  available: boolean;
+  book: VocabBook | null;
+  books: VocabBook[];
+  dailyNew: number;
+  today: { newDone: number; newLeft: number; dueLeft: number; reviewedToday: number };
+  totals: VocabTotals;
+  recentWrong: (VocabWord & { wrong: number })[];
+  minutesToday: number;
+  dailyMinutes: number;
+}
+
+export interface VocabListItem extends VocabWord {
+  state: { step: number; due: number; reps: number; lapses: number; mastered: boolean; lastAt: number };
 }
 
 export interface TutorEvent {

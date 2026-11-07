@@ -7,21 +7,21 @@ const config: CapacitorConfig = {
   webDir: "../web/dist",
   android: {
     allowMixedContent: false,
-    backgroundColor: "#fff6e6",
+    backgroundColor: "#f6f7f9",
   },
   ios: {
-    backgroundColor: "#fff6e6",
+    backgroundColor: "#f6f7f9",
     contentInset: "never",
   },
   plugins: {
     SplashScreen: {
       launchShowDuration: 800,
-      backgroundColor: "#fff6e6",
+      backgroundColor: "#f6f7f9",
       showSpinner: false,
     },
     StatusBar: {
       style: "LIGHT",
-      backgroundColor: "#fff6e6",
+      backgroundColor: "#f6f7f9",
       overlaysWebView: false,
     },
   },

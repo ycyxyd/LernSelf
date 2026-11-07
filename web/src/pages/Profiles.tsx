@@ -1,7 +1,8 @@
+import { ChevronRight, Lock } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { PinPad } from "../components/PinPad";
-import { Avatar, ErrorBox, Footer, Loading, Mascot, useLoad } from "../components/ui";
+import { Avatar, ErrorBox, Footer, Loading, useLoad } from "../components/ui";
 import { api, session } from "../lib/api";
 import { gradeLabel, useMeta } from "../lib/meta";
 
@@ -19,46 +20,56 @@ export function Profiles() {
 
   return (
     <>
-      <main className="page narrow" style={{ paddingTop: "calc(24px + env(safe-area-inset-top))" }}>
-        <div className="center">
-          <Mascot size={84} mood="cheer" />
-          <h1 style={{ marginTop: 8 }}>今天谁来学习？</h1>
+      <main className="page narrow">
+        <div className="row nowrap" style={{ gap: 10 }}>
+          <span className="brand-mark">L</span>
+          <b style={{ fontSize: "1.0625rem" }}>LernSelf</b>
+        </div>
+        <div className="page-head">
+          <h1>谁在学习？</h1>
+          <p className="soft small">选择学习者，进入今天的学习计划。</p>
         </div>
         {loading && <Loading />}
         {!!error && <ErrorBox error={error} onRetry={reload} />}
         {data && (
-          <>
-            <div className="grid small" style={{ marginTop: 16 }}>
-              {data.children.map((c) => (
-                <button
-                  key={c.id}
-                  className="card tap center"
-                  onClick={() => {
-                    session.childId = c.id;
-                    nav(`/learn/${c.id}`);
-                  }}
-                >
-                  <Avatar i={c.avatar} size="lg" />
-                  <h2 style={{ margin: "10px 0 2px" }}>{c.nickname}</h2>
-                  <div className="muted tiny">{gradeLabel(meta, c.grade)}</div>
-                </button>
-              ))}
-            </div>
+          <div className="stack">
+            {data.children.map((c) => (
+              <button
+                key={c.id}
+                className="list-row"
+                onClick={() => {
+                  session.childId = c.id;
+                  nav(`/learn/${c.id}`);
+                }}
+              >
+                <Avatar i={c.avatar} name={c.nickname} />
+                <div className="grow">
+                  <div className="title">{c.nickname}</div>
+                  <div className="meta">{gradeLabel(meta, c.grade)}</div>
+                </div>
+                <ChevronRight size={18} className="chev" aria-hidden="true" />
+              </button>
+            ))}
             {data.children.length === 0 && (
-              <div className="card soft center" style={{ marginTop: 16 }}>
-                <p>还没有孩子的学习档案。请家长先添加一个。</p>
+              <div className="card stack">
+                <p className="soft">还没有学习者。请家长先添加孩子的档案。</p>
                 <button className="btn primary" onClick={goParent}>
                   添加孩子
                 </button>
               </div>
             )}
-          </>
+          </div>
         )}
-        <div className="center" style={{ marginTop: 28 }}>
-          <button className="btn" onClick={goParent}>
-            🔒 家长中心
-          </button>
-        </div>
+        <button className="list-row" onClick={goParent}>
+          <span className="icon-box">
+            <Lock size={20} strokeWidth={1.8} aria-hidden="true" />
+          </span>
+          <div className="grow">
+            <div className="title">家长中心</div>
+            <div className="meta">学习报告、学习规则、账号设置</div>
+          </div>
+          <ChevronRight size={18} className="chev" aria-hidden="true" />
+        </button>
       </main>
       <Footer />
       {pin && (

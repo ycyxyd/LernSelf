@@ -60,7 +60,7 @@ def test_stream_and_session_reuse(monkeypatch):
     assert "session_id" not in received[0]
     assert received[1]["session_id"] == "sess-1"             # 同一个（孩子, 知识点）复用会话
     assert received[0]["mcp"] == ["lernself"]
-    assert "小灯" in received[0]["content"] and "分数的初步认识" in received[0]["content"]
+    assert "AI 助教" in received[0]["content"] and "分数的初步认识" in received[0]["content"]
 
 
 def test_error_falls_back_to_offline(tmp_path):

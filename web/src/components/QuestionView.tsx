@@ -1,3 +1,4 @@
+import { Delete } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { api } from "../lib/api";
 import type { Question, Reveal } from "../lib/types";
@@ -19,7 +20,9 @@ interface Props {
   allowSkip?: boolean;
 }
 
-const LEVEL_LABEL: Record<number, string> = { 1: "基础", 2: "标准", 3: "挑战" };
+const LEVEL_LABEL: Record<number, string> = { 1: "基础", 2: "标准", 3: "提高" };
+const NUM_PART = /^[+-]?\d+(\.\d+)?(\/\d+(\.\d+)?)?%?$/;
+const KEYS = ["7", "8", "9", "⌫", "4", "5", "6", "/", "1", "2", "3", ".", "-", "0", ",", "C"];
 
 function coarsePointer(): boolean {
   try {
@@ -29,42 +32,29 @@ function coarsePointer(): boolean {
   }
 }
 
-const NUM_PART = /^[+-]?\d+(\.\d+)?(\/\d+(\.\d+)?)?%?$/;
-
 export function QuestionView({ cid, question, checked, busy, onSubmit, allowSkip = true }: Props) {
-  const [choice, setChoice] = useState<string>("");
+  const [choice, setChoice] = useState("");
   const [text, setText] = useState("");
   const [hint, setHint] = useState("");
   const [selfReveal, setSelfReveal] = useState<Reveal | null>(null);
   const [revealErr, setRevealErr] = useState("");
   const touch = useMemo(coarsePointer, []);
   const inputRef = useRef<HTMLInputElement>(null);
+  const done = !!checked;
 
   useEffect(() => {
-    setChoice("");
-    setText("");
-    setHint("");
-    setSelfReveal(null);
-    setRevealErr("");
     if (!touch && (question.type === "numeric" || question.type === "short")) {
       setTimeout(() => inputRef.current?.focus(), 50);
     }
   }, [question.id, question.type, touch]);
 
-  const done = !!checked;
-
   function submitText() {
     const v = text.trim();
-    if (!v) {
-      setHint("先写下你的答案哦");
-      return;
-    }
+    if (!v) return setHint("请先填写答案");
     if (question.type === "numeric") {
       const parts = v.split(/[,，、;；]+/).filter((p) => p.trim());
-      const looksNumeric = parts.every((p) => NUM_PART.test(p.replace(/\s/g, "")));
-      if (!looksNumeric && !/\d/.test(v)) {
-        setHint("这道题要填数字，分数写成 3/8 的样子");
-        return;
+      if (!parts.every((p) => NUM_PART.test(p.replace(/\s/g, ""))) && !/\d/.test(v)) {
+        return setHint("这道题要填数字，分数写成 3/8");
       }
     }
     setHint("");
@@ -88,121 +78,115 @@ export function QuestionView({ cid, question, checked, busy, onSubmit, allowSkip
     }
   }
 
+  const inputState = done ? (checked?.correct ? "right" : "wrong") : "";
+
   return (
-    <div className="qcard" data-qid={question.id} data-qtype={question.type}>
-      <div className="row between">
+    <section className="qcard" data-qid={question.id} data-qtype={question.type} aria-label="题目">
+      <div className="row">
         <span className="chip">{LEVEL_LABEL[question.level] ?? "练习"}</span>
         {question.type === "self" && <span className="chip warn">自己判断</span>}
       </div>
-      <div className="qprompt">{question.prompt}</div>
+      <p className="qprompt">{question.prompt}</p>
       {question.figure && <Figure svg={question.figure} />}
 
       {question.type === "choice" && (
-        <div className="choices" role="radiogroup" aria-label="选项">
-          {(question.choices ?? []).map((c) => {
-            const isAnswer = done && checked?.reveal.answer.toUpperCase() === c.key.toUpperCase();
-            const isWrongPick = done && choice === c.key && !isAnswer;
-            return (
-              <button
-                key={c.key}
-                type="button"
-                role="radio"
-                aria-checked={choice === c.key}
-                aria-pressed={choice === c.key}
-                className={`choice ${isAnswer ? "right" : ""} ${isWrongPick ? "wrong" : ""}`}
-                disabled={done || busy}
-                onClick={() => setChoice(c.key)}
-              >
-                <span className="key">{c.key}</span>
-                <span>{c.text}</span>
-              </button>
-            );
-          })}
+        <div className="stack">
+          <div className="choices" role="radiogroup" aria-label="选项">
+            {(question.choices ?? []).map((c) => {
+              const isAnswer = done && checked?.reveal.answer.toUpperCase() === c.key.toUpperCase();
+              const isWrongPick = done && choice === c.key && !isAnswer;
+              return (
+                <button
+                  key={c.key}
+                  type="button"
+                  role="radio"
+                  aria-checked={choice === c.key}
+                  className={`choice ${isAnswer ? "right" : ""} ${isWrongPick ? "wrong" : ""}`}
+                  disabled={done || busy}
+                  onClick={() => setChoice(c.key)}
+                >
+                  <span className="key">{c.key}</span>
+                  <span>{c.text}</span>
+                </button>
+              );
+            })}
+          </div>
           {!done && (
-            <button
-              className="btn primary lg block"
-              disabled={!choice || busy}
-              onClick={() => onSubmit({ answer: choice })}
-            >
-              就选它！
+            <button className="btn primary lg block" disabled={!choice || busy} onClick={() => onSubmit({ answer: choice })}>
+              提交
             </button>
           )}
         </div>
       )}
 
       {(question.type === "numeric" || question.type === "short") && (
-        <div>
-          <label className="sr-only" htmlFor={`ans-${question.id}`}>
-            你的答案
-          </label>
-          <div className="row" style={{ flexWrap: "nowrap" }}>
-            <input
-              id={`ans-${question.id}`}
-              ref={inputRef}
-              className="answer-box"
-              value={text}
-              placeholder={question.type === "numeric" ? "填数字" : "写下答案"}
-              inputMode={question.type === "numeric" ? (touch ? "none" : "decimal") : "text"}
-              autoComplete="off"
-              autoCorrect="off"
-              spellCheck={false}
-              readOnly={done}
-              onChange={(e) => {
-                setHint("");
-                setText(e.target.value);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && !done && !busy) submitText();
-              }}
-            />
-            {question.percent && <b style={{ fontSize: "1.6rem" }}>%</b>}
+        <div className="stack">
+          <div className="field">
+            <label htmlFor={`ans-${question.id}`}>答案</label>
+            <div className="answer-row">
+              <input
+                id={`ans-${question.id}`}
+                ref={inputRef}
+                className={`answer-input ${inputState}`}
+                value={text}
+                placeholder={question.type === "numeric" ? "输入数字" : "输入答案"}
+                inputMode={question.type === "numeric" ? (touch ? "none" : "decimal") : "text"}
+                autoComplete="off"
+                autoCorrect="off"
+                spellCheck={false}
+                readOnly={done}
+                onChange={(e) => {
+                  setHint("");
+                  setText(e.target.value);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !done && !busy) submitText();
+                }}
+              />
+              {question.percent && <span className="soft">%</span>}
+            </div>
           </div>
           {question.type === "numeric" && !done && (
             <div className="keypad" aria-label="数字键盘">
-              {["7", "8", "9", "⌫", "4", "5", "6", "/", "1", "2", "3", ".", "-", "0", ","].map((k) => (
-                <button key={k} type="button" onClick={() => press(k)} aria-label={k === "⌫" ? "删除" : k}>
-                  {k}
+              {KEYS.map((k) => (
+                <button key={k} type="button" onClick={() => press(k)}
+                  aria-label={k === "⌫" ? "删除" : k === "C" ? "清空" : k}>
+                  {k === "⌫" ? <Delete size={20} aria-hidden="true" /> : k}
                 </button>
               ))}
-              <button type="button" onClick={() => press("C")} aria-label="清空">
-                C
-              </button>
             </div>
           )}
           {hint && <div className="error">{hint}</div>}
           {!done && (
-            <button className="btn primary lg block" style={{ marginTop: 14 }} disabled={busy} onClick={submitText}>
-              写好了
+            <button className="btn primary lg block" disabled={busy} onClick={submitText}>
+              提交
             </button>
-          )}
-          {done && checked?.correct === false && (
-            <div className="muted" style={{ marginTop: 10 }}>
-              你的答案：<b>{text || "（没写）"}</b>
-            </div>
           )}
         </div>
       )}
 
       {question.type === "self" && !done && (
         <div className="stack">
-          <p className="muted">这道题请写在纸上，写好以后看参考答案，自己判断对不对。</p>
+          <p className="soft small">这道题写在纸上。写完后查看参考答案，自己判断是否正确。</p>
           {!selfReveal ? (
             <button className="btn primary lg block" onClick={showSelfAnswer}>
-              我写好了，看参考答案
+              查看参考答案
             </button>
           ) : (
             <>
-              <div className="notice">
-                <div className="label">参考答案</div>
-                <div>{selfReveal.answerText}</div>
-                {selfReveal.explanation && <div className="muted tiny">{selfReveal.explanation}</div>}
+              <div className="notice info">
+                <div className="stack tight">
+                  <b>参考答案</b>
+                  <span>{selfReveal.answerText}</span>
+                  {selfReveal.explanation && <span className="small soft">{selfReveal.explanation}</span>}
+                </div>
               </div>
-              <div className="row">
-                <button className="btn teal lg" disabled={busy} onClick={() => onSubmit({ selfCorrect: true })}>
-                  ✓ 我做对了
-                </button>
+              <div className="btn-row">
                 <button className="btn lg" disabled={busy} onClick={() => onSubmit({ selfCorrect: false })}>
-                  还没做对
+                  没做对
+                </button>
+                <button className="btn primary lg" disabled={busy} onClick={() => onSubmit({ selfCorrect: true })}>
+                  做对了
                 </button>
               </div>
             </>
@@ -212,12 +196,12 @@ export function QuestionView({ cid, question, checked, busy, onSubmit, allowSkip
       )}
 
       {allowSkip && !done && (
-        <div className="center" style={{ marginTop: 12 }}>
-          <button className="btn ghost tiny" disabled={busy} onClick={() => onSubmit({ skip: true })}>
-            这题我还不会
+        <div className="center">
+          <button className="btn ghost small" disabled={busy} onClick={() => onSubmit({ skip: true })}>
+            这题不会，跳过
           </button>
         </div>
       )}
-    </div>
+    </section>
   );
 }
