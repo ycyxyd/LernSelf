@@ -1,10 +1,13 @@
 import { Delete } from "lucide-react";
 import { useState } from "react";
+import { t, useLang } from "../i18n";
 import { api, session } from "../lib/api";
 import { Modal } from "./ui";
 
-/** 进入家长区之前输入 PIN。孩子用同一台设备学习，所以设置和报告都放在 PIN 后面。 */
-export function PinPad({ onOk, onClose, title = "家长验证" }: { onOk: () => void; onClose: () => void; title?: string }) {
+/** PIN vor dem Elternbereich. Kinder lernen am selben Gerät, deshalb liegen Einstellungen und Berichte hinter der PIN. */
+export function PinPad({ onOk, onClose, title }: { onOk: () => void; onClose: () => void; title?: string }) {
+  useLang();
+  title = title ?? t("pinpad.title");
   const [pin, setPin] = useState("");
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
@@ -35,9 +38,9 @@ export function PinPad({ onOk, onClose, title = "家长验证" }: { onOk: () => 
     <Modal onClose={onClose} label={title}>
       <div className="stack tight center">
         <h2>{title}</h2>
-        <p className="small muted">输入 4 到 6 位家长 PIN</p>
+        <p className="small muted">{t("pinpad.hint")}</p>
       </div>
-      <div className="pin-dots" aria-label={`已输入 ${pin.length} 位`}>
+      <div className="pin-dots" aria-label={t("pinpad.entered", { n: pin.length })}>
         {Array.from({ length: Math.max(4, pin.length) }, (_, i) => (
           <i key={i} className={i < pin.length ? "on" : ""} />
         ))}
@@ -53,15 +56,15 @@ export function PinPad({ onOk, onClose, title = "家长验证" }: { onOk: () => 
             type="button"
             onClick={() => press(k)}
             disabled={busy || (k === "ok" && pin.length < 4)}
-            aria-label={k === "⌫" ? "删除" : k === "ok" ? "确定" : k}
+            aria-label={k === "⌫" ? t("pinpad.delete") : k === "ok" ? t("pinpad.ok") : k}
             style={k === "ok" ? { background: "var(--accent)", color: "var(--accent-ink)", borderColor: "var(--accent)", fontSize: "1rem" } : undefined}
           >
-            {k === "ok" ? "确定" : k === "⌫" ? <Delete size={20} aria-hidden="true" /> : k}
+            {k === "ok" ? t("pinpad.ok") : k === "⌫" ? <Delete size={20} aria-hidden="true" /> : k}
           </button>
         ))}
       </div>
       <button className="btn ghost block" onClick={onClose}>
-        取消
+        {t("common.cancel")}
       </button>
     </Modal>
   );

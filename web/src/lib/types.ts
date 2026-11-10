@@ -11,6 +11,11 @@ export interface License {
   source: string | null;
 }
 
+export interface Option {
+  id: string;
+  name: string;
+}
+
 export interface PackInfo {
   id: string;
   name: string;
@@ -25,7 +30,16 @@ export interface Meta {
   packs: PackInfo[];
   blockedPacks: { id: string; name: string; license: string; reason: string }[];
   tutorBackend: string;
+  aiPaths: boolean;
+  pathsBackend: string | null;
+  langs: { id: string; name: string }[];
+  defaultLang: string;
+  lang: string;
+  school: "de" | "cn" | string;
   grades: Grade[];
+  states: Option[];
+  schoolTypes: Option[];
+  pathSubjects: Option[];
   helpline: string;
   consentVersion: string;
   operator: { name: string; address: string; email: string };
@@ -46,6 +60,9 @@ export interface ChildBrief {
   nickname: string;
   avatar: number;
   grade: number;
+  lang?: string;
+  state?: string;
+  school?: string;
 }
 
 export interface ChildSettings {
@@ -54,6 +71,9 @@ export interface ChildSettings {
   dailyMinutes?: number;
   vocabBook?: string;
   vocabDaily?: number;
+  lang?: string;
+  state?: string;
+  school?: string;
 }
 
 export interface Child extends ChildBrief {
@@ -65,7 +85,7 @@ export interface Family {
   children: ChildBrief[];
   hasPin: boolean;
   email: string;
-  settings: { aiTutor: boolean };
+  settings: { aiTutor: boolean; childPaths: boolean; lang: string };
 }
 
 export interface PlanItem {
@@ -76,6 +96,36 @@ export interface PlanItem {
   why: string;
   stars: number;
   gradeLabel: string;
+  path?: string | null;
+}
+
+export type PathStatus = "queued" | "generating" | "ready" | "failed";
+
+export interface PathBrief {
+  id: string;
+  title: string;
+  goal: string;
+  subject: string;
+  subjectName: string;
+  grade: number;
+  gradeLabel: string;
+  lang: string;
+  status: PathStatus;
+  stage: string;
+  done: number;
+  total: number;
+  error: string;
+  errorCode: string;
+  createdAt: number;
+  createdBy: "child" | "parent";
+  topicCount: number;
+  mastered: number;
+}
+
+export interface PathDetail extends PathBrief {
+  description: string;
+  units: { unit: string; term: string; topics: MapTopic[] }[];
+  diagnosed: boolean;
 }
 
 export interface Home {
@@ -93,6 +143,8 @@ export interface Home {
   subjects: (Subject & { gradeTopics: number; gradeMastered: number })[];
   diagnosed: string[];
   vocab: { book: string; newDone: number; newLeft: number; dueLeft: number; reviewedToday: number; learned: number } | null;
+  paths: PathBrief[];
+  canCreatePaths: boolean;
 }
 
 export interface MapTopic {
@@ -101,6 +153,8 @@ export interface MapTopic {
   stars: number;
   p: number | null;
   testable: boolean;
+  grade?: number;
+  gradeLabel?: string;
 }
 
 export interface SubjectMap {
@@ -131,6 +185,9 @@ export interface TopicState {
 export interface TopicDetail {
   id: string;
   subject: string;
+  subjectName?: string;
+  path?: string | null;
+  pathTitle?: string;
   name: string;
   grade: number;
   gradeLabel: string;
@@ -220,6 +277,7 @@ export interface DiagPayload {
     topic: { id: string; name: string; gradeLabel: string };
   };
   summary?: DiagSummary;
+  path?: string;
 }
 
 export interface DiagListItem {
@@ -252,8 +310,10 @@ export interface Report {
   child: ChildBrief;
   gradeLabel: string;
   settings: ChildSettings;
+  schoolText: string;
   subjects: Record<string, { name: string; practiced: number; mastered: number; learning: number; weak: number }>;
-  weak: { id: string; name: string; p: number; attempts: number; gradeLabel: string }[];
+  weak: { id: string; name: string; p: number; attempts: number; gradeLabel: string; path: string | null }[];
+  paths: PathBrief[];
   week: { day: string; total: number; correct: number }[];
   weekTotal: number;
   weekCorrect: number;
@@ -280,6 +340,7 @@ export interface VocabBook {
   description: string;
   count: number;
   pack: string;
+  voice?: string;
 }
 
 export interface VocabWord {

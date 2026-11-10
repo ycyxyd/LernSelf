@@ -9,7 +9,10 @@ from lernself.content import Question
 
 
 def q(**kw):
-    base = dict(id="x_q1", topic="x", level=1, type="numeric", prompt="", answer="")
+    base = dict(id="x_q1", topic="x", level=1, type="numeric", prompt_="", answer_="")
+    for k in ("prompt", "answer", "choices", "accept", "explanation"):
+        if k in kw:
+            kw[k + "_"] = kw.pop(k)
     base.update(kw)
     return Question(**base)
 
@@ -43,10 +46,55 @@ def test_choice_and_short():
     assert judge(q(type="self", answer="..."), "x").correct is None
 
 
-def test_every_reference_answer_is_accepted(demo_store):
-    for item in demo_store.questions.values():
-        if item.type != "self":
-            assert judge(item, item.answer).correct, item.id
+@pytest.mark.parametrize("lg", ["de", "en", "zh"])
+def test_every_reference_answer_is_accepted(demo_store, lg):
+    from lernself.i18n import use_lang
+    with use_lang(lg):
+        for item in demo_store.questions.values():
+            if item.type != "self":
+                assert judge(item, item.answer).correct, (lg, item.id)
+            assert item.prompt and item.explanation, (lg, item.id)
+
+
+@pytest.mark.parametrize("lg,text,ok", [
+    ("de", "2,5", True), ("de", "2.5", True), ("en", "2.5", True), ("de", "5/2", True),
+    ("de", "2,6", False), ("zh", "2.5", True),
+])
+def test_decimal_comma(lg, text, ok):
+    from lernself.i18n import use_lang
+    with use_lang(lg):
+        assert judge(q(answer="2.5"), text).correct is ok
+
+
+def test_thousands_and_remainders():
+    from lernself.i18n import use_lang
+    with use_lang("de"):
+        assert judge(q(answer="49000"), "49.000").correct
+        assert judge(q(answer="49000"), "49 000").correct
+        assert judge(q(answer="0.125"), "0.125").correct          # führende 0: kein Tausenderpunkt
+        assert judge(q(answer="5,3"), "5 Rest 3").correct
+        assert judge(q(answer="5,3"), "5;3").correct
+        assert judge(q(answer="5,3"), "5,3").correct               # zwei Zahlen erwartet: Komma trennt
+    with use_lang("en"):
+        assert judge(q(answer="49000"), "49,000").correct
+        assert judge(q(answer="5,3"), "5 r 3").correct
+
+
+def test_short_answers_ignore_case_and_eszett():
+    from lernself.i18n import use_lang
+    with use_lang("de"):
+        assert judge(q(type="short", answer="Straße"), "strasse").correct
+
+
+def test_localized_topics(demo_store):
+    from lernself.i18n import use_lang
+    t = demo_store.topics["lsm_m13"]
+    with use_lang("de"):
+        assert t.name == "Brüche verstehen" and t.public()["gradeLabel"] == "Klasse 5"
+    with use_lang("en"):
+        assert t.name == "Understanding fractions" and t.public()["gradeLabel"] == "Grade 5"
+    with use_lang("zh"):
+        assert t.name == "分数的初步认识" and t.public()["gradeLabel"] == "5 年级"
 
 
 def test_cn_reference_answers(cn_store):
@@ -64,33 +112,33 @@ def run(store, targets, unknown, budget=15, mode="target"):
 
 
 def test_diagnosis_all_known(demo_store):
-    r = run(demo_store, ["demo_m14"], set())
+    r = run(demo_store, ["lsm_m14"], set())
     assert r["roots"] == [] and r["path"] == []
     assert r["asked"] <= 3
 
 
 def test_diagnosis_finds_root(demo_store):
-    gap = "demo_m11"
+    gap = "lsm_m11"
     unknown = {gap} | set(demo_store.descendants(gap))
-    r = run(demo_store, ["demo_m14"], unknown)
+    r = run(demo_store, ["lsm_m14"], unknown)
     assert [x["id"] for x in r["roots"]] == [gap]
     path = [x["id"] for x in r["path"]]
-    assert path[0] == gap and "demo_m14" in path
-    assert path.index("demo_m13") < path.index("demo_m14")
+    assert path[0] == gap and "lsm_m14" in path
+    assert path.index("lsm_m13") < path.index("lsm_m14")
 
 
 def test_diagnosis_screen_mode(demo_store):
     targets = [t for t in demo_store.topics if demo_store.topics[t].grade == 2]
-    unknown = {"demo_m10", "demo_m12"}
+    unknown = {"lsm_m10", "lsm_m12"}
     r = run(demo_store, targets, unknown, mode="screen", budget=30)
     roots = {x["id"] for x in r["roots"]}
-    assert "demo_m10" in roots
+    assert "lsm_m10" in roots
     assert all(x["id"] in unknown for x in r["roots"])
 
 
 def test_diagnosis_is_resumable_json(demo_store):
     import json
-    s = D.create(demo_store, ["demo_m12"], seed="a")
+    s = D.create(demo_store, ["lsm_m12"], seed="a")
     D.next_item(demo_store, s)
     s2 = json.loads(json.dumps(s))
     assert D.next_item(demo_store, s2)["question"].id == D.next_item(demo_store, s)["question"].id
@@ -122,8 +170,8 @@ def test_bkt_moves_in_right_direction():
 
 
 def test_mastery_reaches_review(demo_store):
-    st = M.TopicState(topic="demo_m02")
-    item = demo_store.by_topic["demo_m02"][0]
+    st = M.TopicState(topic="lsm_m02")
+    item = demo_store.by_topic["lsm_m02"][0]
     for _ in range(8):
         M.record(st, item, True, now=1000.0)
     assert st.p >= M.MASTERED and st.review_step >= 0
@@ -132,8 +180,8 @@ def test_mastery_reaches_review(demo_store):
 
 
 def test_daily_plan(demo_store):
-    states = {"demo_m01": M.TopicState("demo_m01", p=0.97, review_step=0, next_review=0)}
-    plan = M.daily_plan(demo_store, states, grade=1, subjects=["math"], path=["demo_m03"], now=10.0)
+    states = {"lsm_m01": M.TopicState("lsm_m01", p=0.97, review_step=0, next_review=0)}
+    plan = M.daily_plan(demo_store, states, grade=1, subjects=["math"], path=["lsm_m03"], now=10.0)
     kinds = [p["kind"] for p in plan]
     assert kinds[0] == "review" and "fix" in kinds and "new" in kinds
     assert len(plan) <= 5

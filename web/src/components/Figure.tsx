@@ -1,7 +1,8 @@
 import DOMPurify from "dompurify";
 import { useMemo } from "react";
+import { t } from "../i18n";
 
-/** 题目配图是内容包里的 SVG 字符串。内容包可能来自第三方，所以先过滤掉脚本、事件和外部链接。 */
+/** Abbildungen sind SVG-Strings aus den Inhaltspaketen. Skripte, Ereignisse und externe Links werden entfernt. */
 export function Figure({ svg }: { svg: string }) {
   const clean = useMemo(
     () =>
@@ -13,5 +14,5 @@ export function Figure({ svg }: { svg: string }) {
     [svg],
   );
   if (!clean) return null;
-  return <div className="figure" role="img" aria-label="题目配图" dangerouslySetInnerHTML={{ __html: clean }} />;
+  return <div className="figure" role="img" aria-label={t("q.figure")} dangerouslySetInnerHTML={{ __html: clean }} />;
 }

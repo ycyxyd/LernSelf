@@ -1,11 +1,13 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
+import { childLangs, setOverride } from "./i18n";
 import { onSessionChange, session } from "./lib/api";
 import { MetaProvider } from "./lib/meta";
 import { About, Imprint, Privacy } from "./pages/Legal";
 import { DiagnoseRun, DiagnoseStart } from "./pages/Diagnose";
 import { ChildHome } from "./pages/ChildHome";
-import { Parent, ParentChild } from "./pages/Parent";
+import { Parent, ParentChild, ParentNewPath } from "./pages/Parent";
+import { PathNew, PathView } from "./pages/Paths";
 import { Courses } from "./pages/Courses";
 import { Me } from "./pages/Me";
 import { Practice } from "./pages/Practice";
@@ -28,7 +30,7 @@ function NeedFamily({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
-/** 旧地址 /learn/:cid/map/... 跳到新的课程页 */
+/** alte Adresse /learn/:cid/map/... auf die Kursseite umleiten */
 function LegacyMap() {
   const { cid, subject, grade } = useParams();
   return <Navigate to={`/learn/${cid}/courses/${subject}/${grade}`} replace />;
@@ -42,11 +44,22 @@ function ScrollTop() {
   return null;
 }
 
+/** Im Kinderbereich gilt die Sprache aus dem Profil des Kindes, sonst die Sprache des Geräts. */
+function LangScope() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const m = pathname.match(/^\/learn\/([^/]+)/);
+    setOverride(m ? (childLangs()[m[1]] ?? null) : null);
+  }, [pathname]);
+  return null;
+}
+
 export function App() {
   return (
     <MetaProvider>
       <BrowserRouter>
         <ScrollTop />
+        <LangScope />
         <Routes>
           <Route path="/welcome" element={<Welcome />} />
           <Route path="/login" element={<Login />} />
@@ -86,6 +99,8 @@ export function App() {
           <Route path="/learn/:cid/words/session" element={<NeedFamily><WordSession /></NeedFamily>} />
           <Route path="/learn/:cid/words/list/:which" element={<NeedFamily><WordList /></NeedFamily>} />
           <Route path="/learn/:cid/me" element={<NeedFamily><Me /></NeedFamily>} />
+          <Route path="/learn/:cid/paths/new" element={<NeedFamily><PathNew /></NeedFamily>} />
+          <Route path="/learn/:cid/paths/:pid" element={<NeedFamily><PathView /></NeedFamily>} />
           <Route
             path="/learn/:cid/topic/:tid"
             element={
@@ -134,6 +149,7 @@ export function App() {
               </NeedFamily>
             }
           />
+          <Route path="/parent/child/:cid/paths/new" element={<NeedFamily><ParentNewPath /></NeedFamily>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>

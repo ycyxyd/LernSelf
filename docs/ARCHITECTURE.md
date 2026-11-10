@@ -71,3 +71,18 @@ LernSelf 把它们接成一个面向孩子自学的产品：知识图谱决定**
 - `content/packs/<id>/`：`pack.json`（元数据、许可）、`topics.json`、`edges.json`、`questions.json`。
 - `content/vocab/<id>/`：`pack.json`（许可、词书）、`words.json`。
 - 运行数据：SQLite（`LERNSELF_DATA_DIR/lernself.sqlite3`）。令牌签名密钥在 `LERNSELF_SECRET` 或数据目录里自动生成。
+
+## 三语版（2026-11）
+
+默认版本面向在德国上学的孩子，界面有德语、英语、中文三种语言，德语是默认语言。
+
+- **语言。** 每台设备有一个语言（首页、家长中心），每个孩子的档案里另有一个语言；进入孩子的学习页面后界面、AI 助教和新生成的学习路径都用孩子的语言。前端文字在 `web/src/i18n/`，服务器文字在 `server/lernself/i18n.py`，请求语言通过 `X-Lang` 头传递。
+- **学制。** 年级是 Klasse 1 到 13。孩子档案可选填联邦州和学校类型，只用于让 AI 按当地课程生成内容。
+- **内容。** 不再自带 cn-math-taxonomy。自带一个原创的三语数学包（`content/packs/lernself-mathe`，1 至 6 年级，26 个知识点，104 道题）。内容包的文字字段可以写成 `{"de": …, "en": …, "zh": …}`。
+- **AI 学习路径。** 孩子或家长选科目、年级，输入主题（比如下次考试的内容）。服务器让模型先规划 4 到 10 个知识点和先修关系（可以包含低年级的基础），再给每个知识点出 6 道题。每道题都要通过自动判题的自检（参考答案必须被判对），链接会被去掉，题目不够 3 道的知识点会被丢弃并把先修关系接上。生成的路径只有这个孩子能看到，可以摸底、练习、复习、问 AI 助教，家长能查看和删除。代码在 `server/lernself/generate.py`。
+- **为什么不用 DeepTutor 的 Mastery Path 接口。** 它的 `/topics/draft` 只按 DeepTutor 全局设置的语言输出，不能按孩子切换，而且只给知识点地图、不出题。所以生成走 DeepTutor 的对话接口（每一轮可以指定语言）或任何 OpenAI 兼容接口，提示词和校验在 LernSelf 里。
+- **数字写法。** 德语界面用小数逗号（2,5）和千位点（1.000），数字键盘相应变化；多个数用分号隔开。
+- **每日单词。** 新词库 `content/vocab/lernself-englisch`：德国学校的英语词汇，分小学、5 至 6、7 至 8、9 至 10 年级四本，共 1411 词，释义是德语。发音优先用英式英语。
+- **中文版。** 中国课程的内容（cn-taxonomy、中文示例包、ECDICT 中考高考词书）移到了 `editions/cn/`。同一套代码这样启动就是中文版：
+  `LERNSELF_LANGS=zh LERNSELF_SCHOOL=cn LERNSELF_PACKS_DIR=editions/cn/packs LERNSELF_VOCAB_DIR=editions/cn/vocab`。
+  cn-taxonomy 仍是 CC BY-NC，中文版商用前要先拿到作者授权。

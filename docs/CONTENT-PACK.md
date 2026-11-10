@@ -10,6 +10,10 @@ content/packs/my-pack/
   questions.json  题目
 ```
 
+## 多语言字段
+
+`name`、`unit`、`domain`、`summary`、`goals`（列表里的每一项）、`prompt`、`explanation`、选项的 `text`、`answer`、`accept`，以及 pack.json 里的 `name`、`license.attribution`，都可以写成一个字符串，或者写成 `{"de": "…", "en": "…", "zh": "…"}`。服务器按请求语言取值，缺少的语言依次退到 de、en、zh。数值题的 `answer` 用小数点、多个数用逗号隔开（数据格式），显示和判题时按语言处理。例子见 `content/packs/lernself-mathe`，它由 `tools/build_starter_math.py` 生成。
+
 ## pack.json
 
 ```json
@@ -146,3 +150,7 @@ content/vocab/ecdict-school/
 | `r` | 排序用的词频名次，越小越先学 |
 
 用 `tools/import_ecdict.py` 可以从 ECDICT 重新生成；自己的词库照这个格式写一个新目录即可，比如请老师审核过释义的版本。
+
+## 多语言词库
+
+`s` 可以是 `{"de": [[词性, 释义]], "zh": […]}`，按孩子的语言取，没有就退到德语。`f` 的键用代码：`pl`、`past`、`pp`、`ing`、`3sg`、`comp`、`sup`。词书可以带 `grades`（适用年级，用来选默认词书）、`new_task`（新词的检验方式：`choice` 或 `spell`）、`spell_from`（复习到第几级改用拼写）。包级别的 `voice` 是朗读语言，默认 `en-GB`。例子见 `content/vocab/lernself-englisch`，由 `tools/build_vocab_de.py` 从 `tools/vocab_de/*.tsv` 生成。

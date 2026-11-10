@@ -1,0 +1,268 @@
+# Grundschule (Klasse 3 und 4). Format: Wort|Wortart|deutsche Bedeutung(en), mit ; getrennt
+hello|int.|hallo
+hi|int.|hallo; hi
+goodbye|int.|auf Wiedersehen; tschüss
+bye|int.|tschüss
+yes|adv.|ja
+no|adv.|nein
+please|adv.|bitte
+thank|v.|danken
+sorry|adj.|Entschuldigung; es tut mir leid
+name|n.|Name
+boy|n.|Junge
+girl|n.|Mädchen
+friend|n.|Freund; Freundin
+family|n.|Familie
+mother|n.|Mutter
+father|n.|Vater
+mum|n.|Mama
+dad|n.|Papa
+sister|n.|Schwester
+brother|n.|Bruder
+grandma|n.|Oma
+grandpa|n.|Opa
+baby|n.|Baby
+man|n.|Mann
+woman|n.|Frau
+child|n.|Kind
+teacher|n.|Lehrer; Lehrerin
+one|num.|eins
+two|num.|zwei
+three|num.|drei
+four|num.|vier
+five|num.|fünf
+six|num.|sechs
+seven|num.|sieben
+eight|num.|acht
+nine|num.|neun
+ten|num.|zehn
+eleven|num.|elf
+twelve|num.|zwölf
+thirteen|num.|dreizehn
+fourteen|num.|vierzehn
+fifteen|num.|fünfzehn
+sixteen|num.|sechzehn
+seventeen|num.|siebzehn
+eighteen|num.|achtzehn
+nineteen|num.|neunzehn
+twenty|num.|zwanzig
+red|adj.|rot
+blue|adj.|blau
+green|adj.|grün
+yellow|adj.|gelb
+black|adj.|schwarz
+white|adj.|weiß
+orange|adj.|orange
+pink|adj.|rosa
+brown|adj.|braun
+grey|adj.|grau
+purple|adj.|lila
+colour|n.|Farbe
+dog|n.|Hund
+cat|n.|Katze
+bird|n.|Vogel
+fish|n.|Fisch
+horse|n.|Pferd
+cow|n.|Kuh
+pig|n.|Schwein
+sheep|n.|Schaf
+duck|n.|Ente
+mouse|n.|Maus
+rabbit|n.|Kaninchen; Hase
+lion|n.|Löwe
+tiger|n.|Tiger
+elephant|n.|Elefant
+monkey|n.|Affe
+bear|n.|Bär
+frog|n.|Frosch
+snake|n.|Schlange
+animal|n.|Tier
+apple|n.|Apfel
+banana|n.|Banane
+pear|n.|Birne
+cake|n.|Kuchen
+bread|n.|Brot
+milk|n.|Milch
+water|n.|Wasser
+juice|n.|Saft
+tea|n.|Tee
+egg|n.|Ei
+cheese|n.|Käse
+sandwich|n.|Sandwich; belegtes Brot
+pizza|n.|Pizza
+chocolate|n.|Schokolade
+ice cream|n.|Eis
+breakfast|n.|Frühstück
+lunch|n.|Mittagessen
+dinner|n.|Abendessen
+food|n.|Essen
+head|n.|Kopf
+eye|n.|Auge
+ear|n.|Ohr
+nose|n.|Nase
+mouth|n.|Mund
+hair|n.|Haare
+face|n.|Gesicht
+hand|n.|Hand
+arm|n.|Arm
+leg|n.|Bein
+foot|n.|Fuß
+body|n.|Körper
+school|n.|Schule
+class|n.|Klasse
+pen|n.|Füller; Stift
+pencil|n.|Bleistift
+rubber|n.|Radiergummi
+ruler|n.|Lineal
+book|n.|Buch
+bag|n.|Tasche
+desk|n.|Schreibtisch; Pult
+chair|n.|Stuhl
+table|n.|Tisch
+board|n.|Tafel
+door|n.|Tür
+window|n.|Fenster
+house|n.|Haus
+home|n.|Zuhause
+room|n.|Zimmer; Raum
+kitchen|n.|Küche
+bathroom|n.|Badezimmer
+bedroom|n.|Schlafzimmer
+bed|n.|Bett
+garden|n.|Garten
+toy|n.|Spielzeug
+ball|n.|Ball
+doll|n.|Puppe
+car|n.|Auto
+bike|n.|Fahrrad
+bus|n.|Bus
+train|n.|Zug
+boat|n.|Boot
+plane|n.|Flugzeug
+T-shirt|n.|T-Shirt
+shirt|n.|Hemd
+trousers|n.|Hose
+jeans|n.|Jeans
+dress|n.|Kleid
+skirt|n.|Rock
+jumper|n.|Pullover
+jacket|n.|Jacke
+coat|n.|Mantel
+shoe|n.|Schuh
+sock|n.|Socke
+hat|n.|Hut; Mütze
+cap|n.|Kappe; Mütze
+sun|n.|Sonne
+rain|n.|Regen
+snow|n.|Schnee
+wind|n.|Wind
+cloud|n.|Wolke
+weather|n.|Wetter
+hot|adj.|heiß
+cold|adj.|kalt
+warm|adj.|warm
+sunny|adj.|sonnig
+rainy|adj.|regnerisch
+Monday|n.|Montag
+Tuesday|n.|Dienstag
+Wednesday|n.|Mittwoch
+Thursday|n.|Donnerstag
+Friday|n.|Freitag
+Saturday|n.|Samstag
+Sunday|n.|Sonntag
+day|n.|Tag
+week|n.|Woche
+morning|n.|Morgen; Vormittag
+afternoon|n.|Nachmittag
+evening|n.|Abend
+night|n.|Nacht
+today|adv.|heute
+spring|n.|Frühling
+summer|n.|Sommer
+autumn|n.|Herbst
+winter|n.|Winter
+birthday|n.|Geburtstag
+party|n.|Party; Feier
+present|n.|Geschenk
+tree|n.|Baum
+flower|n.|Blume
+big|adj.|groß
+small|adj.|klein
+little|adj.|klein
+long|adj.|lang
+short|adj.|kurz; klein
+old|adj.|alt
+new|adj.|neu
+young|adj.|jung
+happy|adj.|glücklich; froh
+sad|adj.|traurig
+good|adj.|gut
+bad|adj.|schlecht
+nice|adj.|schön; nett
+funny|adj.|lustig
+fast|adj.|schnell
+slow|adj.|langsam
+tall|adj.|groß (Person)
+fat|adj.|dick
+thin|adj.|dünn
+hungry|adj.|hungrig
+thirsty|adj.|durstig
+tired|adj.|müde
+I|pron.|ich
+you|pron.|du; ihr; Sie
+he|pron.|er
+she|pron.|sie
+it|pron.|es
+we|pron.|wir
+they|pron.|sie (Plural)
+my|pron.|mein; meine
+your|pron.|dein; euer; Ihr
+be|v.|sein
+have|v.|haben
+like|v.|mögen
+love|v.|lieben
+go|v.|gehen; fahren
+come|v.|kommen
+play|v.|spielen
+eat|v.|essen
+drink|v.|trinken
+sleep|v.|schlafen
+run|v.|rennen; laufen
+jump|v.|springen
+swim|v.|schwimmen
+sing|v.|singen
+dance|v.|tanzen
+read|v.|lesen
+write|v.|schreiben
+draw|v.|zeichnen
+paint|v.|malen
+look|v.|schauen
+see|v.|sehen
+listen|v.|zuhören
+open|v.|öffnen
+close|v.|schließen
+sit|v.|sitzen
+stand|v.|stehen
+can|v.|können
+want|v.|wollen
+help|v.|helfen
+fly|v.|fliegen
+ride|v.|reiten; fahren (Rad)
+climb|v.|klettern
+cook|v.|kochen
+in|prep.|in
+on|prep.|auf
+under|prep.|unter
+next to|prep.|neben
+and|conj.|und
+or|conj.|oder
+what|pron.|was
+who|pron.|wer
+where|adv.|wo
+how|adv.|wie
+how many|pron.|wie viele
+this|pron.|dies; diese; dieses
+that|pron.|das; jenes
+here|adv.|hier
+there|adv.|dort; da
+very|adv.|sehr

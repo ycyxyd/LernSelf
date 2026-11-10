@@ -1,6 +1,6 @@
 """SQLite 持久化：家庭账号、孩子档案、掌握度、作答记录、诊断会话、AI 对话记录、背单词记录。
 
-数据最小化：孩子只存昵称、头像编号和年级，不存真实姓名、学校、生日。
+数据最小化：孩子只存昵称、头像编号、年级，以及家长可选填的联邦州和学校类型，不存真实姓名、具体学校、生日。
 """
 from __future__ import annotations
 
@@ -103,6 +103,28 @@ CREATE TABLE IF NOT EXISTS vocab_log (
     created_at REAL NOT NULL
 );
 CREATE INDEX IF NOT EXISTS vocab_log_child ON vocab_log(child_id, created_at);
+CREATE TABLE IF NOT EXISTS paths (
+    id TEXT PRIMARY KEY,
+    child_id TEXT NOT NULL REFERENCES children(id) ON DELETE CASCADE,
+    subject TEXT NOT NULL,
+    grade INTEGER NOT NULL,
+    lang TEXT NOT NULL,
+    goal TEXT NOT NULL,
+    spec TEXT NOT NULL DEFAULT '{}',
+    title TEXT NOT NULL DEFAULT '',
+    description TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL,
+    stage TEXT NOT NULL DEFAULT '',
+    done INTEGER NOT NULL DEFAULT 0,
+    total INTEGER NOT NULL DEFAULT 0,
+    error TEXT NOT NULL DEFAULT '',
+    data TEXT NOT NULL DEFAULT '',
+    backend TEXT NOT NULL DEFAULT '',
+    created_by TEXT NOT NULL DEFAULT 'child',
+    created_at REAL NOT NULL,
+    updated_at REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS paths_child ON paths(child_id, created_at);
 """
 
 
@@ -326,6 +348,65 @@ class Store:
                          "AND created_at>=? ORDER BY id DESC LIMIT ?", (cid, since, limit))
         return [dict(r) for r in rows]
 
+    # ------------------------------------------------------------------ KI-Lernpfade
+    _PATH_COLS = ("id", "child_id", "subject", "grade", "lang", "goal", "spec", "title", "description", "status",
+                  "stage", "done", "total", "error", "backend", "created_by", "created_at", "updated_at")
+
+    def create_path(self, cid: str, subject: str, grade: int, lang: str, goal: str, spec: dict[str, Any],
+                    created_by: str) -> str:
+        pid = uuid.uuid4().hex[:12]
+        now = _now()
+        self._exec("INSERT INTO paths (id, child_id, subject, grade, lang, goal, spec, status, created_by, "
+                   "created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                   (pid, cid, subject, grade, lang, goal, json.dumps(spec, ensure_ascii=False), "queued",
+                    created_by, now, now))
+        return pid
+
+    def update_path(self, pid: str, **fields: Any) -> None:
+        allowed = {"title", "description", "status", "stage", "done", "total", "error", "data", "backend"}
+        sets = {k: v for k, v in fields.items() if k in allowed}
+        if not sets:
+            return
+        sets["updated_at"] = _now()
+        cols = ", ".join(f"{k}=?" for k in sets)
+        self._exec(f"UPDATE paths SET {cols} WHERE id=?", (*sets.values(), pid))
+
+    @staticmethod
+    def _path_dict(r: sqlite3.Row, with_data: bool = False) -> dict[str, Any]:
+        d = {"id": r["id"], "childId": r["child_id"], "subject": r["subject"], "grade": r["grade"],
+             "lang": r["lang"], "goal": r["goal"], "spec": json.loads(r["spec"] or "{}"), "title": r["title"],
+             "description": r["description"], "status": r["status"], "stage": r["stage"], "done": r["done"],
+             "total": r["total"], "error": r["error"], "backend": r["backend"], "createdBy": r["created_by"],
+             "createdAt": r["created_at"], "updatedAt": r["updated_at"]}
+        if with_data:
+            d["data"] = json.loads(r["data"]) if r["data"] else None
+        return d
+
+    def get_path(self, pid: str, with_data: bool = False) -> Optional[dict[str, Any]]:
+        r = self._one("SELECT * FROM paths WHERE id=?", (pid,))
+        return self._path_dict(r, with_data) if r else None
+
+    def paths(self, cid: str) -> list[dict[str, Any]]:
+        cols = ", ".join(self._PATH_COLS)
+        rows = self._all(f"SELECT {cols} FROM paths WHERE child_id=? ORDER BY created_at DESC", (cid,))
+        return [self._path_dict(r) for r in rows]
+
+    def ready_paths(self) -> list[dict[str, Any]]:
+        rows = self._all("SELECT * FROM paths WHERE status='ready' ORDER BY created_at")
+        return [self._path_dict(r, with_data=True) for r in rows]
+
+    def paths_created_since(self, cid: str, since: float) -> int:
+        r = self._one("SELECT COUNT(*) n FROM paths WHERE child_id=? AND created_at>=?", (cid, since))
+        return int(r["n"]) if r else 0
+
+    def fail_stale_paths(self) -> int:
+        cur = self._exec("UPDATE paths SET status='failed', error='paths.interrupted', updated_at=? "
+                         "WHERE status IN ('queued', 'generating')", (_now(),))
+        return cur.rowcount
+
+    def delete_path(self, pid: str) -> None:
+        self._exec("DELETE FROM paths WHERE id=?", (pid,))
+
     # ------------------------------------------------------------------ 导出
     def export_child(self, cid: str) -> dict[str, Any]:
         return {
@@ -336,4 +417,5 @@ class Store:
             "tutor": self.tutor_log(cid, limit=100000),
             "vocab": [dict(r) for r in self._all("SELECT * FROM vocab_state WHERE child_id=?", (cid,))],
             "vocabLog": self.vocab_log(cid, limit=1000000),
+            "paths": [self.get_path(p["id"], with_data=True) for p in self.paths(cid)],
         }

@@ -1,0 +1,464 @@
+# Klasse 5 und 6 (zusätzlich zur Grundschulliste). Format: Wort|Wortart|deutsche Bedeutung(en)
+a|art.|ein; eine
+an|art.|ein; eine (vor Vokal)
+the|art.|der; die; das
+him|pron.|ihn; ihm
+her|pron.|sie; ihr
+us|pron.|uns
+them|pron.|sie; ihnen
+his|pron.|sein; seine
+its|pron.|sein; ihr (für Dinge)
+our|pron.|unser
+their|pron.|ihr (Plural)
+me|pron.|mich; mir
+mine|pron.|meiner; meins
+yours|pron.|deiner; deins
+everybody|pron.|jeder; alle
+somebody|pron.|jemand
+nobody|pron.|niemand
+something|pron.|etwas
+nothing|pron.|nichts
+everything|pron.|alles
+when|adv.|wann; wenn
+why|adv.|warum
+which|pron.|welcher; welche; welches
+whose|pron.|wessen
+how much|pron.|wie viel
+because|conj.|weil
+but|conj.|aber
+so|conj.|also; deshalb
+then|adv.|dann
+after|prep.|nach
+before|prep.|vor
+behind|prep.|hinter
+in front of|prep.|vor
+between|prep.|zwischen
+near|prep.|in der Nähe von
+at|prep.|an; bei; um (Uhrzeit)
+to|prep.|zu; nach
+from|prep.|von; aus
+with|prep.|mit
+without|prep.|ohne
+for|prep.|für
+about|prep.|über
+into|prep.|in (hinein)
+out of|prep.|aus (heraus)
+up|adv.|hinauf; nach oben
+down|adv.|hinunter; nach unten
+always|adv.|immer
+usually|adv.|normalerweise
+often|adv.|oft
+sometimes|adv.|manchmal
+never|adv.|nie
+again|adv.|wieder
+also|adv.|auch
+too|adv.|auch; zu (sehr)
+only|adv.|nur
+really|adv.|wirklich
+now|adv.|jetzt
+soon|adv.|bald
+later|adv.|später
+yesterday|adv.|gestern
+tomorrow|adv.|morgen
+tonight|adv.|heute Abend
+every|adj.|jeder; jede; jedes
+all|adj.|alle; ganz
+some|adj.|einige; etwas
+any|adj.|irgendein; etwas
+many|adj.|viele
+much|adj.|viel
+more|adj.|mehr
+most|adj.|meiste
+lot|n.|Menge (a lot of = viel)
+other|adj.|andere
+first|num.|erste
+second|num.|zweite
+third|num.|dritte
+thirty|num.|dreißig
+forty|num.|vierzig
+fifty|num.|fünfzig
+sixty|num.|sechzig
+seventy|num.|siebzig
+eighty|num.|achtzig
+ninety|num.|neunzig
+hundred|num.|hundert
+thousand|num.|tausend
+number|n.|Zahl; Nummer
+time|n.|Zeit; Mal
+hour|n.|Stunde
+minute|n.|Minute
+o'clock|adv.|Uhr
+half|n.|Hälfte; halb
+quarter|n.|Viertel
+month|n.|Monat
+year|n.|Jahr
+January|n.|Januar
+February|n.|Februar
+March|n.|März
+April|n.|April
+May|n.|Mai
+June|n.|Juni
+July|n.|Juli
+August|n.|August
+September|n.|September
+October|n.|Oktober
+November|n.|November
+December|n.|Dezember
+weekend|n.|Wochenende
+holiday|n.|Ferien; Urlaub
+Christmas|n.|Weihnachten
+Easter|n.|Ostern
+subject|n.|Schulfach
+English|n.|Englisch
+German|n.|Deutsch
+maths|n.|Mathe
+science|n.|Naturwissenschaften
+history|n.|Geschichte
+geography|n.|Erdkunde
+art|n.|Kunst
+music|n.|Musik
+sport|n.|Sport
+PE|n.|Sportunterricht
+lesson|n.|Unterrichtsstunde
+homework|n.|Hausaufgaben
+exercise|n.|Übung
+test|n.|Test; Klassenarbeit
+mistake|n.|Fehler
+word|n.|Wort
+sentence|n.|Satz
+question|n.|Frage
+answer|n.|Antwort
+page|n.|Seite
+exercise book|n.|Heft
+pencil case|n.|Federmäppchen
+classroom|n.|Klassenzimmer
+break|n.|Pause
+timetable|n.|Stundenplan
+uniform|n.|Schuluniform
+pupil|n.|Schüler; Schülerin
+student|n.|Schüler; Student
+headteacher|n.|Schulleiter; Schulleiterin
+team|n.|Mannschaft; Team
+club|n.|Verein; AG
+hobby|n.|Hobby
+football|n.|Fußball
+tennis|n.|Tennis
+basketball|n.|Basketball
+game|n.|Spiel
+computer|n.|Computer
+phone|n.|Telefon; Handy
+photo|n.|Foto
+film|n.|Film
+TV|n.|Fernsehen; Fernseher
+song|n.|Lied
+guitar|n.|Gitarre
+piano|n.|Klavier
+picture|n.|Bild
+story|n.|Geschichte
+magazine|n.|Zeitschrift
+comic|n.|Comic
+town|n.|Stadt
+city|n.|Großstadt
+village|n.|Dorf
+street|n.|Straße
+road|n.|Straße
+park|n.|Park
+shop|n.|Geschäft; Laden
+supermarket|n.|Supermarkt
+market|n.|Markt
+museum|n.|Museum
+library|n.|Bücherei; Bibliothek
+cinema|n.|Kino
+station|n.|Bahnhof
+hospital|n.|Krankenhaus
+church|n.|Kirche
+bank|n.|Bank
+post office|n.|Post
+restaurant|n.|Restaurant
+café|n.|Café
+hotel|n.|Hotel
+zoo|n.|Zoo
+farm|n.|Bauernhof
+country|n.|Land
+world|n.|Welt
+sea|n.|Meer
+beach|n.|Strand
+river|n.|Fluss
+lake|n.|See
+mountain|n.|Berg
+forest|n.|Wald
+island|n.|Insel
+sky|n.|Himmel
+star|n.|Stern
+moon|n.|Mond
+place|n.|Ort; Platz
+way|n.|Weg; Art und Weise
+left|adj.|links
+right|adj.|rechts; richtig
+straight on|adv.|geradeaus
+corner|n.|Ecke
+map|n.|Landkarte; Stadtplan
+ticket|n.|Fahrkarte; Eintrittskarte
+money|n.|Geld
+pound|n.|Pfund
+euro|n.|Euro
+price|n.|Preis
+buy|v.|kaufen
+sell|v.|verkaufen
+pay|v.|bezahlen
+cost|v.|kosten
+cheap|adj.|billig
+expensive|adj.|teuer
+flat|n.|Wohnung
+living room|n.|Wohnzimmer
+wall|n.|Wand
+floor|n.|Fußboden; Stockwerk
+stairs|n.|Treppe
+cupboard|n.|Schrank
+shelf|n.|Regal
+sofa|n.|Sofa
+lamp|n.|Lampe
+fridge|n.|Kühlschrank
+plate|n.|Teller
+cup|n.|Tasse
+glass|n.|Glas
+knife|n.|Messer
+fork|n.|Gabel
+spoon|n.|Löffel
+key|n.|Schlüssel
+box|n.|Kiste; Schachtel
+clock|n.|Uhr
+watch|n.|Armbanduhr
+pet|n.|Haustier
+hamster|n.|Hamster
+guinea pig|n.|Meerschweinchen
+budgie|n.|Wellensittich
+tortoise|n.|Schildkröte
+fruit|n.|Obst
+vegetable|n.|Gemüse
+potato|n.|Kartoffel
+tomato|n.|Tomate
+carrot|n.|Karotte
+salad|n.|Salat
+meat|n.|Fleisch
+chicken|n.|Huhn; Hähnchen
+sausage|n.|Wurst
+chips|n.|Pommes
+rice|n.|Reis
+soup|n.|Suppe
+butter|n.|Butter
+sugar|n.|Zucker
+salt|n.|Salz
+biscuit|n.|Keks
+sweets|n.|Süßigkeiten
+lemonade|n.|Limonade
+coffee|n.|Kaffee
+meal|n.|Mahlzeit
+idea|n.|Idee
+problem|n.|Problem
+job|n.|Beruf; Arbeit
+work|n.|Arbeit
+doctor|n.|Arzt; Ärztin
+nurse|n.|Krankenpfleger; Krankenschwester
+police|n.|Polizei
+people|n.|Leute; Menschen
+person|n.|Person
+neighbour|n.|Nachbar; Nachbarin
+parents|n.|Eltern
+aunt|n.|Tante
+uncle|n.|Onkel
+cousin|n.|Cousin; Cousine
+grandparents|n.|Großeltern
+son|n.|Sohn
+daughter|n.|Tochter
+wife|n.|Ehefrau
+husband|n.|Ehemann
+twin|n.|Zwilling
+age|n.|Alter
+address|n.|Adresse
+email|n.|E-Mail
+letter|n.|Brief; Buchstabe
+postcard|n.|Postkarte
+present|adj.|anwesend
+trip|n.|Ausflug; Reise
+holidays|n.|Ferien
+camp|n.|Lager; Zeltlager
+tent|n.|Zelt
+suitcase|n.|Koffer
+plan|n.|Plan
+ask|v.|fragen
+answer|v.|antworten
+say|v.|sagen
+tell|v.|erzählen; sagen
+talk|v.|reden; sprechen
+speak|v.|sprechen
+call|v.|anrufen; rufen
+know|v.|wissen; kennen
+think|v.|denken; glauben
+understand|v.|verstehen
+learn|v.|lernen
+teach|v.|unterrichten; beibringen
+remember|v.|sich erinnern
+forget|v.|vergessen
+find|v.|finden
+lose|v.|verlieren
+look for|v.|suchen
+make|v.|machen; herstellen
+do|v.|tun; machen
+get|v.|bekommen; holen
+give|v.|geben
+take|v.|nehmen
+bring|v.|bringen
+put|v.|legen; stellen
+carry|v.|tragen
+wear|v.|tragen (Kleidung)
+show|v.|zeigen
+watch|v.|anschauen
+hear|v.|hören
+feel|v.|fühlen
+need|v.|brauchen
+wait|v.|warten
+start|v.|anfangen
+stop|v.|anhalten; aufhören
+finish|v.|beenden
+live|v.|leben; wohnen
+walk|v.|gehen; spazieren gehen
+leave|v.|verlassen; abfahren
+arrive|v.|ankommen
+meet|v.|treffen
+visit|v.|besuchen
+stay|v.|bleiben
+travel|v.|reisen
+move|v.|bewegen; umziehen
+work|v.|arbeiten
+use|v.|benutzen
+try|v.|versuchen; probieren
+win|v.|gewinnen
+send|v.|schicken
+wash|v.|waschen
+clean|v.|putzen; sauber machen
+tidy up|v.|aufräumen
+get up|v.|aufstehen
+go to bed|v.|ins Bett gehen
+have breakfast|v.|frühstücken
+hurry|v.|sich beeilen
+laugh|v.|lachen
+cry|v.|weinen
+smile|v.|lächeln
+shout|v.|schreien; rufen
+throw|v.|werfen
+catch|v.|fangen
+kick|v.|treten; kicken
+hit|v.|schlagen; treffen
+fall|v.|fallen
+break|v.|zerbrechen
+build|v.|bauen
+grow|v.|wachsen; anbauen
+feed|v.|füttern
+borrow|v.|ausleihen
+lend|v.|verleihen
+count|v.|zählen
+spell|v.|buchstabieren
+practise|v.|üben
+check|v.|überprüfen
+choose|v.|aussuchen; wählen
+decide|v.|sich entscheiden
+hope|v.|hoffen
+wish|v.|wünschen
+believe|v.|glauben
+enjoy|v.|genießen
+hate|v.|hassen
+agree|v.|zustimmen
+mean|v.|bedeuten; meinen
+happen|v.|geschehen; passieren
+become|v.|werden
+must|v.|müssen
+should|v.|sollen
+may|v.|dürfen
+will|v.|werden (Zukunft)
+would|v.|würde
+could|v.|könnte
+great|adj.|großartig; toll
+cool|adj.|cool; kühl
+fantastic|adj.|fantastisch
+wonderful|adj.|wunderbar
+beautiful|adj.|schön
+pretty|adj.|hübsch
+ugly|adj.|hässlich
+cute|adj.|niedlich
+lovely|adj.|schön; reizend
+interesting|adj.|interessant
+boring|adj.|langweilig
+exciting|adj.|aufregend; spannend
+easy|adj.|leicht; einfach
+difficult|adj.|schwierig
+hard|adj.|hart; schwer
+important|adj.|wichtig
+favourite|adj.|Lieblings-
+best|adj.|beste
+better|adj.|besser
+worse|adj.|schlechter
+worst|adj.|schlechteste
+different|adj.|verschieden; anders
+same|adj.|gleich; derselbe
+real|adj.|echt
+true|adj.|wahr
+wrong|adj.|falsch
+correct|adj.|richtig
+ready|adj.|fertig; bereit
+busy|adj.|beschäftigt
+free|adj.|frei; kostenlos
+full|adj.|voll
+empty|adj.|leer
+clean|adj.|sauber
+dirty|adj.|schmutzig
+quiet|adj.|leise; ruhig
+loud|adj.|laut
+dark|adj.|dunkel
+light|adj.|hell; leicht
+heavy|adj.|schwer
+strong|adj.|stark
+weak|adj.|schwach
+rich|adj.|reich
+poor|adj.|arm
+kind|adj.|freundlich; nett
+friendly|adj.|freundlich
+angry|adj.|wütend
+afraid|adj.|ängstlich
+scared|adj.|verängstigt
+nervous|adj.|nervös
+proud|adj.|stolz
+lucky|adj.|glücklich (Glück haben)
+ill|adj.|krank
+sick|adj.|krank
+fine|adj.|gut; in Ordnung
+well|adv.|gut
+OK|adj.|okay; in Ordnung
+late|adj.|spät; zu spät
+early|adj.|früh
+near|adj.|nah
+far|adj.|weit
+wet|adj.|nass
+dry|adj.|trocken
+lazy|adj.|faul
+clever|adj.|klug; schlau
+famous|adj.|berühmt
+dangerous|adj.|gefährlich
+safe|adj.|sicher
+together|adv.|zusammen
+alone|adv.|allein
+outside|adv.|draußen
+inside|adv.|drinnen
+everywhere|adv.|überall
+maybe|adv.|vielleicht
+probably|adv.|wahrscheinlich
+quickly|adv.|schnell
+slowly|adv.|langsam
+carefully|adv.|vorsichtig; sorgfältig
+of course|adv.|natürlich
+I'm sorry|int.|Es tut mir leid.
+excuse me|int.|Entschuldigung
+welcome|int.|willkommen
+Mr|n.|Herr
+Mrs|n.|Frau (verheiratet)
+Ms|n.|Frau

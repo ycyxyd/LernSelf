@@ -1,0 +1,126 @@
+{
+ "id": "lernself-englisch",
+ "name": {
+  "de": "Englisch-Vokabeln für deutsche Schulen",
+  "en": "English vocabulary for German schools",
+  "zh": "德国学校英语词汇"
+ },
+ "version": "1.0.0",
+ "gloss_lang": "de",
+ "voice": "en-GB",
+ "license": {
+  "spdx": "LicenseRef-LernSelf-Original AND MIT",
+  "url": "https://github.com/skywind3000/ECDICT/blob/master/LICENSE",
+  "commercial": true,
+  "attribution": {
+   "de": "Wortauswahl und deutsche Bedeutungen: LernSelf. Lautschrift und Wortformen: ECDICT von Linwei (MIT-Lizenz).",
+   "en": "Word selection and German meanings: LernSelf. Phonetics and word forms: ECDICT by Linwei (MIT licence).",
+   "zh": "选词和德语释义：LernSelf。音标和词形：ECDICT（作者 Linwei，MIT 许可）。"
+  },
+  "source": "https://github.com/skywind3000/ECDICT",
+  "commit": "39cfb9672c0906b63569e0453c2e6abfb9ab182a"
+ },
+ "review_status": "ai-draft",
+ "books": [
+  {
+   "id": "gs",
+   "name": {
+    "de": "Englisch Grundschule",
+    "en": "English, primary school",
+    "zh": "英语 小学"
+   },
+   "level": {
+    "de": "Klasse 3 und 4",
+    "en": "Grades 3 and 4",
+    "zh": "3 至 4 年级"
+   },
+   "description": {
+    "de": "Grundwortschatz aus der Grundschule: Farben, Zahlen, Familie, Tiere, Essen, Schule",
+    "en": "Basic primary school words: colours, numbers, family, animals, food, school",
+    "zh": "小学基础词汇：颜色、数字、家庭、动物、食物、学校"
+   },
+   "grades": [
+    1,
+    4
+   ],
+   "new_task": "choice",
+   "spell_from": 3,
+   "count": 267
+  },
+  {
+   "id": "k56",
+   "name": {
+    "de": "Englisch Klasse 5 und 6",
+    "en": "English, grades 5 and 6",
+    "zh": "英语 5 至 6 年级"
+   },
+   "level": {
+    "de": "Klasse 5 und 6",
+    "en": "Grades 5 and 6",
+    "zh": "5 至 6 年级"
+   },
+   "description": {
+    "de": "Wortschatz der ersten beiden Jahre an der weiterführenden Schule, mit dem Grundschulwortschatz",
+    "en": "Vocabulary of the first two years at secondary school, including the primary school words",
+    "zh": "中学前两年的词汇，包含小学词汇"
+   },
+   "grades": [
+    5,
+    6
+   ],
+   "new_task": "spell",
+   "spell_from": 2,
+   "count": 722
+  },
+  {
+   "id": "k78",
+   "name": {
+    "de": "Englisch Klasse 7 und 8",
+    "en": "English, grades 7 and 8",
+    "zh": "英语 7 至 8 年级"
+   },
+   "level": {
+    "de": "Klasse 7 und 8",
+    "en": "Grades 7 and 8",
+    "zh": "7 至 8 年级"
+   },
+   "description": {
+    "de": "Häufige Wörter für Klasse 7 und 8: Umwelt, Medien, Reisen, Gefühle",
+    "en": "Common words for grades 7 and 8: environment, media, travel, feelings",
+    "zh": "7 至 8 年级常用词：环境、媒体、旅行、情感"
+   },
+   "grades": [
+    7,
+    8
+   ],
+   "new_task": "spell",
+   "spell_from": 2,
+   "count": 422
+  },
+  {
+   "id": "k910",
+   "name": {
+    "de": "Englisch Klasse 9 und 10",
+    "en": "English, grades 9 and 10",
+    "zh": "英语 9 至 10 年级"
+   },
+   "level": {
+    "de": "Klasse 9 und 10",
+    "en": "Grades 9 and 10",
+    "zh": "9 至 10 年级"
+   },
+   "description": {
+    "de": "Wortschatz für Klasse 9 und 10 und den Übergang in die Oberstufe: Gesellschaft, Politik, Wissenschaft",
+    "en": "Vocabulary for grades 9 and 10 and the move to upper school: society, politics, science",
+    "zh": "9 至 10 年级及高中衔接词汇：社会、政治、科学"
+   },
+   "grades": [
+    9,
+    13
+   ],
+   "new_task": "spell",
+   "spell_from": 2,
+   "count": 267
+  }
+ ]
+}

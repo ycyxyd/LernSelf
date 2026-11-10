@@ -2,7 +2,8 @@ import { ChevronRight, Lock } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { PinPad } from "../components/PinPad";
-import { Avatar, ErrorBox, Footer, Loading, useLoad } from "../components/ui";
+import { Avatar, ErrorBox, Footer, LangSwitch, Loading, useLoad } from "../components/ui";
+import { rememberChildLang, t } from "../i18n";
 import { api, session } from "../lib/api";
 import { gradeLabel, useMeta } from "../lib/meta";
 
@@ -21,13 +22,16 @@ export function Profiles() {
   return (
     <>
       <main className="page narrow">
-        <div className="row nowrap" style={{ gap: 10 }}>
-          <span className="brand-mark">L</span>
-          <b style={{ fontSize: "1.0625rem" }}>LernSelf</b>
+        <div className="row between nowrap">
+          <div className="row nowrap" style={{ gap: 10 }}>
+            <span className="brand-mark">L</span>
+            <b style={{ fontSize: "1.0625rem" }}>LernSelf</b>
+          </div>
+          <LangSwitch compact />
         </div>
         <div className="page-head">
-          <h1>谁在学习？</h1>
-          <p className="soft small">选择学习者，进入今天的学习计划。</p>
+          <h1>{t("profiles.title")}</h1>
+          <p className="soft small">{t("profiles.sub")}</p>
         </div>
         {loading && <Loading />}
         {!!error && <ErrorBox error={error} onRetry={reload} />}
@@ -39,6 +43,7 @@ export function Profiles() {
                 className="list-row"
                 onClick={() => {
                   session.childId = c.id;
+                  rememberChildLang(c.id, c.lang);
                   nav(`/learn/${c.id}`);
                 }}
               >
@@ -52,9 +57,9 @@ export function Profiles() {
             ))}
             {data.children.length === 0 && (
               <div className="card stack">
-                <p className="soft">还没有学习者。请家长先添加孩子的档案。</p>
+                <p className="soft">{t("profiles.empty")}</p>
                 <button className="btn primary" onClick={goParent}>
-                  添加孩子
+                  {t("profiles.add")}
                 </button>
               </div>
             )}
@@ -65,8 +70,8 @@ export function Profiles() {
             <Lock size={20} strokeWidth={1.8} aria-hidden="true" />
           </span>
           <div className="grow">
-            <div className="title">家长中心</div>
-            <div className="meta">学习报告、学习规则、账号设置</div>
+            <div className="title">{t("profiles.parent")}</div>
+            <div className="meta">{t("profiles.parentMeta")}</div>
           </div>
           <ChevronRight size={18} className="chev" aria-hidden="true" />
         </button>

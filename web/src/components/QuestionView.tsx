@@ -1,5 +1,6 @@
 import { Delete } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { t, useLang } from "../i18n";
 import { api } from "../lib/api";
 import type { Question, Reveal } from "../lib/types";
 import { Figure } from "./Figure";
@@ -13,16 +14,18 @@ export interface SubmitPayload {
 interface Props {
   cid: string;
   question: Question;
-  /** 已经判过：显示对错，不能再改 */
+  /** schon bewertet: richtig oder falsch anzeigen, keine Änderung mehr */
   checked?: { correct: boolean | null; reveal: Reveal } | null;
   busy?: boolean;
   onSubmit: (p: SubmitPayload) => void;
   allowSkip?: boolean;
 }
 
-const LEVEL_LABEL: Record<number, string> = { 1: "基础", 2: "标准", 3: "提高" };
-const NUM_PART = /^[+-]?\d+(\.\d+)?(\/\d+(\.\d+)?)?%?$/;
-const KEYS = ["7", "8", "9", "⌫", "4", "5", "6", "/", "1", "2", "3", ".", "-", "0", ",", "C"];
+const LEVEL_LABEL = { 1: "q.level1", 2: "q.level2", 3: "q.level3" } as const;
+const NUM_PART = /^[+-]?\d+([.,]\d+)?(\/\d+([.,]\d+)?)?%?$/;
+// Deutsch: Dezimalkomma, mehrere Zahlen mit Semikolon. Sonst Dezimalpunkt und Komma.
+const KEYS_DE = ["7", "8", "9", "⌫", "4", "5", "6", "/", "1", "2", "3", ",", "-", "0", ";", "C"];
+const KEYS_INTL = ["7", "8", "9", "⌫", "4", "5", "6", "/", "1", "2", "3", ".", "-", "0", ",", "C"];
 
 function coarsePointer(): boolean {
   try {
@@ -41,6 +44,8 @@ export function QuestionView({ cid, question, checked, busy, onSubmit, allowSkip
   const touch = useMemo(coarsePointer, []);
   const inputRef = useRef<HTMLInputElement>(null);
   const done = !!checked;
+  const lang = useLang();
+  const keys = lang === "de" ? KEYS_DE : KEYS_INTL;
 
   useEffect(() => {
     if (!touch && (question.type === "numeric" || question.type === "short")) {
@@ -50,11 +55,11 @@ export function QuestionView({ cid, question, checked, busy, onSubmit, allowSkip
 
   function submitText() {
     const v = text.trim();
-    if (!v) return setHint("请先填写答案");
+    if (!v) return setHint(t("q.fillFirst"));
     if (question.type === "numeric") {
-      const parts = v.split(/[,，、;；]+/).filter((p) => p.trim());
+      const parts = v.split(/[;；、]+/).filter((p) => p.trim());
       if (!parts.every((p) => NUM_PART.test(p.replace(/\s/g, ""))) && !/\d/.test(v)) {
-        return setHint("这道题要填数字，分数写成 3/8");
+        return setHint(t("q.numbersOnly"));
       }
     }
     setHint("");
@@ -81,17 +86,17 @@ export function QuestionView({ cid, question, checked, busy, onSubmit, allowSkip
   const inputState = done ? (checked?.correct ? "right" : "wrong") : "";
 
   return (
-    <section className="qcard" data-qid={question.id} data-qtype={question.type} aria-label="题目">
+    <section className="qcard" data-qid={question.id} data-qtype={question.type} aria-label={t("q.aria")}>
       <div className="row">
-        <span className="chip">{LEVEL_LABEL[question.level] ?? "练习"}</span>
-        {question.type === "self" && <span className="chip warn">自己判断</span>}
+        <span className="chip">{t(LEVEL_LABEL[question.level as 1 | 2 | 3] ?? "q.practice")}</span>
+        {question.type === "self" && <span className="chip warn">{t("q.self")}</span>}
       </div>
       <p className="qprompt">{question.prompt}</p>
       {question.figure && <Figure svg={question.figure} />}
 
       {question.type === "choice" && (
         <div className="stack">
-          <div className="choices" role="radiogroup" aria-label="选项">
+          <div className="choices" role="radiogroup" aria-label={t("q.options")}>
             {(question.choices ?? []).map((c) => {
               const isAnswer = done && checked?.reveal.answer.toUpperCase() === c.key.toUpperCase();
               const isWrongPick = done && choice === c.key && !isAnswer;
@@ -113,7 +118,7 @@ export function QuestionView({ cid, question, checked, busy, onSubmit, allowSkip
           </div>
           {!done && (
             <button className="btn primary lg block" disabled={!choice || busy} onClick={() => onSubmit({ answer: choice })}>
-              提交
+              {t("q.submit")}
             </button>
           )}
         </div>
@@ -122,14 +127,14 @@ export function QuestionView({ cid, question, checked, busy, onSubmit, allowSkip
       {(question.type === "numeric" || question.type === "short") && (
         <div className="stack">
           <div className="field">
-            <label htmlFor={`ans-${question.id}`}>答案</label>
+            <label htmlFor={`ans-${question.id}`}>{t("q.answer")}</label>
             <div className="answer-row">
               <input
                 id={`ans-${question.id}`}
                 ref={inputRef}
                 className={`answer-input ${inputState}`}
                 value={text}
-                placeholder={question.type === "numeric" ? "输入数字" : "输入答案"}
+                placeholder={question.type === "numeric" ? t("q.placeholderNum") : t("q.placeholderText")}
                 inputMode={question.type === "numeric" ? (touch ? "none" : "decimal") : "text"}
                 autoComplete="off"
                 autoCorrect="off"
@@ -147,10 +152,10 @@ export function QuestionView({ cid, question, checked, busy, onSubmit, allowSkip
             </div>
           </div>
           {question.type === "numeric" && !done && (
-            <div className="keypad" aria-label="数字键盘">
-              {KEYS.map((k) => (
+            <div className="keypad" aria-label={t("q.keypad")}>
+              {keys.map((k) => (
                 <button key={k} type="button" onClick={() => press(k)}
-                  aria-label={k === "⌫" ? "删除" : k === "C" ? "清空" : k}>
+                  aria-label={k === "⌫" ? t("q.delete") : k === "C" ? t("q.clear") : k}>
                   {k === "⌫" ? <Delete size={20} aria-hidden="true" /> : k}
                 </button>
               ))}
@@ -159,7 +164,7 @@ export function QuestionView({ cid, question, checked, busy, onSubmit, allowSkip
           {hint && <div className="error">{hint}</div>}
           {!done && (
             <button className="btn primary lg block" disabled={busy} onClick={submitText}>
-              提交
+              {t("q.submit")}
             </button>
           )}
         </div>
@@ -167,26 +172,26 @@ export function QuestionView({ cid, question, checked, busy, onSubmit, allowSkip
 
       {question.type === "self" && !done && (
         <div className="stack">
-          <p className="soft small">这道题写在纸上。写完后查看参考答案，自己判断是否正确。</p>
+          <p className="soft small">{t("q.selfText")}</p>
           {!selfReveal ? (
             <button className="btn primary lg block" onClick={showSelfAnswer}>
-              查看参考答案
+              {t("q.showRef")}
             </button>
           ) : (
             <>
               <div className="notice info">
                 <div className="stack tight">
-                  <b>参考答案</b>
+                  <b>{t("q.ref")}</b>
                   <span>{selfReveal.answerText}</span>
                   {selfReveal.explanation && <span className="small soft">{selfReveal.explanation}</span>}
                 </div>
               </div>
               <div className="btn-row">
                 <button className="btn lg" disabled={busy} onClick={() => onSubmit({ selfCorrect: false })}>
-                  没做对
+                  {t("q.selfWrong")}
                 </button>
                 <button className="btn primary lg" disabled={busy} onClick={() => onSubmit({ selfCorrect: true })}>
-                  做对了
+                  {t("q.selfRight")}
                 </button>
               </div>
             </>
@@ -198,7 +203,7 @@ export function QuestionView({ cid, question, checked, busy, onSubmit, allowSkip
       {allowSkip && !done && (
         <div className="center">
           <button className="btn ghost small" disabled={busy} onClick={() => onSubmit({ skip: true })}>
-            这题不会，跳过
+            {t("q.skip")}
           </button>
         </div>
       )}

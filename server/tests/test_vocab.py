@@ -1,4 +1,4 @@
-"""背单词：词库包、间隔复习、每日任务、接口。"""
+"""Vokabeln: Wortlisten, Wiederholungsabstände, Tagesaufgaben, API."""
 import time
 from pathlib import Path
 
@@ -7,12 +7,53 @@ import pytest
 from lernself import vocab as V
 from test_api import client, family  # noqa: F401  （client 是 fixture）
 
-ROOT_VOCAB = Path(__file__).resolve().parents[2] / "content" / "vocab"
+ROOT = Path(__file__).resolve().parents[2]
+ROOT_VOCAB = ROOT / "content" / "vocab"
+CN_VOCAB = ROOT / "editions" / "cn" / "vocab"
 
 
 @pytest.fixture(scope="module")
 def vs():
+    """Chinesische Ausgabe: ECDICT 小学/中考/高考."""
+    return V.VocabStore(CN_VOCAB, commercial=True)
+
+
+@pytest.fixture(scope="module")
+def de():
+    """Dreisprachige Ausgabe: Englisch-Deutsch für deutsche Schulen."""
     return V.VocabStore(ROOT_VOCAB, commercial=True)
+
+
+def test_german_pack(de):
+    from lernself.i18n import use_lang
+    assert set(de.books) == {"gs", "k56", "k78", "k910"}
+    assert de.packs["lernself-englisch"]["license"]["commercial"] is True
+    gs, k56 = de.books["gs"].words, de.books["k56"].words
+    assert len(gs) > 250 and k56[:len(gs)] == gs                 # Klasse 5 beginnt mit dem Grundschulwortschatz
+    assert de.default_book(3) == "gs" and de.default_book(6) == "k56"
+    assert de.default_book(8) == "k78" and de.default_book(12) == "k910"
+    with use_lang("de"):
+        w = de.words["child"].public()
+        assert w["gloss"] == "n. Kind" and {"label": "Plural", "value": "children"} in w["forms"]
+        assert de.words["light"].public()["forms"] == [{"label": "Komparativ", "value": "lighter"},
+                                                       {"label": "Superlativ", "value": "lightest"}]
+    with use_lang("zh"):
+        # ohne chinesische Bedeutung: deutsche Bedeutung, chinesische Bezeichnungen der Wortformen
+        w = de.words["child"].public()
+        assert w["gloss"] == "n. Kind" and w["forms"][0]["label"] == "复数"
+    for w in de.words.values():
+        assert w.senses and all(t for _, t in w.senses), w.id
+    assert de.books["gs"].new_task == "choice" and de.books["k78"].new_task == "spell"
+    assert de.books["gs"].public()["voice"] == "en-GB"
+
+
+def test_german_session_choices_are_german(de):
+    from lernself.i18n import use_lang
+    with use_lang("de"):
+        s = de.build_session(de.books["gs"], {}, daily_new=6, seed="x")
+        assert s["items"][0]["tasks"] == ["card", "choice"]
+        for i in s["items"]:
+            assert len(i["choices"]) == 4 and i["word"]["gloss"] in i["choices"]
 
 
 def test_pack_loads_in_commercial_mode(vs):
@@ -33,6 +74,9 @@ def test_entries_are_clean(vs):
     assert be.senses[0][0] == "v." and "后端" not in be.senses[0][1]
     assert be.forms["过去式"] == "was"
     assert vs.words["child"].forms["复数"] == "children"
+    from lernself.i18n import use_lang
+    with use_lang("zh"):
+        assert {"label": "过去式", "value": "was"} in be.public()["forms"]
 
 
 def test_books_are_frequency_ordered(vs):
@@ -97,7 +141,7 @@ def test_new_words_capped_per_day(vs):
 def test_vocab_api_flow(client):
     fam, parent, cid = family(client)
     o = client.get(f"/api/children/{cid}/vocab", headers=fam).json()
-    assert o["book"]["id"] == "primary" and o["today"]["newLeft"] == 10   # 三年级默认小学词书
+    assert o["book"]["id"] == "gs" and o["today"]["newLeft"] == 10   # Klasse 2: Grundschulwortschatz
     s = client.post(f"/api/children/{cid}/vocab/session", headers=fam).json()
     assert s["newCount"] == 10 and len(s["items"]) == 10
     words = [i["word"]["id"] for i in s["items"]]
@@ -127,11 +171,11 @@ def test_vocab_api_flow(client):
 def test_vocab_settings_and_validation(client):
     fam, parent, cid = family(client)
     assert client.patch(f"/api/family/children/{cid}", headers=parent, json={"vocabBook": "nope"}).status_code == 400
-    assert client.patch(f"/api/family/children/{cid}", headers=fam, json={"vocabBook": "zk"}).status_code in (401, 403)
-    r = client.patch(f"/api/family/children/{cid}", headers=parent, json={"vocabBook": "gk", "vocabDaily": 5})
-    assert r.status_code == 200 and r.json()["settings"]["vocabBook"] == "gk"
+    assert client.patch(f"/api/family/children/{cid}", headers=fam, json={"vocabBook": "k78"}).status_code in (401, 403)
+    r = client.patch(f"/api/family/children/{cid}", headers=parent, json={"vocabBook": "k78", "vocabDaily": 5})
+    assert r.status_code == 200 and r.json()["settings"]["vocabBook"] == "k78"
     s = client.post(f"/api/children/{cid}/vocab/session", headers=fam).json()
-    assert s["book"]["id"] == "gk" and s["newCount"] == 5
+    assert s["book"]["id"] == "k78" and s["newCount"] == 5
     bad = client.post(f"/api/children/{cid}/vocab/review", headers=fam, json={"wordId": "zzzz", "result": "good"})
     assert bad.status_code == 404
     bad = client.post(f"/api/children/{cid}/vocab/review", headers=fam, json={"wordId": "be", "result": "perfect"})

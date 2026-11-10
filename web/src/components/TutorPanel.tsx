@@ -1,5 +1,6 @@
 import { Lightbulb, Send, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { t, useLang } from "../i18n";
 import { streamTutor, type TutorAsk } from "../lib/api";
 
 interface Msg {
@@ -12,13 +13,13 @@ interface Props {
   cid: string;
   topicId: string;
   topicName: string;
-  /** 打开时自动发的第一条请求（讲解或提示） */
+  /** erste Anfrage beim Öffnen (Erklärung oder Tipp) */
   start?: Omit<TutorAsk, "topicId"> | null;
   questionId?: string;
   onClose: () => void;
 }
 
-const QUICK = ["举一个生活中的例子", "我还是不太明白", "出一道小题考考我"];
+const QUICK = ["tutor.quick1", "tutor.quick2", "tutor.quick3"] as const;
 
 export function TutorPanel({ cid, topicId, topicName, start, questionId, onClose }: Props) {
   const [msgs, setMsgs] = useState<Msg[]>([]);
@@ -28,6 +29,7 @@ export function TutorPanel({ cid, topicId, topicName, start, questionId, onClose
   const bodyRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
   const startedRef = useRef(false);
+  useLang();
 
   useEffect(() => {
     bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight });
@@ -90,22 +92,22 @@ export function TutorPanel({ cid, topicId, topicName, start, questionId, onClose
   return (
     <>
       <div className="backdrop light" onClick={onClose} />
-      <section className="tutor-sheet" role="dialog" aria-label="AI 助教">
+      <section className="tutor-sheet" role="dialog" aria-label={t("tutor.name")}>
         <div className="tutor-head">
           <span className="icon-box accent">
             <Lightbulb size={20} strokeWidth={1.8} aria-hidden="true" />
           </span>
           <div className="grow">
-            <b>AI 助教</b>
+            <b>{t("tutor.name")}</b>
             <div className="xsmall muted ellipsis">{topicName}</div>
           </div>
-          <button className="btn icon ghost" onClick={onClose} aria-label="关闭">
+          <button className="btn icon ghost" onClick={onClose} aria-label={t("common.close")}>
             <X size={20} />
           </button>
         </div>
         <div className="tutor-body" ref={bodyRef} aria-live="polite">
           {msgs.length === 0 && (
-            <div className="bubble tutor">关于「{topicName}」有什么不懂的，可以直接问我。</div>
+            <div className="bubble tutor">{t("tutor.welcome", { topic: topicName })}</div>
           )}
           {msgs.map((m, i) => (
             <div
@@ -121,8 +123,8 @@ export function TutorPanel({ cid, topicId, topicName, start, questionId, onClose
         </div>
         <div className="quick">
           {QUICK.map((q) => (
-            <button key={q} disabled={busy} onClick={() => send(q)}>
-              {q}
+            <button key={q} disabled={busy} onClick={() => send(t(q))}>
+              {t(q)}
             </button>
           ))}
         </div>
@@ -134,16 +136,16 @@ export function TutorPanel({ cid, topicId, topicName, start, questionId, onClose
           }}
         >
           <label className="sr-only" htmlFor="tutor-in">
-            向 AI 助教提问
+            {t("tutor.inputLabel")}
           </label>
-          <input id="tutor-in" className="input" value={input} maxLength={400} placeholder="输入问题"
+          <input id="tutor-in" className="input" value={input} maxLength={400} placeholder={t("tutor.placeholder")}
             onChange={(e) => setInput(e.target.value)} autoComplete="off" />
-          <button className="btn primary icon" disabled={busy || !input.trim()} aria-label="发送">
+          <button className="btn primary icon" disabled={busy || !input.trim()} aria-label={t("tutor.send")}>
             <Send size={18} />
           </button>
         </form>
         <p className="xsmall muted center" style={{ padding: "0 16px 10px" }}>
-          AI 助教的回答可能有错。不要告诉它真实姓名、住址和电话。
+          {t("tutor.disclaimer")}
         </p>
       </section>
     </>

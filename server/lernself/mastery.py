@@ -12,7 +12,8 @@ import time
 from dataclasses import dataclass
 from typing import Any, Optional
 
-from .content import GRADE_LABELS, ContentStore, Question
+from .content import ContentStore, Question
+from .i18n import grade_label, tr
 
 SLIP = 0.1
 LEARN = 0.12
@@ -114,59 +115,82 @@ def pick_practice(store: ContentStore, tid: str, p: float, recent: set[str], rnd
 
 
 def daily_plan(store: ContentStore, states: dict[str, TopicState], *, grade: int, subjects: list[str],
-               path: list[str], now: Optional[float] = None, size: int = 5) -> list[dict[str, Any]]:
-    """今天学什么：先复习到期的，再补诊断出的漏洞，再学新的。"""
+               path: list[str], now: Optional[float] = None, size: int = 5,
+               viewer: Optional[str] = None, learning_paths: Optional[list[tuple[str, list[str]]]] = None
+               ) -> list[dict[str, Any]]:
+    """Was heute dran ist: fällige Wiederholungen, Lücken aus dem Einstufungstest, nächste Schritte in
+    KI-Lernpfaden, dann Neues aus der eigenen Klasse.
+
+    learning_paths: [(Name des Lernpfads, Themen-IDs in Lernreihenfolge)]
+    """
     now = now or time.time()
     plan: list[dict[str, Any]] = []
     used: set[str] = set()
+    topics = store.topics
 
-    def add(tid: str, kind: str, why: str) -> None:
-        if tid in used or tid not in store.topics or not store.testable(tid):
+    def add(tid: str, kind: str, why: str, path_id: str = "") -> None:
+        if tid in used or tid not in topics or not store.testable(tid) or not store.visible(tid, viewer):
             return
         used.add(tid)
-        t = store.topics[tid]
+        t = topics[tid]
         st = states.get(tid)
         plan.append({"topic": tid, "name": t.name, "subject": t.subject, "kind": kind, "why": why,
-                     "stars": stars(st.p) if st else 0, "gradeLabel": GRADE_LABELS.get(t.grade, "")})
+                     "stars": stars(st.p) if st else 0, "gradeLabel": grade_label(t.grade),
+                     "path": t.path_id or None})
 
     due = sorted((s for s in states.values() if s.review_step >= 0 and s.next_review <= now
-                  and store.topics.get(s.topic) and store.topics[s.topic].subject in subjects),
+                  and topics.get(s.topic) and store.visible(s.topic, viewer)
+                  and (topics[s.topic].subject in subjects or topics[s.topic].owner)),
                  key=lambda s: s.next_review)
     for s in due[:2]:
-        add(s.topic, "review", "到复习时间了，巩固一下")
+        add(s.topic, "review", tr("plan.review"))
 
     for tid in path:
         st = states.get(tid)
         if st and st.p >= MASTERED:
             continue
-        # 先修还没过关的先不学
+        # erst wenn die harten Voraussetzungen sitzen
         if any((states.get(p).p if states.get(p) else 0.5) < 0.55
                for p, strength in store.prereqs.get(tid, []) if strength == "hard" and p in path):
             continue
-        add(tid, "fix", "摸底发现这里还不牢")
+        add(tid, "fix", tr("plan.fix"))
         if len(plan) >= size - 1:
             break
 
+    # KI-Lernpfade: pro Lernpfad das erste Thema, dessen Voraussetzungen sitzen
+    for name, ids in learning_paths or []:
+        if len(plan) >= size:
+            break
+        for tid in ids:
+            st = states.get(tid)
+            if tid in used or (st and st.p >= 0.8):
+                continue
+            ok = all((states.get(p).p if states.get(p) else 0.0) >= 0.6
+                     for p, strength in store.prereqs.get(tid, []) if strength == "hard")
+            if ok:
+                add(tid, "new", tr("plan.path", name=name))
+                break
+
     if len(plan) < size:
         frontier = []
-        for tid, t in store.topics.items():
-            if t.subject not in subjects or t.grade != grade or tid in used:
+        for tid, t in topics.items():
+            if t.owner or t.subject not in subjects or t.grade != grade or tid in used:
                 continue
             st = states.get(tid)
             if st and st.p >= 0.8:
                 continue
-            ok = all((states.get(p).p if states.get(p) else (0.8 if store.topics[p].grade < grade else 0.0)) >= 0.6
+            ok = all((states.get(p).p if states.get(p) else (0.8 if topics[p].grade < grade else 0.0)) >= 0.6
                      for p, strength in store.prereqs.get(tid, []) if strength == "hard")
             if ok:
                 frontier.append(tid)
         frontier.sort(key=store.sort_key)
         per_subject: dict[str, int] = {}
         for tid in frontier:
-            sub = store.topics[tid].subject
+            sub = topics[tid].subject
             if per_subject.get(sub, 0) >= 2:
                 continue
             per_subject[sub] = per_subject.get(sub, 0) + 1
-            add(tid, "new", "准备好了，可以学新内容")
+            add(tid, "new", tr("plan.new"))
             if len(plan) >= size:
                 break
     return plan

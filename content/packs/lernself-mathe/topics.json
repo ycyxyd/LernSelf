@@ -1,0 +1,1042 @@
+[
+ {
+  "id": "lsm_m01",
+  "subject": "math",
+  "name": {
+   "de": "Zahlen bis 20",
+   "en": "Numbers to 20",
+   "zh": "20以内数的认识"
+  },
+  "grade": 1,
+  "term": "",
+  "unit": {
+   "de": "Zahlen bis 20",
+   "en": "Numbers to 20",
+   "zh": "20 以内的数"
+  },
+  "domain": {
+   "de": "Zahlen und Operationen",
+   "en": "Numbers and operations",
+   "zh": "数与代数"
+  },
+  "kind": "conceptual",
+  "summary": {
+   "de": "Bis 20 zählen und Mengen bestimmen. Die Zahlen 11 bis 20 bestehen aus 1 Zehner und Einern.",
+   "en": "Count to 20 and work out how many there are. The numbers 11 to 20 are 1 ten and some ones.",
+   "zh": "能数出 20 以内物体的个数，知道 11 到 20 是 1 个十和几个一，会比较大小。"
+  },
+  "goals": [
+   {
+    "de": "Ich kann vorwärts und rückwärts bis 20 zählen.",
+    "en": "I can count forwards and backwards to 20.",
+    "zh": "能顺着数、倒着数到 20"
+   },
+   {
+    "de": "Ich weiß, dass 14 aus 1 Zehner und 4 Einern besteht.",
+    "en": "I know that 14 is 1 ten and 4 ones.",
+    "zh": "知道 1 个十和几个一组成的数"
+   }
+  ],
+  "order": 0
+ },
+ {
+  "id": "lsm_m02",
+  "subject": "math",
+  "name": {
+   "de": "Plusaufgaben bis 10",
+   "en": "Addition to 10",
+   "zh": "10以内加法"
+  },
+  "grade": 1,
+  "term": "",
+  "unit": {
+   "de": "Plus und Minus bis 10",
+   "en": "Adding and subtracting to 10",
+   "zh": "10 以内的加减法"
+  },
+  "domain": {
+   "de": "Zahlen und Operationen",
+   "en": "Numbers and operations",
+   "zh": "数与代数"
+  },
+  "kind": "procedural",
+  "summary": {
+   "de": "Zwei Teile zusammen ergeben das Ganze. Dafür rechnet man plus.",
+   "en": "Two parts put together make the whole. That is addition.",
+   "zh": "把两部分合起来求一共有多少，用加法。"
+  },
+  "goals": [
+   {
+    "de": "Ich kann Plusaufgaben bis 10 im Kopf rechnen.",
+    "en": "I can add numbers to 10 in my head.",
+    "zh": "能口算 10 以内的加法"
+   },
+   {
+    "de": "Ich kann zu einem Bild eine Plusaufgabe aufschreiben.",
+    "en": "I can write an addition for a picture.",
+    "zh": "能看图列出加法算式"
+   }
+  ],
+  "order": 1
+ },
+ {
+  "id": "lsm_m03",
+  "subject": "math",
+  "name": {
+   "de": "Minusaufgaben bis 10",
+   "en": "Subtraction to 10",
+   "zh": "10以内减法"
+  },
+  "grade": 1,
+  "term": "",
+  "unit": {
+   "de": "Plus und Minus bis 10",
+   "en": "Adding and subtracting to 10",
+   "zh": "10 以内的加减法"
+  },
+  "domain": {
+   "de": "Zahlen und Operationen",
+   "en": "Numbers and operations",
+   "zh": "数与代数"
+  },
+  "kind": "procedural",
+  "summary": {
+   "de": "Nimmt man etwas weg, bleibt ein Rest. Dafür rechnet man minus.",
+   "en": "When you take something away, some is left. That is subtraction.",
+   "zh": "从一个数里去掉一部分求还剩多少，用减法。"
+  },
+  "goals": [
+   {
+    "de": "Ich kann Minusaufgaben bis 10 im Kopf rechnen.",
+    "en": "I can subtract numbers to 10 in my head.",
+    "zh": "能口算 10 以内的减法"
+   },
+   {
+    "de": "Ich weiß, wie Plus- und Minusaufgaben zusammenhängen.",
+    "en": "I know how addition and subtraction belong together.",
+    "zh": "知道加减法的关系"
+   }
+  ],
+  "order": 2
+ },
+ {
+  "id": "lsm_m04",
+  "subject": "math",
+  "name": {
+   "de": "Plus mit Zehnerübergang",
+   "en": "Adding across ten",
+   "zh": "20以内进位加法"
+  },
+  "grade": 1,
+  "term": "",
+  "unit": {
+   "de": "Rechnen bis 20",
+   "en": "Calculating to 20",
+   "zh": "20 以内的进位加和退位减"
+  },
+  "domain": {
+   "de": "Zahlen und Operationen",
+   "en": "Numbers and operations",
+   "zh": "数与代数"
+  },
+  "kind": "procedural",
+  "summary": {
+   "de": "Erst bis zur 10 rechnen, dann den Rest dazu: 8 + 5 = 8 + 2 + 3 = 13.",
+   "en": "First make 10, then add the rest: 8 + 5 = 8 + 2 + 3 = 13.",
+   "zh": "用「凑十法」：先把一个数凑成 10，再加剩下的。"
+  },
+  "goals": [
+   {
+    "de": "Ich kann Aufgaben wie 9 + 4 oder 8 + 6 über die 10 rechnen.",
+    "en": "I can work out sums like 9 + 4 or 8 + 6 across ten.",
+    "zh": "会用凑十法算 9 加几、8 加几"
+   },
+   {
+    "de": "Ich kann Plusaufgaben bis 20 im Kopf rechnen.",
+    "en": "I can add numbers to 20 in my head.",
+    "zh": "能口算 20 以内进位加法"
+   }
+  ],
+  "order": 3
+ },
+ {
+  "id": "lsm_m05",
+  "subject": "math",
+  "name": {
+   "de": "Minus mit Zehnerübergang",
+   "en": "Subtracting across ten",
+   "zh": "20以内退位减法"
+  },
+  "grade": 1,
+  "term": "",
+  "unit": {
+   "de": "Rechnen bis 20",
+   "en": "Calculating to 20",
+   "zh": "20 以内的进位加和退位减"
+  },
+  "domain": {
+   "de": "Zahlen und Operationen",
+   "en": "Numbers and operations",
+   "zh": "数与代数"
+  },
+  "kind": "procedural",
+  "summary": {
+   "de": "Erst bis zur 10 zurück, dann weiter: 13 - 5 = 13 - 3 - 2 = 8.",
+   "en": "First go back to 10, then on: 13 - 5 = 13 - 3 - 2 = 8.",
+   "zh": "用「破十法」：先用 10 减，再把结果和个位上的数合起来。"
+  },
+  "goals": [
+   {
+    "de": "Ich kann Aufgaben wie 15 - 8 über die 10 rechnen.",
+    "en": "I can work out subtractions like 15 - 8 across ten.",
+    "zh": "会用破十法算十几减 9、减 8"
+   },
+   {
+    "de": "Ich kann Minusaufgaben bis 20 im Kopf rechnen.",
+    "en": "I can subtract numbers to 20 in my head.",
+    "zh": "能口算 20 以内退位减法"
+   }
+  ],
+  "order": 4
+ },
+ {
+  "id": "lsm_m06",
+  "subject": "math",
+  "name": {
+   "de": "Zahlen bis 100",
+   "en": "Numbers to 100",
+   "zh": "100以内数的认识"
+  },
+  "grade": 2,
+  "term": "",
+  "unit": {
+   "de": "Zahlen und Rechnen bis 100",
+   "en": "Numbers and calculating to 100",
+   "zh": "100 以内的数和加减法"
+  },
+  "domain": {
+   "de": "Zahlen und Operationen",
+   "en": "Numbers and operations",
+   "zh": "数与代数"
+  },
+  "kind": "conceptual",
+  "summary": {
+   "de": "10 Einer sind 1 Zehner, 10 Zehner sind 1 Hunderter. Bei zweistelligen Zahlen steht links der Zehner, rechts der Einer.",
+   "en": "10 ones make 1 ten, 10 tens make 1 hundred. In a two-digit number the tens are on the left, the ones on the right.",
+   "zh": "10 个一是 1 个十，10 个十是 1 个百。两位数左边是十位，右边是个位。"
+  },
+  "goals": [
+   {
+    "de": "Ich kann sagen, wie viele Zehner und Einer eine Zahl hat.",
+    "en": "I can say how many tens and ones a number has.",
+    "zh": "能说出两位数里有几个十和几个一"
+   },
+   {
+    "de": "Ich kann Zahlen bis 100 vergleichen.",
+    "en": "I can compare numbers up to 100.",
+    "zh": "会比较 100 以内数的大小"
+   }
+  ],
+  "order": 5
+ },
+ {
+  "id": "lsm_m07",
+  "subject": "math",
+  "name": {
+   "de": "Rechnen mit Zehnern und Einern",
+   "en": "Adding and subtracting tens and ones",
+   "zh": "两位数加减一位数和整十数"
+  },
+  "grade": 2,
+  "term": "",
+  "unit": {
+   "de": "Zahlen und Rechnen bis 100",
+   "en": "Numbers and calculating to 100",
+   "zh": "100 以内的数和加减法"
+  },
+  "domain": {
+   "de": "Zahlen und Operationen",
+   "en": "Numbers and operations",
+   "zh": "数与代数"
+  },
+  "kind": "procedural",
+  "summary": {
+   "de": "Einer rechnet man mit Einern, Zehner mit Zehnern.",
+   "en": "Ones are added to ones, tens to tens.",
+   "zh": "相同数位上的数相加减：个位和个位算，十位和十位算。"
+  },
+  "goals": [
+   {
+    "de": "Ich kann Aufgaben wie 34 + 5 oder 46 + 30 rechnen.",
+    "en": "I can work out sums like 34 + 5 or 46 + 30.",
+    "zh": "会算不进位、不退位的两位数加减"
+   },
+   {
+    "de": "Ich kann einfache Sachaufgaben mit plus und minus lösen.",
+    "en": "I can solve simple word problems with adding and subtracting.",
+    "zh": "能解决简单的求和、求剩余问题"
+   }
+  ],
+  "order": 6
+ },
+ {
+  "id": "lsm_m08",
+  "subject": "math",
+  "name": {
+   "de": "Plus und Minus bis 100 mit Übergang",
+   "en": "Adding and subtracting to 100 across tens",
+   "zh": "100以内进位加和退位减"
+  },
+  "grade": 2,
+  "term": "",
+  "unit": {
+   "de": "Zahlen und Rechnen bis 100",
+   "en": "Numbers and calculating to 100",
+   "zh": "100 以内的数和加减法"
+  },
+  "domain": {
+   "de": "Zahlen und Operationen",
+   "en": "Numbers and operations",
+   "zh": "数与代数"
+  },
+  "kind": "procedural",
+  "summary": {
+   "de": "Werden die Einer 10 oder mehr, gibt es einen Zehner mehr. Reichen die Einer nicht, nimmt man einen Zehner zu Hilfe.",
+   "en": "If the ones make 10 or more, you get one more ten. If there are not enough ones, you break up a ten.",
+   "zh": "个位满十向十位进 1；个位不够减从十位退 1 当 10。"
+  },
+  "goals": [
+   {
+    "de": "Ich kann Aufgaben wie 38 + 25 rechnen.",
+    "en": "I can work out sums like 38 + 25.",
+    "zh": "会计算进位加法"
+   },
+   {
+    "de": "Ich kann Aufgaben wie 52 - 17 rechnen.",
+    "en": "I can work out subtractions like 52 - 17.",
+    "zh": "会计算退位减法"
+   }
+  ],
+  "order": 7
+ },
+ {
+  "id": "lsm_m09",
+  "subject": "math",
+  "name": {
+   "de": "Malnehmen verstehen",
+   "en": "Understanding multiplication",
+   "zh": "乘法的初步认识"
+  },
+  "grade": 2,
+  "term": "",
+  "unit": {
+   "de": "Einmaleins",
+   "en": "Times tables",
+   "zh": "表内乘法"
+  },
+  "domain": {
+   "de": "Zahlen und Operationen",
+   "en": "Numbers and operations",
+   "zh": "数与代数"
+  },
+  "kind": "conceptual",
+  "summary": {
+   "de": "Wenn man dieselbe Zahl mehrmals addiert, kann man malnehmen: 3 + 3 + 3 + 3 = 4 · 3.",
+   "en": "Adding the same number several times can be written as a multiplication: 3 + 3 + 3 + 3 = 4 × 3.",
+   "zh": "几个相同的数连加，可以用乘法表示。"
+  },
+  "goals": [
+   {
+    "de": "Ich kann eine Plusaufgabe mit gleichen Zahlen als Malaufgabe schreiben.",
+    "en": "I can write a repeated addition as a multiplication.",
+    "zh": "能把相同加数的加法改写成乘法"
+   },
+   {
+    "de": "Ich weiß, was die Zahlen in einer Malaufgabe bedeuten.",
+    "en": "I know what the numbers in a multiplication mean.",
+    "zh": "知道乘法算式各部分的意思"
+   }
+  ],
+  "order": 8
+ },
+ {
+  "id": "lsm_m10",
+  "subject": "math",
+  "name": {
+   "de": "Das kleine Einmaleins",
+   "en": "Times tables",
+   "zh": "表内乘法"
+  },
+  "grade": 2,
+  "term": "",
+  "unit": {
+   "de": "Einmaleins",
+   "en": "Times tables",
+   "zh": "表内乘法"
+  },
+  "domain": {
+   "de": "Zahlen und Operationen",
+   "en": "Numbers and operations",
+   "zh": "数与代数"
+  },
+  "kind": "procedural",
+  "summary": {
+   "de": "Die Einmaleinsreihen von 1 bis 10 kann man auswendig lernen und damit schnell rechnen.",
+   "en": "Learn the times tables from 1 to 10 by heart to multiply quickly.",
+   "zh": "熟记 1 到 9 的乘法口诀，用口诀快速算乘法。"
+  },
+  "goals": [
+   {
+    "de": "Ich kann die Einmaleinsreihen.",
+    "en": "I know my times tables.",
+    "zh": "能背出乘法口诀"
+   },
+   {
+    "de": "Ich kann Aufgaben lösen wie: 5 Packungen mit je 6 Stiften.",
+    "en": "I can solve problems like: 5 packs with 6 pens each.",
+    "zh": "能用口诀解决「每份几个，有几份」的问题"
+   }
+  ],
+  "order": 9
+ },
+ {
+  "id": "lsm_m11",
+  "subject": "math",
+  "name": {
+   "de": "Teilen verstehen",
+   "en": "Understanding division",
+   "zh": "除法的初步认识"
+  },
+  "grade": 2,
+  "term": "",
+  "unit": {
+   "de": "Teilen",
+   "en": "Division",
+   "zh": "表内除法"
+  },
+  "domain": {
+   "de": "Zahlen und Operationen",
+   "en": "Numbers and operations",
+   "zh": "数与代数"
+  },
+  "kind": "conceptual",
+  "summary": {
+   "de": "Beim Verteilen bekommt jeder gleich viel. Das rechnet man mit Geteiltaufgaben.",
+   "en": "When you share fairly, everyone gets the same amount. That is division.",
+   "zh": "每份分得同样多叫平均分。把一些东西平均分，用除法计算。"
+  },
+  "goals": [
+   {
+    "de": "Ich weiß, was gerecht verteilen heißt.",
+    "en": "I know what sharing fairly means.",
+    "zh": "知道什么是平均分"
+   },
+   {
+    "de": "Ich kann das Verteilen als Geteiltaufgabe aufschreiben.",
+    "en": "I can write sharing as a division.",
+    "zh": "会用除法表示平均分的过程"
+   }
+  ],
+  "order": 10
+ },
+ {
+  "id": "lsm_m12",
+  "subject": "math",
+  "name": {
+   "de": "Geteiltaufgaben mit dem Einmaleins",
+   "en": "Division with the times tables",
+   "zh": "用乘法口诀求商"
+  },
+  "grade": 2,
+  "term": "",
+  "unit": {
+   "de": "Teilen",
+   "en": "Division",
+   "zh": "表内除法"
+  },
+  "domain": {
+   "de": "Zahlen und Operationen",
+   "en": "Numbers and operations",
+   "zh": "数与代数"
+  },
+  "kind": "procedural",
+  "summary": {
+   "de": "Zu jeder Geteiltaufgabe gehört eine Malaufgabe: 24 : 6 = 4, weil 4 · 6 = 24.",
+   "en": "Every division has a matching multiplication: 24 ÷ 6 = 4 because 4 × 6 = 24.",
+   "zh": "算除法时想乘法口诀：几乘几等于被除数，商就是另一个数。"
+  },
+  "goals": [
+   {
+    "de": "Ich kann Geteiltaufgaben aus dem Einmaleins lösen.",
+    "en": "I can solve divisions from the times tables.",
+    "zh": "能用口诀算表内除法"
+   },
+   {
+    "de": "Ich kann Aufgaben lösen wie: Wie viele Tüten mit je 9 Äpfeln?",
+    "en": "I can solve problems like: how many bags of 9 apples?",
+    "zh": "能解决「每份几个，能分几份」的问题"
+   }
+  ],
+  "order": 11
+ },
+ {
+  "id": "lsm_m15",
+  "subject": "math",
+  "name": {
+   "de": "Zahlen bis 1000",
+   "en": "Numbers to 1000",
+   "zh": "1000以内数的认识"
+  },
+  "grade": 3,
+  "term": "",
+  "unit": {
+   "de": "Zahlen bis 1000",
+   "en": "Numbers to 1000",
+   "zh": "1000 以内的数"
+  },
+  "domain": {
+   "de": "Zahlen und Operationen",
+   "en": "Numbers and operations",
+   "zh": "数与代数"
+  },
+  "kind": "conceptual",
+  "summary": {
+   "de": "10 Zehner sind 1 Hunderter. Dreistellige Zahlen haben Hunderter, Zehner und Einer.",
+   "en": "10 tens make 1 hundred. Three-digit numbers have hundreds, tens and ones.",
+   "zh": "10 个十是 1 个百。三位数有百位、十位和个位。"
+  },
+  "goals": [
+   {
+    "de": "Ich kann dreistellige Zahlen in Hunderter, Zehner und Einer zerlegen.",
+    "en": "I can split three-digit numbers into hundreds, tens and ones.",
+    "zh": "能说出三位数里有几个百、几个十、几个一"
+   },
+   {
+    "de": "Ich kann Zahlen bis 1000 vergleichen und ordnen.",
+    "en": "I can compare and order numbers up to 1000.",
+    "zh": "会比较 1000 以内数的大小"
+   }
+  ],
+  "order": 12
+ },
+ {
+  "id": "lsm_m16",
+  "subject": "math",
+  "name": {
+   "de": "Schriftliche Addition",
+   "en": "Column addition",
+   "zh": "笔算加法"
+  },
+  "grade": 3,
+  "term": "",
+  "unit": {
+   "de": "Schriftlich addieren und subtrahieren",
+   "en": "Column addition and subtraction",
+   "zh": "笔算加减法"
+  },
+  "domain": {
+   "de": "Zahlen und Operationen",
+   "en": "Numbers and operations",
+   "zh": "数与代数"
+  },
+  "kind": "procedural",
+  "summary": {
+   "de": "Zahlen stellengerecht untereinanderschreiben und von rechts nach links addieren. Ab 10 kommt ein Übertrag in die nächste Spalte.",
+   "en": "Write the numbers in columns by place value and add from right to left. From 10 upwards, carry to the next column.",
+   "zh": "数位对齐，从个位加起。哪一位满十，就向前一位进 1。"
+  },
+  "goals": [
+   {
+    "de": "Ich kann Zahlen stellengerecht untereinanderschreiben.",
+    "en": "I can line up numbers by place value.",
+    "zh": "会把数位对齐写竖式"
+   },
+   {
+    "de": "Ich kann schriftlich mit Übertrag addieren.",
+    "en": "I can add in columns with carrying.",
+    "zh": "会算有进位的竖式加法"
+   }
+  ],
+  "order": 13
+ },
+ {
+  "id": "lsm_m17",
+  "subject": "math",
+  "name": {
+   "de": "Schriftliche Subtraktion",
+   "en": "Column subtraction",
+   "zh": "笔算减法"
+  },
+  "grade": 3,
+  "term": "",
+  "unit": {
+   "de": "Schriftlich addieren und subtrahieren",
+   "en": "Column addition and subtraction",
+   "zh": "笔算加减法"
+  },
+  "domain": {
+   "de": "Zahlen und Operationen",
+   "en": "Numbers and operations",
+   "zh": "数与代数"
+  },
+  "kind": "procedural",
+  "summary": {
+   "de": "Stellengerecht untereinanderschreiben und von rechts nach links rechnen. Reicht die obere Ziffer nicht, entbündelt man einen Zehner aus der nächsten Spalte.",
+   "en": "Line the numbers up by place value and subtract from right to left. If the top digit is too small, regroup a ten from the next column.",
+   "zh": "数位对齐，从个位减起。哪一位不够减，就从前一位退 1 当 10。"
+  },
+  "goals": [
+   {
+    "de": "Ich kann schriftlich subtrahieren.",
+    "en": "I can subtract in columns.",
+    "zh": "会算有退位的竖式减法"
+   },
+   {
+    "de": "Ich kann mit einer Plusaufgabe prüfen, ob mein Ergebnis stimmt.",
+    "en": "I can check my answer with an addition.",
+    "zh": "会用加法验算减法"
+   }
+  ],
+  "order": 14
+ },
+ {
+  "id": "lsm_m18",
+  "subject": "math",
+  "name": {
+   "de": "Teilen mit Rest",
+   "en": "Division with remainder",
+   "zh": "有余数的除法"
+  },
+  "grade": 3,
+  "term": "",
+  "unit": {
+   "de": "Teilen mit Rest",
+   "en": "Division with remainder",
+   "zh": "有余数的除法"
+  },
+  "domain": {
+   "de": "Zahlen und Operationen",
+   "en": "Numbers and operations",
+   "zh": "数与代数"
+  },
+  "kind": "procedural",
+  "summary": {
+   "de": "Nicht jede Zahl lässt sich ohne Rest teilen. Der Rest ist immer kleiner als die Zahl, durch die man teilt.",
+   "en": "Not everything can be shared out exactly. The remainder is always smaller than the number you divide by.",
+   "zh": "不是每次都能正好分完。剩下的叫余数，余数一定比除数小。"
+  },
+  "goals": [
+   {
+    "de": "Ich kann Geteiltaufgaben mit Rest lösen.",
+    "en": "I can solve divisions with a remainder.",
+    "zh": "会算有余数的除法"
+   },
+   {
+    "de": "Ich weiß, dass der Rest kleiner als der Teiler ist.",
+    "en": "I know the remainder is smaller than the divisor.",
+    "zh": "知道余数要比除数小"
+   }
+  ],
+  "order": 15
+ },
+ {
+  "id": "lsm_m19",
+  "subject": "math",
+  "name": {
+   "de": "Schriftliche Multiplikation",
+   "en": "Column multiplication",
+   "zh": "笔算乘法"
+  },
+  "grade": 4,
+  "term": "",
+  "unit": {
+   "de": "Schriftlich multiplizieren und dividieren",
+   "en": "Column multiplication and division",
+   "zh": "笔算乘除法"
+  },
+  "domain": {
+   "de": "Zahlen und Operationen",
+   "en": "Numbers and operations",
+   "zh": "数与代数"
+  },
+  "kind": "procedural",
+  "summary": {
+   "de": "Man multipliziert Stelle für Stelle von rechts nach links und addiert die Überträge.",
+   "en": "You multiply digit by digit from right to left and add the carried numbers.",
+   "zh": "笔算乘法从个位乘起，每一位都乘，满几十就向前一位进几。"
+  },
+  "goals": [
+   {
+    "de": "Ich kann eine mehrstellige Zahl mit einer einstelligen Zahl schriftlich multiplizieren.",
+    "en": "I can multiply a multi-digit number by a one-digit number in columns.",
+    "zh": "会笔算多位数乘一位数"
+   },
+   {
+    "de": "Ich kann mein Ergebnis mit einem Überschlag prüfen.",
+    "en": "I can check my result with an estimate.",
+    "zh": "会用估算检查结果"
+   }
+  ],
+  "order": 16
+ },
+ {
+  "id": "lsm_m20",
+  "subject": "math",
+  "name": {
+   "de": "Schriftliche Division",
+   "en": "Column division",
+   "zh": "笔算除法"
+  },
+  "grade": 4,
+  "term": "",
+  "unit": {
+   "de": "Schriftlich multiplizieren und dividieren",
+   "en": "Column multiplication and division",
+   "zh": "笔算乘除法"
+  },
+  "domain": {
+   "de": "Zahlen und Operationen",
+   "en": "Numbers and operations",
+   "zh": "数与代数"
+  },
+  "kind": "procedural",
+  "summary": {
+   "de": "Man teilt Stelle für Stelle von links: Wie oft passt der Teiler hinein? Der Rest wandert zur nächsten Stelle.",
+   "en": "You divide digit by digit from the left: how many times does the divisor fit? The remainder moves on to the next digit.",
+   "zh": "笔算除法从高位除起：每次看除数能商几，余下的和下一位合起来继续除。"
+  },
+  "goals": [
+   {
+    "de": "Ich kann durch eine einstellige Zahl schriftlich dividieren.",
+    "en": "I can divide by a one-digit number in columns.",
+    "zh": "会笔算除数是一位数的除法"
+   },
+   {
+    "de": "Ich kann mit einer Malaufgabe prüfen.",
+    "en": "I can check with a multiplication.",
+    "zh": "会用乘法验算除法"
+   }
+  ],
+  "order": 17
+ },
+ {
+  "id": "lsm_m25",
+  "subject": "math",
+  "name": {
+   "de": "Zahlen runden",
+   "en": "Rounding numbers",
+   "zh": "四舍五入求近似数"
+  },
+  "grade": 5,
+  "term": "",
+  "unit": {
+   "de": "Runden, Teiler und Vielfache",
+   "en": "Rounding, factors and multiples",
+   "zh": "近似数、因数和倍数"
+  },
+  "domain": {
+   "de": "Zahlen und Operationen",
+   "en": "Numbers and operations",
+   "zh": "数与代数"
+  },
+  "kind": "procedural",
+  "summary": {
+   "de": "Man schaut auf die Ziffer rechts von der Rundungsstelle: Bei 0 bis 4 wird abgerundet, bei 5 bis 9 aufgerundet.",
+   "en": "Look at the digit to the right of the rounding place: 0 to 4 round down, 5 to 9 round up.",
+   "zh": "看要保留的那一位后面一位：0 到 4 舍去，5 到 9 进一。"
+  },
+  "goals": [
+   {
+    "de": "Ich kann auf Zehner, Hunderter und Tausender runden.",
+    "en": "I can round to the nearest ten, hundred and thousand.",
+    "zh": "会把数四舍五入到十位、百位、千位"
+   },
+   {
+    "de": "Ich kann gerundete Zahlen zum Überschlagen nutzen.",
+    "en": "I can use rounded numbers to estimate.",
+    "zh": "会用近似数估算"
+   }
+  ],
+  "order": 18
+ },
+ {
+  "id": "lsm_m26",
+  "subject": "math",
+  "name": {
+   "de": "Teiler und Vielfache",
+   "en": "Factors and multiples",
+   "zh": "因数和倍数"
+  },
+  "grade": 5,
+  "term": "",
+  "unit": {
+   "de": "Runden, Teiler und Vielfache",
+   "en": "Rounding, factors and multiples",
+   "zh": "近似数、因数和倍数"
+  },
+  "domain": {
+   "de": "Zahlen und Operationen",
+   "en": "Numbers and operations",
+   "zh": "数与代数"
+  },
+  "kind": "conceptual",
+  "summary": {
+   "de": "Ein Teiler geht ohne Rest in eine Zahl auf. Vielfache sind die Zahlen einer Einmaleinsreihe: 4, 8, 12, … sind Vielfache von 4.",
+   "en": "A factor divides a number with no remainder. Multiples are the numbers in a times table: 4, 8, 12, … are multiples of 4.",
+   "zh": "能整除一个数的数是它的因数。一个数乘 1、2、3……得到的数是它的倍数，比如 4、8、12 是 4 的倍数。"
+  },
+  "goals": [
+   {
+    "de": "Ich kann alle Teiler einer Zahl finden.",
+    "en": "I can find all factors of a number.",
+    "zh": "会找一个数的所有因数"
+   },
+   {
+    "de": "Ich kann Vielfache nennen und gemeinsame Vielfache finden.",
+    "en": "I can list multiples and find common multiples.",
+    "zh": "会找两个数的公倍数"
+   }
+  ],
+  "order": 19
+ },
+ {
+  "id": "lsm_m13",
+  "subject": "math",
+  "name": {
+   "de": "Brüche verstehen",
+   "en": "Understanding fractions",
+   "zh": "分数的初步认识"
+  },
+  "grade": 5,
+  "term": "",
+  "unit": {
+   "de": "Brüche",
+   "en": "Fractions",
+   "zh": "分数"
+  },
+  "domain": {
+   "de": "Zahlen und Operationen",
+   "en": "Numbers and operations",
+   "zh": "数与代数"
+  },
+  "kind": "conceptual",
+  "summary": {
+   "de": "Teilt man ein Ganzes in gleich große Teile, ist ein Teil ein Bruchteil: 1/4 ist eines von 4 gleichen Teilen.",
+   "en": "If you split a whole into equal parts, one part is a fraction: 1/4 is one of 4 equal parts.",
+   "zh": "把一个整体平均分成几份，其中的一份就是它的几分之一。"
+  },
+  "goals": [
+   {
+    "de": "Ich kann einfache Brüche lesen und schreiben.",
+    "en": "I can read and write simple fractions.",
+    "zh": "能读写简单的分数"
+   },
+   {
+    "de": "Ich kann Stammbrüche wie 1/3 und 1/5 vergleichen.",
+    "en": "I can compare unit fractions like 1/3 and 1/5.",
+    "zh": "会比较分子相同的分数大小"
+   }
+  ],
+  "order": 20
+ },
+ {
+  "id": "lsm_m14",
+  "subject": "math",
+  "name": {
+   "de": "Gleichnamige Brüche addieren und subtrahieren",
+   "en": "Adding and subtracting fractions with the same denominator",
+   "zh": "同分母分数加减法"
+  },
+  "grade": 6,
+  "term": "",
+  "unit": {
+   "de": "Rechnen mit Brüchen",
+   "en": "Calculating with fractions",
+   "zh": "分数的计算"
+  },
+  "domain": {
+   "de": "Zahlen und Operationen",
+   "en": "Numbers and operations",
+   "zh": "数与代数"
+  },
+  "kind": "procedural",
+  "summary": {
+   "de": "Bei gleichem Nenner rechnet man nur mit den Zählern. Der Nenner bleibt gleich.",
+   "en": "With the same denominator you only add or subtract the numerators. The denominator stays the same.",
+   "zh": "分母相同的分数相加减，分母不变，分子相加减。"
+  },
+  "goals": [
+   {
+    "de": "Ich kann gleichnamige Brüche addieren und subtrahieren.",
+    "en": "I can add and subtract fractions with the same denominator.",
+    "zh": "会算同分母分数加减法"
+   },
+   {
+    "de": "Ich weiß, dass 1 so viel ist wie 5/5 oder 8/8.",
+    "en": "I know that 1 is the same as 5/5 or 8/8.",
+    "zh": "知道 1 可以看成分母和分子相同的分数"
+   }
+  ],
+  "order": 21
+ },
+ {
+  "id": "lsm_m21",
+  "subject": "math",
+  "name": {
+   "de": "Brüche erweitern und kürzen",
+   "en": "Equivalent fractions and simplifying",
+   "zh": "约分和通分的基础：分数的基本性质"
+  },
+  "grade": 6,
+  "term": "",
+  "unit": {
+   "de": "Rechnen mit Brüchen",
+   "en": "Calculating with fractions",
+   "zh": "分数的计算"
+  },
+  "domain": {
+   "de": "Zahlen und Operationen",
+   "en": "Numbers and operations",
+   "zh": "数与代数"
+  },
+  "kind": "procedural",
+  "summary": {
+   "de": "Erweitern: Zähler und Nenner mit derselben Zahl malnehmen. Kürzen: beide durch dieselbe Zahl teilen. Der Wert bleibt gleich.",
+   "en": "Multiply numerator and denominator by the same number to get an equivalent fraction; divide both to simplify. The value stays the same.",
+   "zh": "分子和分母同时乘或除以同一个不为 0 的数，分数的大小不变。用它可以约分，也可以化成指定分母。"
+  },
+  "goals": [
+   {
+    "de": "Ich kann Brüche erweitern und kürzen.",
+    "en": "I can make equivalent fractions and simplify.",
+    "zh": "会约分，会把分数化成指定分母"
+   },
+   {
+    "de": "Ich erkenne, ob zwei Brüche gleich groß sind.",
+    "en": "I can tell whether two fractions are equal.",
+    "zh": "能判断两个分数是否相等"
+   }
+  ],
+  "order": 22
+ },
+ {
+  "id": "lsm_m24",
+  "subject": "math",
+  "name": {
+   "de": "Ungleichnamige Brüche addieren und subtrahieren",
+   "en": "Adding and subtracting fractions with different denominators",
+   "zh": "异分母分数加减法"
+  },
+  "grade": 6,
+  "term": "",
+  "unit": {
+   "de": "Rechnen mit Brüchen",
+   "en": "Calculating with fractions",
+   "zh": "分数的计算"
+  },
+  "domain": {
+   "de": "Zahlen und Operationen",
+   "en": "Numbers and operations",
+   "zh": "数与代数"
+  },
+  "kind": "procedural",
+  "summary": {
+   "de": "Zuerst gleichnamig machen: beide Brüche auf einen gemeinsamen Nenner erweitern. Dann die Zähler addieren oder subtrahieren.",
+   "en": "First give both fractions a common denominator. Then add or subtract the numerators.",
+   "zh": "先通分，化成同分母分数，再按同分母分数加减。"
+  },
+  "goals": [
+   {
+    "de": "Ich kann einen gemeinsamen Nenner finden.",
+    "en": "I can find a common denominator.",
+    "zh": "会通分"
+   },
+   {
+    "de": "Ich kann ungleichnamige Brüche addieren und subtrahieren.",
+    "en": "I can add and subtract fractions with different denominators.",
+    "zh": "会算异分母分数加减法"
+   }
+  ],
+  "order": 23
+ },
+ {
+  "id": "lsm_m22",
+  "subject": "math",
+  "name": {
+   "de": "Dezimalzahlen verstehen",
+   "en": "Understanding decimals",
+   "zh": "认识小数"
+  },
+  "grade": 6,
+  "term": "",
+  "unit": {
+   "de": "Dezimalzahlen",
+   "en": "Decimals",
+   "zh": "小数"
+  },
+  "domain": {
+   "de": "Zahlen und Operationen",
+   "en": "Numbers and operations",
+   "zh": "数与代数"
+  },
+  "kind": "conceptual",
+  "summary": {
+   "de": "Nach dem Komma kommen Zehntel, Hundertstel und Tausendstel. 0,7 bedeutet 7 Zehntel.",
+   "en": "After the decimal point come tenths, hundredths and thousandths. 0.7 means 7 tenths.",
+   "zh": "小数点右边依次是十分位、百分位、千分位。0.7 表示 7 个十分之一。"
+  },
+  "goals": [
+   {
+    "de": "Ich kann Dezimalzahlen lesen und in die Stellenwerttafel eintragen.",
+    "en": "I can read decimals and put them in a place value chart.",
+    "zh": "会读写小数，知道各数位的意思"
+   },
+   {
+    "de": "Ich kann Dezimalzahlen vergleichen und einfache Brüche als Dezimalzahl schreiben.",
+    "en": "I can compare decimals and write simple fractions as decimals.",
+    "zh": "会比较小数大小，会把简单分数化成小数"
+   }
+  ],
+  "order": 24
+ },
+ {
+  "id": "lsm_m23",
+  "subject": "math",
+  "name": {
+   "de": "Dezimalzahlen addieren und subtrahieren",
+   "en": "Adding and subtracting decimals",
+   "zh": "小数加减法"
+  },
+  "grade": 6,
+  "term": "",
+  "unit": {
+   "de": "Dezimalzahlen",
+   "en": "Decimals",
+   "zh": "小数"
+  },
+  "domain": {
+   "de": "Zahlen und Operationen",
+   "en": "Numbers and operations",
+   "zh": "数与代数"
+  },
+  "kind": "procedural",
+  "summary": {
+   "de": "Komma unter Komma schreiben, leere Stellen mit Nullen auffüllen und wie gewohnt rechnen.",
+   "en": "Line up the decimal points, fill empty places with zeros and calculate as usual.",
+   "zh": "小数点对齐，位数不够的用 0 补足，再按整数的方法计算。"
+  },
+  "goals": [
+   {
+    "de": "Ich kann Dezimalzahlen schriftlich addieren und subtrahieren.",
+    "en": "I can add and subtract decimals in columns.",
+    "zh": "会算小数加减法"
+   },
+   {
+    "de": "Ich kann Aufgaben mit Geldbeträgen lösen.",
+    "en": "I can solve problems with money.",
+    "zh": "能解决和钱有关的小数问题"
+   }
+  ],
+  "order": 25
+ }
+]

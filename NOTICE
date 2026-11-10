@@ -17,7 +17,7 @@ cn-math-taxonomy (knowledge graph, question bank)
   Modifications: converted to the LernSelf content pack format
   (field renaming, unused fields dropped). Topic and question text
   unchanged. Provided as-is, without warranties (CC BY-NC 4.0, Section 5).
-  Located in content/packs/cn-taxonomy/. Not loaded in commercial mode.
+  Located in editions/cn/packs/cn-taxonomy/ (Chinese edition only). Not loaded in commercial mode.
 
 ECDICT (English-Chinese dictionary data, used for the daily vocabulary)
   https://github.com/skywind3000/ECDICT
@@ -26,7 +26,8 @@ ECDICT (English-Chinese dictionary data, used for the daily vocabulary)
   License: MIT
   Modifications: about 3,700 words selected by the zk/gk tags and frequency,
   domain-specific senses removed, senses trimmed, phonetic symbols normalised.
-  Located in content/vocab/ecdict-school/.
+  Located in editions/cn/vocab/ecdict-school/ (Chinese edition). Phonetics and word forms are also used in
+  content/vocab/lernself-englisch/ (English vocabulary for German schools; word selection and German meanings by LernSelf).
 
   Permission is hereby granted, free of charge, to any person obtaining a copy
   of this software and associated documentation files (the "Software"), to deal

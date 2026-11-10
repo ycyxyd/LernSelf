@@ -1,30 +1,32 @@
-import { ChevronRight, ClipboardCheck, FileText, Lock, Scale, Server, Users } from "lucide-react";
+import { ChevronRight, ClipboardCheck, FileText, Languages, Lock, Scale, Server, Users } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { PinPad } from "../components/PinPad";
 import { Avatar, ChildShell, ErrorBox, Footer, Loading, useLoad } from "../components/ui";
+import { LANG_NAMES, t, useLang, type Lang } from "../i18n";
 import { api, session } from "../lib/api";
 
 export function Me() {
   const { cid = "" } = useParams();
   const nav = useNavigate();
+  const lang = useLang();
   const home = useLoad(() => api.home(cid), [cid]);
   const [pin, setPin] = useState(false);
 
   const rows = [
-    { to: "/", icon: Users, title: "切换学习者", meta: "选择其他孩子的档案" },
-    { to: `/learn/${cid}/diagnose`, icon: ClipboardCheck, title: "摸底测评", meta: "开始新的测评或查看以前的结果" },
+    { to: "/", icon: Users, title: t("me.switch"), meta: t("me.switchMeta") },
+    { to: `/learn/${cid}/diagnose`, icon: ClipboardCheck, title: t("me.diag"), meta: t("me.diagMeta") },
   ];
   const info = [
-    { to: "/about", icon: Scale, title: "关于与许可" },
-    { to: "/privacy", icon: FileText, title: "隐私说明" },
-    { to: "/server", icon: Server, title: "服务器设置" },
+    { to: "/about", icon: Scale, title: t("footer.about") },
+    { to: "/privacy", icon: FileText, title: t("footer.privacy") },
+    { to: "/server", icon: Server, title: t("welcome.serverSettings") },
   ];
 
   return (
     <ChildShell cid={cid}>
       <main className="page">
-        <h1>我的</h1>
+        <h1>{t("me.title")}</h1>
         {home.loading && !home.data && <Loading />}
         {!!home.error && <ErrorBox error={home.error} onRetry={home.reload} />}
         {home.data && (
@@ -33,7 +35,7 @@ export function Me() {
             <div className="grow">
               <h2>{home.data.child.nickname}</h2>
               <div className="small soft">
-                {home.data.gradeLabel} · 连续学习 {home.data.streak} 天
+                {t("me.sub", { grade: home.data.gradeLabel, days: t("home.days", { n: home.data.streak }) })}
               </div>
             </div>
           </section>
@@ -56,11 +58,20 @@ export function Me() {
               <Lock size={20} strokeWidth={1.8} aria-hidden="true" />
             </span>
             <div className="grow">
-              <div className="title">家长中心</div>
-              <div className="meta">需要家长 PIN</div>
+              <div className="title">{t("me.parent")}</div>
+              <div className="meta">{t("me.parentMeta")}</div>
             </div>
             <ChevronRight size={18} className="chev" aria-hidden="true" />
           </button>
+          <div className="list-row" aria-live="polite">
+            <span className="icon-box">
+              <Languages size={20} strokeWidth={1.8} aria-hidden="true" />
+            </span>
+            <div className="grow">
+              <div className="title">{t("me.language", { lang: LANG_NAMES[lang as Lang] })}</div>
+              <div className="meta">{t("me.languageMeta")}</div>
+            </div>
+          </div>
         </div>
         <section className="card flush">
           <div className="rows">

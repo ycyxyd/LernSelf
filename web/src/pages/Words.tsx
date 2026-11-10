@@ -2,6 +2,7 @@ import { Check, Clock, Lightbulb, Volume2, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ChildShell, ErrorBox, Footer, Loading, Mastery, TopBar, useLoad } from "../components/ui";
+import { t } from "../i18n";
 import { ApiError, api } from "../lib/api";
 import { canSpeak, speak } from "../lib/speech";
 import type { VocabItem, VocabResult, VocabWord } from "../lib/types";
@@ -9,17 +10,20 @@ import type { VocabItem, VocabResult, VocabWord } from "../lib/types";
 const RANK: Record<VocabResult, number> = { again: 0, hard: 1, good: 2 };
 const worst = (a: VocabResult, b: VocabResult): VocabResult => (RANK[a] <= RANK[b] ? a : b);
 
-function SpeakButton({ text, size = 44, label = "播放发音" }: { text: string; size?: number; label?: string }) {
+let VOICE = "en-GB";
+
+function SpeakButton({ text, size = 44, label }: { text: string; size?: number; label?: string }) {
   const ok = canSpeak();
+  label = label ?? t("words.speak");
   return (
     <button
       type="button"
       className="btn icon round"
       style={{ width: size, minWidth: size, minHeight: size, color: "var(--accent)" }}
-      onClick={() => speak(text)}
+      onClick={() => speak(text, VOICE)}
       disabled={!ok}
       aria-label={label}
-      title={ok ? label : "这台设备不支持语音朗读"}
+      title={ok ? label : t("words.noSpeech")}
     >
       <Volume2 size={20} strokeWidth={1.8} aria-hidden="true" />
     </button>
@@ -39,7 +43,7 @@ function Senses({ w, big }: { w: VocabWord; big?: boolean }) {
   );
 }
 
-// ---------------------------------------------------------------- 单词首页
+// ---------------------------------------------------------------- Übersicht
 
 export function Words() {
   const { cid = "" } = useParams();
@@ -47,56 +51,57 @@ export function Words() {
   const timeUp = !!data && data.dailyMinutes > 0 && data.minutesToday >= data.dailyMinutes;
   const left = data ? data.today.newLeft + data.today.dueLeft : 0;
   const minutes = data ? Math.max(1, Math.round(data.today.newLeft * 0.8 + data.today.dueLeft * 0.3)) : 0;
+  if (data?.book?.voice) VOICE = data.book.voice;
 
   return (
     <ChildShell cid={cid}>
       <main className="page">
         <div className="page-head">
-          <h1>单词</h1>
+          <h1>{t("words.title")}</h1>
           {data?.book && <span className="soft small">{data.book.name} · {data.book.level}</span>}
         </div>
         {loading && !data && <Loading />}
         {!!error && <ErrorBox error={error} onRetry={reload} />}
-        {data && !data.available && <div className="card soft">服务器上没有可用的词库。</div>}
+        {data && !data.available && <div className="card soft">{t("words.noPack")}</div>}
         {data?.book && (
           <>
-            <section className="card stack loose" aria-label="今日单词">
+            <section className="card stack loose" aria-label={t("words.today")}>
               <div className="section-title">
-                <h2>今日单词</h2>
-                <span className="small soft">每天 {data.dailyNew} 个新词</span>
+                <h2>{t("words.today")}</h2>
+                <span className="small soft">{t("words.perDay", { n: data.dailyNew })}</span>
               </div>
               <div className="grid stats3">
                 <div className="stat">
                   <b>{data.today.newLeft}</b>
-                  <span>待学新词</span>
+                  <span>{t("words.newLeft")}</span>
                 </div>
                 <div className="stat">
                   <b>{data.today.dueLeft}</b>
-                  <span>待复习</span>
+                  <span>{t("words.dueLeft")}</span>
                 </div>
                 <div className="stat">
                   <b>{data.today.newDone + data.today.reviewedToday}</b>
-                  <span>今天已完成</span>
+                  <span>{t("words.doneToday")}</span>
                 </div>
               </div>
               {timeUp ? (
                 <div className="notice info">
                   <Clock size={18} aria-hidden="true" />
-                  <div>今天的学习时间已用完，明天再继续。</div>
+                  <div>{t("home.timeUp")}</div>
                 </div>
               ) : left ? (
                 <Link className="btn primary lg block" to={`/learn/${cid}/words/session`}>
-                  开始学习 · 约 {minutes} 分钟
+                  {t("words.start", { n: minutes })}
                 </Link>
               ) : (
                 <div className="notice good">
                   <Check size={18} aria-hidden="true" />
-                  <div>今天的单词任务已完成。到期的单词明天会自动安排复习。</div>
+                  <div>{t("words.allDone")}</div>
                 </div>
               )}
             </section>
 
-            <section className="card stack" aria-label="词书进度">
+            <section className="card stack" aria-label={data.book.name}>
               <div className="section-title">
                 <h2>{data.book.name}</h2>
                 <span className="small soft">
@@ -106,30 +111,30 @@ export function Words() {
               <div className="bar">
                 <i style={{ width: `${(data.totals.inBook / Math.max(1, data.book.count)) * 100}%` }} />
               </div>
-              <p className="xsmall muted">{data.book.description}。词库由家长在家长中心选择。</p>
+              <p className="xsmall muted">{t("words.bookNote", { desc: data.book.description })}</p>
             </section>
 
             <div className="grid stats3">
               <Link className="card stat" to={`/learn/${cid}/words/list/learned`} style={{ color: "inherit" }}>
                 <b>{data.totals.learned}</b>
-                <span>已学</span>
+                <span>{t("words.learned")}</span>
               </Link>
               <Link className="card stat" to={`/learn/${cid}/words/list/mastered`} style={{ color: "inherit" }}>
                 <b>{data.totals.mastered}</b>
-                <span>已掌握</span>
+                <span>{t("words.mastered")}</span>
               </Link>
               <Link className="card stat" to={`/learn/${cid}/words/list/wrong`} style={{ color: "inherit" }}>
                 <b>{data.totals.wrong}</b>
-                <span>错词本</span>
+                <span>{t("words.wrong")}</span>
               </Link>
             </div>
 
             {data.recentWrong.length > 0 && (
-              <section className="stack" aria-label="最近答错">
+              <section className="stack" aria-label={t("words.recent")}>
                 <div className="section-title">
-                  <h2>最近答错</h2>
+                  <h2>{t("words.recent")}</h2>
                   <Link className="small" to={`/learn/${cid}/words/list/wrong`}>
-                    全部
+                    {t("common.all")}
                   </Link>
                 </div>
                 <div className="card flush">
@@ -142,14 +147,14 @@ export function Words() {
                           </div>
                           <div className="small soft">{w.gloss}</div>
                         </div>
-                        <SpeakButton text={w.word} size={40} label={`朗读 ${w.word}`} />
+                        <SpeakButton text={w.word} size={40} label={t("words.readAloud", { word: w.word })} />
                       </div>
                     ))}
                   </div>
                 </div>
               </section>
             )}
-            <p className="xsmall muted">发音使用设备自带的语音朗读。词条来自 ECDICT（MIT 许可）。</p>
+            <p className="xsmall muted">{t("words.footnote")}</p>
           </>
         )}
       </main>
@@ -158,7 +163,7 @@ export function Words() {
   );
 }
 
-// ---------------------------------------------------------------- 学习一轮
+// ---------------------------------------------------------------- Eine Runde
 
 interface QueueItem extends VocabItem {
   requeue?: boolean;
@@ -176,7 +181,7 @@ export function WordSession() {
   const [queue, setQueue] = useState<QueueItem[] | null>(null);
   const [counts, setCounts] = useState({ newCount: 0, reviewCount: 0 });
   const [i, setI] = useState(0);
-  const [t, setT] = useState(0);
+  const [ti, setT] = useState(0);
   const [acc, setAcc] = useState<VocabResult>("good");
   const [outcomes, setOutcomes] = useState<Outcome[]>([]);
   const [err, setErr] = useState<unknown>(null);
@@ -189,6 +194,7 @@ export function WordSession() {
       .vocabSession(cid)
       .then((s) => {
         if (!alive) return;
+        if (s.book?.voice) VOICE = s.book.voice;
         setQueue(s.items);
         setCounts({ newCount: s.newCount, reviewCount: s.reviewCount });
       })
@@ -203,15 +209,15 @@ export function WordSession() {
   }, [cid]);
 
   const item = queue && i < queue.length ? queue[i] : null;
-  const task = item ? item.tasks[t] : null;
+  const task = item ? item.tasks[ti] : null;
 
   const finishTask = useCallback(
     (r: VocabResult) => {
       if (!queue || !item) return;
       const combined = worst(acc, r);
-      if (t + 1 < item.tasks.length) {
+      if (ti + 1 < item.tasks.length) {
         setAcc(combined);
-        setT(t + 1);
+        setT(ti + 1);
         return;
       }
       if (!item.requeue && !posted.current.has(item.word.id)) {
@@ -223,7 +229,7 @@ export function WordSession() {
             if (e instanceof ApiError && e.status === 423) setTimeUp(e.message);
           });
         if (combined === "again") {
-          // 答错的词在这一轮最后再练一次（不再计分）
+          // falsche Wörter am Ende der Runde noch einmal (ohne Wertung)
           setQueue((q) => [...(q ?? []), { ...item, requeue: true, tasks: item.choices ? ["card", "choice"] : ["card", "spell"] }]);
         }
       }
@@ -231,7 +237,7 @@ export function WordSession() {
       setT(0);
       setI(i + 1);
     },
-    [queue, item, acc, t, i, cid],
+    [queue, item, acc, ti, i, cid],
   );
 
   const total = queue ? queue.filter((q) => !q.requeue).length : 0;
@@ -240,14 +246,14 @@ export function WordSession() {
   if (timeUp)
     return (
       <>
-        <TopBar title="每日单词" back={`/learn/${cid}/words`} />
+        <TopBar title={t("session.title")} back={`/learn/${cid}/words`} />
         <main className="page narrow">
           <div className="notice info">
             <Clock size={18} aria-hidden="true" />
             <div>{timeUp}</div>
           </div>
           <Link className="btn primary lg block" to={`/learn/${cid}`}>
-            返回今日
+            {t("sum.backToday")}
           </Link>
         </main>
       </>
@@ -255,15 +261,15 @@ export function WordSession() {
 
   return (
     <div className="no-tabs" style={{ display: "flex", flexDirection: "column", minHeight: "100dvh" }}>
-      <TopBar title="每日单词" back={`/learn/${cid}/words`} right={queue && item ? `${Math.min(doneCount + 1, total)} / ${total}` : undefined} />
+      <TopBar title={t("session.title")} back={`/learn/${cid}/words`} right={queue && item ? `${Math.min(doneCount + 1, total)} / ${total}` : undefined} />
       <main className="page narrow with-bar">
         {!!err && <ErrorBox error={err} />}
-        {!queue && !err && <Loading text="正在准备单词" />}
+        {!queue && !err && <Loading text={t("session.loading")} />}
         {queue && queue.length === 0 && (
           <div className="card stack">
-            <p>今天没有需要学习或复习的单词。</p>
+            <p>{t("session.none")}</p>
             <button className="btn primary" onClick={() => nav(`/learn/${cid}/words`)}>
-              返回
+              {t("common.back")}
             </button>
           </div>
         )}
@@ -274,18 +280,16 @@ export function WordSession() {
                 <i style={{ width: `${(doneCount / Math.max(1, total)) * 100}%` }} />
               </div>
               <div className="row between xsmall muted">
-                <span>
-                  新词 {outcomes.filter((o) => o.kind === "new").length} / {counts.newCount}
-                </span>
-                <span>
-                  复习 {outcomes.filter((o) => o.kind === "review").length} / {counts.reviewCount}
-                </span>
+                <span>{t("session.newCount", { a: outcomes.filter((o) => o.kind === "new").length, b: counts.newCount })}</span>
+                <span>{t("session.reviewCount", { a: outcomes.filter((o) => o.kind === "review").length, b: counts.reviewCount })}</span>
               </div>
             </div>
             <div className="row">
-              <span className={`chip ${item.kind === "new" ? "accent" : ""}`}>{item.requeue ? "再练一次" : item.kind === "new" ? "新词" : "复习"}</span>
-              {task === "spell" && <span className="chip">拼写</span>}
-              {task === "choice" && <span className="chip">选择释义</span>}
+              <span className={`chip ${item.kind === "new" ? "accent" : ""}`}>
+                {item.requeue ? t("session.again") : item.kind === "new" ? t("session.newWord") : t("session.review")}
+              </span>
+              {task === "spell" && <span className="chip">{t("session.spell")}</span>}
+              {task === "choice" && <span className="chip">{t("session.choice")}</span>}
             </div>
             {task === "card" && <CardTask key={`${i}-card`} item={item} onDone={finishTask} />}
             {task === "choice" && <ChoiceTask key={`${i}-choice`} item={item} onDone={finishTask} />}
@@ -300,8 +304,8 @@ export function WordSession() {
 
 function useAutoSpeak(text: string) {
   useEffect(() => {
-    const t = setTimeout(() => speak(text), 250);
-    return () => clearTimeout(t);
+    const id = setTimeout(() => speak(text, VOICE), 250);
+    return () => clearTimeout(id);
   }, [text]);
 }
 
@@ -310,7 +314,7 @@ function CardTask({ item, onDone }: { item: QueueItem; onDone: (r: VocabResult) 
   useAutoSpeak(w.word);
   return (
     <>
-      <section className="word-card" aria-label="单词卡">
+      <section className="word-card" aria-label={t("card.aria")}>
         <div className="stack tight" style={{ gap: 10 }}>
           <div className="word-big">{w.word}</div>
           <div className="row nowrap" style={{ gap: 10 }}>
@@ -320,28 +324,28 @@ function CardTask({ item, onDone }: { item: QueueItem; onDone: (r: VocabResult) 
         </div>
         <div className="divider" />
         <div className="stack tight">
-          <span className="label" style={{ color: "var(--text-4)" }}>释义</span>
+          <span className="label" style={{ color: "var(--text-4)" }}>{t("card.meaning")}</span>
           <Senses w={w} big />
         </div>
         {w.forms.length > 0 && (
           <div className="stack tight">
-            <span className="label" style={{ color: "var(--text-4)" }}>词形</span>
+            <span className="label" style={{ color: "var(--text-4)" }}>{t("card.forms")}</span>
             <span className="small soft">{w.forms.map((f) => `${f.label} ${f.value}`).join(" · ")}</span>
           </div>
         )}
       </section>
-      <p className="small muted">先读两遍，记住拼写和意思。选一个最接近的程度，系统按记忆曲线安排复习。</p>
+      <p className="small muted">{t("card.hint")}</p>
       <div className="bottom-actions">
         <div className="btn-row" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
-          {/* 新词说「不认识」是正常的，不算答错；答错只看后面的检验 */}
+          {/* bei neuen Wörtern ist „kenne ich nicht“ normal und zählt nicht als falsch; gewertet wird die Prüfung danach */}
           <button className="btn lg danger" onClick={() => onDone(item.kind === "new" ? "hard" : "again")}>
-            不认识
+            {t("card.unknown")}
           </button>
           <button className="btn lg" onClick={() => onDone("hard")}>
-            有点印象
+            {t("card.some")}
           </button>
           <button className="btn lg primary" onClick={() => onDone("good")}>
-            认识
+            {t("card.known")}
           </button>
         </div>
       </div>
@@ -357,7 +361,7 @@ function ChoiceTask({ item, onDone }: { item: QueueItem; onDone: (r: VocabResult
   const right = picked === w.gloss;
   return (
     <>
-      <section className="word-card" aria-label="选择释义">
+      <section className="word-card" aria-label={t("session.choice")}>
         <div className="stack tight" style={{ gap: 10 }}>
           <div className="word-big">{w.word}</div>
           <div className="row nowrap" style={{ gap: 10 }}>
@@ -365,7 +369,7 @@ function ChoiceTask({ item, onDone }: { item: QueueItem; onDone: (r: VocabResult
             <SpeakButton text={w.word} />
           </div>
         </div>
-        <div className="choices" role="radiogroup" aria-label="选择正确的释义">
+        <div className="choices" role="radiogroup" aria-label={t("choice.pick")}>
           {options.map((o, k) => {
             const isAns = picked !== null && o === w.gloss;
             const isBad = picked === o && o !== w.gloss;
@@ -383,7 +387,7 @@ function ChoiceTask({ item, onDone }: { item: QueueItem; onDone: (r: VocabResult
         <div className={`feedback ${right ? "right" : "wrong"}`} role="status">
           <span className="badge">{right ? <Check size={16} strokeWidth={2.4} /> : <X size={16} strokeWidth={2.4} />}</span>
           <div className="stack tight">
-            <span className="head">{right ? "回答正确" : "回答不正确"}</span>
+            <span className="head">{right ? t("choice.right") : t("choice.wrong")}</span>
             <div className="body">
               <Senses w={w} />
             </div>
@@ -392,7 +396,7 @@ function ChoiceTask({ item, onDone }: { item: QueueItem; onDone: (r: VocabResult
       )}
       <div className="bottom-actions">
         <button className="btn primary lg block" disabled={picked === null} onClick={() => onDone(right ? "good" : "again")}>
-          继续
+          {t("common.continue")}
         </button>
       </div>
     </>
@@ -419,12 +423,13 @@ function SpellTask({ item, onDone }: { item: QueueItem; onDone: (r: VocabResult)
   }, []);
 
   const chars = useMemo(() => Array.from(target), [target]);
-  const t = typed;
+  const tp = typed;
   const prefixOk = (() => {
     let n = 0;
-    while (n < t.length && n < target.length && t[n].toLowerCase() === target[n].toLowerCase()) n++;
+    while (n < tp.length && n < target.length && tp[n].toLowerCase() === target[n].toLowerCase()) n++;
     return n;
   })();
+  const letters = t("spell.letters", { n: chars.filter((c) => c !== " ").length });
 
   function check() {
     if (state !== "typing") return;
@@ -452,20 +457,20 @@ function SpellTask({ item, onDone }: { item: QueueItem; onDone: (r: VocabResult)
   return (
     <>
       <div className="page-head">
-        <h2 style={{ fontSize: "1.25rem" }}>听发音，写出这个单词</h2>
+        <h2 style={{ fontSize: "1.25rem" }}>{t("spell.title")}</h2>
       </div>
-      <section className="word-card" style={{ alignItems: "center" }} aria-label="拼写">
-        <button className="play-big" onClick={() => speak(target)} disabled={!canSpeak()} aria-label="再听一遍">
+      <section className="word-card" style={{ alignItems: "center" }} aria-label={t("session.spell")}>
+        <button className="play-big" onClick={() => speak(target, VOICE)} disabled={!canSpeak()} aria-label={t("spell.replay")}>
           <Volume2 size={30} strokeWidth={1.8} aria-hidden="true" />
         </button>
         <div className="center soft">
           <Senses w={w} />
         </div>
-        <div className="slots" aria-label={`共 ${chars.filter((c) => c !== " ").length} 个字母`}>
+        <div className="slots" aria-label={letters}>
           {chars.map((c, k) => {
             if (c === " ") return <span key={k} className="gap" />;
-            const ch = state === "failed" ? c : t[k] ?? "";
-            const cls = state === "failed" ? "done" : k < t.length ? (k < prefixOk ? "done" : "bad") : k === t.length ? "cur" : "";
+            const ch = state === "failed" ? c : tp[k] ?? "";
+            const cls = state === "failed" ? "done" : k < tp.length ? (k < prefixOk ? "done" : "bad") : k === tp.length ? "cur" : "";
             return (
               <span key={k} className={cls}>
                 {ch}
@@ -475,7 +480,7 @@ function SpellTask({ item, onDone }: { item: QueueItem; onDone: (r: VocabResult)
         </div>
       </section>
       <div className="field">
-        <label htmlFor="spell-input">你的拼写</label>
+        <label htmlFor="spell-input">{t("spell.input")}</label>
         <input
           id="spell-input"
           ref={inputRef}
@@ -496,14 +501,15 @@ function SpellTask({ item, onDone }: { item: QueueItem; onDone: (r: VocabResult)
           }}
         />
         <span className="xsmall muted">
-          共 {chars.filter((c) => c !== " ").length} 个字母 · 错 2 次后显示答案{errors === 1 && state === "typing" ? " · 不对，再试一次" : ""}
+          {t("spell.rules", { letters })}
+          {errors === 1 && state === "typing" ? t("spell.tryAgain") : ""}
         </span>
       </div>
       {state !== "typing" && (
         <div className={`feedback ${state === "right" ? "right" : "wrong"}`} role="status">
           <span className="badge">{state === "right" ? <Check size={16} strokeWidth={2.4} /> : <X size={16} strokeWidth={2.4} />}</span>
           <div className="stack tight">
-            <span className="head">{state === "right" ? (result === "good" ? "拼写正确" : "拼写正确（用了提示）") : "正确拼写"}</span>
+            <span className="head">{state === "right" ? (result === "good" ? t("spell.right") : t("spell.rightHint")) : t("spell.solution")}</span>
             <div className="body">
               <b style={{ fontSize: "1.125rem" }}>{target}</b> {w.phonetic && <span className="muted">/{w.phonetic}/</span>}
             </div>
@@ -514,15 +520,15 @@ function SpellTask({ item, onDone }: { item: QueueItem; onDone: (r: VocabResult)
         {state === "typing" ? (
           <div className="btn-row">
             <button className="btn lg" onClick={hint}>
-              <Lightbulb size={18} aria-hidden="true" /> 提示一个字母
+              <Lightbulb size={18} aria-hidden="true" /> {t("spell.hint")}
             </button>
             <button className="btn primary lg" onClick={check} disabled={!typed.trim()}>
-              确认
+              {t("spell.check")}
             </button>
           </div>
         ) : (
           <button className="btn primary lg block" onClick={() => onDone(result)}>
-            继续
+            {t("common.continue")}
           </button>
         )}
       </div>
@@ -539,29 +545,27 @@ function Summary({ cid, outcomes }: { cid: string; outcomes: Outcome[] }) {
     <div className="stack loose">
       <section className="card pad-lg stack loose">
         <div className="page-head">
-          <span className="eyebrow">本轮完成</span>
-          <h1>
-            {ok} / {outcomes.length} 个单词过关
-          </h1>
+          <span className="eyebrow">{t("sum.done")}</span>
+          <h1>{t("sum.passed", { ok, n: outcomes.length })}</h1>
         </div>
         <div className="grid stats3">
           <div className="stat">
             <b>{learned}</b>
-            <span>新学</span>
+            <span>{t("sum.new")}</span>
           </div>
           <div className="stat">
             <b>{reviewed}</b>
-            <span>复习</span>
+            <span>{t("sum.review")}</span>
           </div>
           <div className="stat">
             <b>{wrong.length}</b>
-            <span>记入错词本</span>
+            <span>{t("sum.wrong")}</span>
           </div>
         </div>
-        <p className="small soft">过关的单词会在 1、2、4、7、15 天后再次出现，答错的明天再复习。</p>
+        <p className="small soft">{t("sum.text")}</p>
       </section>
       {wrong.length > 0 && (
-        <section className="card flush" aria-label="本轮答错">
+        <section className="card flush" aria-label={t("sum.wrongAria")}>
           <div className="rows">
             {wrong.map((o) => (
               <div key={o.word.id} className="r">
@@ -569,7 +573,7 @@ function Summary({ cid, outcomes }: { cid: string; outcomes: Outcome[] }) {
                   <b>{o.word.word}</b> <span className="small muted">/{o.word.phonetic}/</span>
                   <div className="small soft">{o.word.gloss}</div>
                 </div>
-                <SpeakButton text={o.word.word} size={40} label={`朗读 ${o.word.word}`} />
+                <SpeakButton text={o.word.word} size={40} label={t("words.readAloud", { word: o.word.word })} />
               </div>
             ))}
           </div>
@@ -577,22 +581,22 @@ function Summary({ cid, outcomes }: { cid: string; outcomes: Outcome[] }) {
       )}
       <div className="stack">
         <Link className="btn primary lg block" to={`/learn/${cid}/words`}>
-          返回单词
+          {t("sum.backWords")}
         </Link>
         <Link className="btn lg block" to={`/learn/${cid}`}>
-          返回今日
+          {t("sum.backToday")}
         </Link>
       </div>
     </div>
   );
 }
 
-// ---------------------------------------------------------------- 词表
+// ---------------------------------------------------------------- Wortlisten
 
 const LISTS = [
-  { id: "wrong", label: "错词本" },
-  { id: "learned", label: "已学" },
-  { id: "mastered", label: "已掌握" },
+  { id: "wrong", label: "words.wrong" },
+  { id: "learned", label: "words.learned" },
+  { id: "mastered", label: "words.mastered" },
 ] as const;
 
 export function WordList() {
@@ -602,19 +606,19 @@ export function WordList() {
   const { data, error, loading, reload } = useLoad(() => api.vocabWords(cid, list), [cid, list]);
   return (
     <>
-      <TopBar title="词表" back={`/learn/${cid}/words`} />
+      <TopBar title={t("list.title")} back={`/learn/${cid}/words`} />
       <main className="page with-bar">
-        <div className="segmented" role="tablist" aria-label="词表">
+        <div className="segmented" role="tablist" aria-label={t("list.title")}>
           {LISTS.map((l) => (
             <button key={l.id} role="tab" aria-selected={l.id === list}
               onClick={() => nav(`/learn/${cid}/words/list/${l.id}`, { replace: true })}>
-              {l.label}
+              {t(l.label)}
             </button>
           ))}
         </div>
         {loading && !data && <Loading />}
         {!!error && <ErrorBox error={error} onRetry={reload} />}
-        {data && data.length === 0 && <div className="empty">这里还没有单词。</div>}
+        {data && data.length === 0 && <div className="empty">{t("list.empty")}</div>}
         {data && data.length > 0 && (
           <section className="card flush">
             <div className="rows">
@@ -628,16 +632,14 @@ export function WordList() {
                     <div className="small soft">{w.gloss}</div>
                   </div>
                   <Mastery n={Math.min(3, Math.floor((w.state.step + 1) / 2))} />
-                  <SpeakButton text={w.word} size={40} label={`朗读 ${w.word}`} />
+                  <SpeakButton text={w.word} size={40} label={t("words.readAloud", { word: w.word })} />
                 </div>
               ))}
             </div>
           </section>
         )}
         {data && data.length > 0 && (
-          <p className="xsmall muted center">
-            共 {data.length} 个 · 掌握度按复习间隔计算
-          </p>
+          <p className="xsmall muted center">{t("list.count", { n: data.length })}</p>
         )}
       </main>
     </>

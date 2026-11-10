@@ -1,3 +1,4 @@
+import { currentLang, t } from "../i18n";
 import { load, save } from "./storage";
 import type {
   AttemptResult,
@@ -7,6 +8,8 @@ import type {
   Family,
   Home,
   Meta,
+  PathBrief,
+  PathDetail,
   Question,
   Report,
   Reveal,
@@ -27,7 +30,7 @@ const K_FAMILY = "ls.family";
 const K_PARENT = "ls.parent";
 const K_CHILD = "ls.child";
 
-/** 服务器地址。网页版和后端同源时为空；App 里用打包时的 VITE_API_BASE，或家长在设置里填的地址。 */
+/** Serveradresse. Im Web leer (gleiche Herkunft); in der App VITE_API_BASE oder die Adresse aus den Einstellungen. */
 export function apiBase(): string {
   const custom = load(K_SERVER);
   if (custom) return custom.replace(/\/+$/, "");
@@ -98,39 +101,50 @@ export const session = {
 
 export class ApiError extends Error {
   status: number;
-  constructor(status: number, message: string) {
+  code: string;
+  constructor(status: number, message: string, code = "") {
     super(message);
     this.status = status;
+    this.code = code;
   }
 }
 
-function detailMessage(status: number, body: unknown): string {
+/** Fehlermeldung des Servers: {detail: {code, message}}, ein String oder Pydantic-Validierungsfehler. */
+function parseError(status: number, body: unknown): { message: string; code: string } {
   if (body && typeof body === "object" && "detail" in body) {
     const d = (body as { detail: unknown }).detail;
-    if (typeof d === "string") return d;
+    if (typeof d === "string") return { message: d, code: "" };
+    if (d && typeof d === "object" && !Array.isArray(d) && "message" in d) {
+      const o = d as { message: string; code?: string };
+      return { message: o.message, code: o.code ?? "" };
+    }
     if (Array.isArray(d) && d.length) {
       const first = d[0] as { loc?: unknown[]; msg?: string };
       const field = first.loc?.[first.loc.length - 1];
-      if (field === "password") return "密码至少 8 位";
-      if (field === "pin") return "PIN 是 4 到 6 位数字";
-      if (field === "nickname") return "昵称 1 到 12 个字";
-      return "填写的内容不对，请检查一下";
+      if (field === "password") return { message: t("err.password"), code: "validation" };
+      if (field === "pin") return { message: t("err.pin"), code: "validation" };
+      if (field === "nickname") return { message: t("err.nickname"), code: "validation" };
+      if (field === "goal") return { message: t("err.goal"), code: "validation" };
+      return { message: t("err.invalid"), code: "validation" };
     }
   }
-  if (status === 0) return "连不上服务器，请检查网络";
-  if (status >= 500) return "服务器出了点问题，请稍后再试";
-  return `请求失败（${status}）`;
+  if (status === 0) return { message: t("err.network"), code: "network" };
+  if (status >= 500) return { message: t("err.server"), code: "server" };
+  return { message: t("err.request", { status }), code: "" };
 }
 
 type Auth = "none" | "family" | "parent";
 
 async function request<T>(method: string, path: string, opts: { body?: unknown; auth?: Auth } = {}): Promise<T> {
   const auth = opts.auth ?? "family";
-  const headers: Record<string, string> = {};
+  const headers: Record<string, string> = { "X-Lang": currentLang() };
   if (opts.body !== undefined) headers["Content-Type"] = "application/json";
   const token = auth === "parent" ? session.parent : auth === "family" ? session.family : null;
   if (auth !== "none") {
-    if (!token) throw new ApiError(auth === "parent" ? 403 : 401, auth === "parent" ? "需要家长 PIN" : "请先登录");
+    if (!token)
+      throw auth === "parent"
+        ? new ApiError(403, t("err.pinRequired"), "auth.pin_required")
+        : new ApiError(401, t("err.loginRequired"), "auth.login_required");
     headers.Authorization = `Bearer ${token}`;
   }
   let res: Response;
@@ -141,7 +155,7 @@ async function request<T>(method: string, path: string, opts: { body?: unknown; 
       body: opts.body === undefined ? undefined : JSON.stringify(opts.body),
     });
   } catch {
-    throw new ApiError(0, "连不上服务器，请检查网络");
+    throw new ApiError(0, t("err.network"), "network");
   }
   let data: unknown = null;
   const text = await res.text();
@@ -153,12 +167,12 @@ async function request<T>(method: string, path: string, opts: { body?: unknown; 
     }
   }
   if (!res.ok) {
-    const msg = detailMessage(res.status, data);
-    // 只有令牌本身失效才清会话；PIN 或密码输错也是 401，不能因此把家长踢出去
-    const tokenGone = res.status === 401 && (msg === "请先登录" || msg.startsWith("登录已过期"));
+    const { message, code } = parseError(res.status, data);
+    // nur ein ungültiges Token beendet die Sitzung; eine falsche PIN ist auch 401, darf Eltern aber nicht abmelden
+    const tokenGone = res.status === 401 && (code === "auth.login_required" || code === "auth.expired");
     if (tokenGone && auth === "family") session.logout();
-    if ((tokenGone || res.status === 403) && auth === "parent") session.setParent(null);
-    throw new ApiError(res.status, msg);
+    if ((tokenGone || code === "auth.pin_required") && auth === "parent") session.setParent(null);
+    throw new ApiError(res.status, message, code);
   }
   return data as T;
 }
@@ -193,9 +207,10 @@ export const api = {
     return post<{ token: string }>("/api/family/pin", { pin }, auth);
   },
   parentSession: (pin: string) => post<{ token: string; ttl: number }>("/api/family/parent-session", { pin }),
-  familySettings: (s: { aiTutor?: boolean }) => patch<{ aiTutor?: boolean }>("/api/family/settings", s, "parent"),
+  familySettings: (s: { aiTutor?: boolean; childPaths?: boolean; lang?: string }) =>
+    patch<Family["settings"]>("/api/family/settings", s, "parent"),
   deleteFamily: (password: string) => del<{ deleted: boolean }>("/api/family", { password }, "parent"),
-  addChild: (c: { nickname: string; avatar: number; grade: number; subjects?: string[] }) =>
+  addChild: (c: { nickname: string; avatar: number; grade: number; subjects?: string[]; lang?: string; state?: string; school?: string }) =>
     post<Child>("/api/family/children", c, "parent"),
   patchChild: (cid: string, c: Record<string, unknown>) => patch<Child>(`/api/family/children/${cid}`, c, "parent"),
   deleteChild: (cid: string) => del<{ deleted: boolean }>(`/api/family/children/${cid}`, undefined, "parent"),
@@ -214,8 +229,14 @@ export const api = {
     b: { questionId: string; answer?: string; skip?: boolean; selfCorrect?: boolean; context?: "practice" | "review" },
   ) => post<AttemptResult>(`/api/children/${cid}/attempts`, b),
 
-  startDiagnosis: (cid: string, b: { subject: string; grade: number; unit?: string; topics?: string[] }) =>
+  startDiagnosis: (cid: string, b: { subject?: string; grade?: number; unit?: string; topics?: string[]; path?: string }) =>
     post<DiagPayload>(`/api/children/${cid}/diagnoses`, b),
+  paths: (cid: string) => get<PathBrief[]>(`/api/children/${cid}/paths`),
+  path: (cid: string, pid: string) => get<PathDetail>(`/api/children/${cid}/paths/${enc(pid)}`),
+  createPath: (cid: string, b: { subject: string; goal: string; grade?: number; basics?: boolean }, asParent = false) =>
+    post<PathBrief>(`/api/children/${cid}/paths`, b, asParent ? "parent" : "family"),
+  retryPath: (cid: string, pid: string) => post<PathBrief>(`/api/children/${cid}/paths/${enc(pid)}/retry`),
+  deletePath: (cid: string, pid: string) => del<{ deleted: boolean }>(`/api/children/${cid}/paths/${enc(pid)}`),
   diagnoses: (cid: string) => get<DiagListItem[]>(`/api/children/${cid}/diagnoses`),
   diagnosis: (cid: string, did: string) => get<DiagPayload>(`/api/children/${cid}/diagnoses/${did}`),
   vocab: (cid: string) => get<VocabOverview>(`/api/children/${cid}/vocab`),
@@ -251,18 +272,18 @@ export async function streamTutor(
   signal?: AbortSignal,
 ): Promise<void> {
   const token = session.family;
-  if (!token) throw new ApiError(401, "请先登录");
+  if (!token) throw new ApiError(401, t("err.loginRequired"), "auth.login_required");
   let res: Response;
   try {
     res = await fetch(`${apiBase()}/api/children/${cid}/tutor`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}`, "X-Lang": currentLang() },
       body: JSON.stringify(body),
       signal,
     });
   } catch (e) {
     if ((e as Error).name === "AbortError") return;
-    throw new ApiError(0, "连不上服务器，请检查网络");
+    throw new ApiError(0, t("err.network"), "network");
   }
   if (!res.ok || !res.body) {
     let data: unknown = null;
@@ -271,7 +292,8 @@ export async function streamTutor(
     } catch {
       /* 忽略 */
     }
-    throw new ApiError(res.status, detailMessage(res.status, data));
+    const { message, code } = parseError(res.status, data);
+    throw new ApiError(res.status, message, code);
   }
   const reader = res.body.getReader();
   const decoder = new TextDecoder();

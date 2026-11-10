@@ -15,9 +15,11 @@ ALLOWED = {"type", "protocol_version", "content", "client_submission_id", "capab
            "knowledge_bases", "language", "reply_language_override", "config", "mcp", "skills", "persona"}
 
 
-def req(key="c1:t1", mode="explain"):
-    return TutorRequest(mode=mode, child_id="c1", grade_label="三年级",
-                        topic={"name": "分数的初步认识", "summary": "把一个整体平均分"}, session_key=key)
+def req(key="c1:t1", mode="explain", lang="zh"):
+    names = {"zh": ("三年级", "分数的初步认识"), "de": ("Klasse 5", "Brüche verstehen"), "en": ("Grade 5", "Understanding fractions")}
+    grade, name = names[lang]
+    return TutorRequest(mode=mode, child_id="c1", grade_label=grade,
+                        topic={"name": name, "summary": "..."}, session_key=key, lang=lang)
 
 
 async def fake_deeptutor(received, fail=False):
@@ -61,6 +63,25 @@ def test_stream_and_session_reuse(monkeypatch):
     assert received[1]["session_id"] == "sess-1"             # 同一个（孩子, 知识点）复用会话
     assert received[0]["mcp"] == ["lernself"]
     assert "AI 助教" in received[0]["content"] and "分数的初步认识" in received[0]["content"]
+    assert received[0]["language"] == "zh"
+
+
+@pytest.mark.parametrize("lang,marker,name", [("de", "KI-Tutor", "Brüche verstehen"),
+                                              ("en", "AI tutor", "Understanding fractions")])
+def test_prompt_language(lang, marker, name):
+    async def main():
+        received = []
+        server = await fake_deeptutor(received)
+        port = server.sockets[0].getsockname()[1]
+        dt = DeepTutorTutor(f"http://127.0.0.1:{port}")
+        "".join([p async for p in dt.stream(req(lang=lang))])
+        server.close()
+        await server.wait_closed()
+        return received
+
+    received = asyncio.run(main())
+    assert received[0]["language"] == lang
+    assert marker in received[0]["content"] and name in received[0]["content"]
 
 
 def test_error_falls_back_to_offline(tmp_path):
@@ -79,6 +100,7 @@ def test_error_falls_back_to_offline(tmp_path):
     assert events[-1] == {"type": "done", "backend": "offline-fallback"}
     assert any(e["type"] == "notice" for e in events)
     assert "分数的初步认识" in "".join(e.get("text", "") for e in events)
+    assert any("AI 助教暂时连不上" in e.get("text", "") for e in events if e["type"] == "notice")
 
 
 def test_unreachable_raises_tutor_error():

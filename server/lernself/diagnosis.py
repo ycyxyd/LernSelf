@@ -18,7 +18,8 @@ import random
 import uuid
 from typing import Any, Optional
 
-from .content import ContentStore, GRADE_LABELS
+from .content import ContentStore
+from .i18n import grade_label
 
 MASTERED = 0.8
 WEAK = 0.3
@@ -40,10 +41,10 @@ def create(store: ContentStore, targets: list[str], *, mode: str = "target",
            seed: Optional[str] = None) -> dict[str, Any]:
     targets = [t for t in dict.fromkeys(targets) if t in store.topics]
     if not targets:
-        raise ValueError("没有可诊断的知识点")
+        raise ValueError("no topics to diagnose")
     known = known or {}
     ref_grade = max(store.topics[t].grade for t in targets)
-    if mode == "screen":
+    if mode in ("screen", "path"):
         # 整册/整单元筛查：范围是目标本身，加上离目标 1 步的先修，用来定位根因
         scope = set(targets) | store.ancestors_within(targets, 1)
     else:
@@ -60,7 +61,8 @@ def create(store: ContentStore, targets: list[str], *, mode: str = "target",
         "belief": belief,
         "asked": {},          # tid -> [{"q": qid, "ok": bool}]
         "log": [],            # [{"t": tid, "q": qid, "ok": bool, "a": text}]
-        "budget": int(budget or (SCREEN_BUDGET if mode == "screen" else DEFAULT_BUDGET)),
+        "budget": int(budget or (SCREEN_BUDGET if mode == "screen" else
+                                 min(SCREEN_BUDGET, 2 * len(order) + 2) if mode == "path" else DEFAULT_BUDGET)),
         "seed": seed or uuid.uuid4().hex[:8],
         "current": None,
         "done": False,
@@ -181,6 +183,10 @@ def apply(store: ContentStore, s: dict[str, Any], correct: bool, answer_text: st
 
     def lift_ancestors(level_hard: float, level_soft: float) -> None:
         # 沿先修边往上：hard 边提升到 level_hard，soft 边提升到 level_soft，逐层衰减
+        if s["mode"] == "path":
+            # KI-Lernpfad: wenige Themen, Voraussetzungen von der KI geschätzt. Eine richtige Antwort hebt die
+            # Voraussetzungen nur an, entschieden wird jedes Thema mit einer eigenen Aufgabe.
+            level_hard, level_soft = min(level_hard, 0.74), min(level_soft, 0.7)
         frontier = [(tid, 1.0)]
         seen = set()
         while frontier:
@@ -278,7 +284,7 @@ def summarize(store: ContentStore, s: dict[str, Any]) -> dict[str, Any]:
     def brief(t: str) -> dict[str, Any]:
         topic = store.topics[t]
         return {"id": t, "name": topic.name, "grade": topic.grade,
-                "gradeLabel": GRADE_LABELS.get(topic.grade, ""), "unit": topic.unit,
+                "gradeLabel": grade_label(topic.grade), "unit": topic.unit,
                 "status": st[t], "isRoot": t in roots, "isTarget": t in s["targets"]}
 
     correct = sum(1 for x in s["log"] if x["ok"])

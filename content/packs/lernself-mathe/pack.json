@@ -1,0 +1,37 @@
+{
+ "id": "lernself-mathe",
+ "name": {
+  "de": "LernSelf Mathematik Klasse 1 bis 6",
+  "en": "LernSelf Maths Grades 1 to 6",
+  "zh": "LernSelf 数学 1 至 6 年级"
+ },
+ "version": "1.0.0",
+ "subjects": [
+  {
+   "id": "math",
+   "name": {
+    "de": "Mathematik",
+    "en": "Maths",
+    "zh": "数学"
+   }
+  }
+ ],
+ "license": {
+  "spdx": "LicenseRef-LernSelf-Original",
+  "url": null,
+  "commercial": true,
+  "attribution": {
+   "de": "Eigene Inhalte von LernSelf, kommerziell nutzbar.",
+   "en": "Original LernSelf content, licensed for commercial use.",
+   "zh": "LernSelf 原创内容，可随产品商用。"
+  },
+  "source": null
+ },
+ "review_status": "author-checked",
+ "fallback": true,
+ "counts": {
+  "topics": 26,
+  "edges": 44,
+  "questions": 104
+ }
+}

@@ -4,7 +4,9 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { QuestionView, type SubmitPayload } from "../components/QuestionView";
 import { TutorPanel } from "../components/TutorPanel";
 import { ErrorBox, Loading, Mastery, TopBar, useLoad } from "../components/ui";
+import { t } from "../i18n";
 import { ApiError, api } from "../lib/api";
+import { unitLabel } from "./Topic";
 import type { AttemptResult, Question } from "../lib/types";
 
 const ROUND = 5;
@@ -35,7 +37,7 @@ export function Practice() {
     setErr(null);
     try {
       const r = await api.nextQuestion(cid, tid);
-      // 新题到了再一起换掉，避免旧题在加载期间又能点
+      // neue Aufgabe erst tauschen, wenn sie da ist, damit die alte beim Laden nicht klickbar bleibt
       setQ(r.question);
       setRes(null);
       setSeq((s) => s + 1);
@@ -79,7 +81,7 @@ export function Practice() {
   }
 
   const name = topic.data?.name ?? "";
-  const sub = topic.data ? `${topic.data.gradeLabel} · ${topic.data.unit.replace(/^.*?册\s*/, "")}` : undefined;
+  const sub = topic.data ? `${topic.data.gradeLabel} · ${topic.data.pathTitle || unitLabel(topic.data.unit)}` : undefined;
   const correctCount = log.filter(Boolean).length;
 
   if (timeUp)
@@ -92,7 +94,7 @@ export function Practice() {
             <div>{timeUp}</div>
           </div>
           <Link className="btn primary lg block" to={`/learn/${cid}`}>
-            返回今日
+            {t("practice.backToday")}
           </Link>
         </main>
       </>
@@ -104,15 +106,15 @@ export function Practice() {
         right={showSummary ? undefined : `${Math.min(log.length + (res ? 0 : 1), ROUND)} / ${ROUND}`} />
       <main className="page narrow with-bar">
         <div className="segments" style={{ gridTemplateColumns: `repeat(${ROUND}, minmax(0, 1fr))` }}
-          aria-label={`本轮已答 ${log.length} 题，答对 ${correctCount} 题`}>
+          aria-label={t("practice.roundAria", { n: log.length, c: correctCount })}>
           {Array.from({ length: ROUND }, (_, i) => (
             <i key={i} className={i < log.length ? (log[i] ? "ok" : "no") : i === log.length && !showSummary ? "cur" : ""} />
           ))}
         </div>
-        {context === "review" && <span className="chip good" style={{ alignSelf: "flex-start" }}>复习</span>}
+        {context === "review" && <span className="chip good" style={{ alignSelf: "flex-start" }}>{t("practice.review")}</span>}
 
         {!!err && <ErrorBox error={err} onRetry={loadNext} />}
-        {!q && busy && <Loading text="正在选题" />}
+        {!q && busy && <Loading text={t("practice.loading")} />}
 
         {q && !showSummary && (
           <>
@@ -120,7 +122,7 @@ export function Practice() {
               checked={res ? { correct: res.correct, reveal: res.reveal } : null} onSubmit={submit} />
             {!res && (
               <button className="btn block" onClick={() => setTutor("hint")}>
-                <Lightbulb size={18} aria-hidden="true" /> 请 AI 助教提示
+                <Lightbulb size={18} aria-hidden="true" /> {t("practice.hint")}
               </button>
             )}
             {res && (
@@ -132,31 +134,31 @@ export function Practice() {
                     {res.reason && <span className="body">{res.reason}</span>}
                     {!res.correct && (
                       <span className="body">
-                        正确答案：<b>{res.reveal.answerText}</b>
+                        {t("practice.rightAnswer")} <b>{res.reveal.answerText}</b>
                       </span>
                     )}
                     {res.reveal.explanation && <span className="body">{res.reveal.explanation}</span>}
                     <span className="body row" style={{ gap: 8 }}>
-                      掌握度 <Mastery n={res.starsAfter} />
-                      {res.starsAfter > res.starsBefore && <span className="chip good">提升</span>}
+                      {t("practice.level")} <Mastery n={res.starsAfter} />
+                      {res.starsAfter > res.starsBefore && <span className="chip good">{t("practice.up")}</span>}
                     </span>
                   </div>
                 </section>
                 {res.suggest && (
                   <div className="notice">
                     <div>
-                      {res.suggest.text} <Link to={`/learn/${cid}/topic/${res.suggest.id}`}>查看「{res.suggest.name}」</Link>
+                      {res.suggest.text} <Link to={`/learn/${cid}/topic/${res.suggest.id}`}>{t("practice.see", { name: res.suggest.name })}</Link>
                     </div>
                   </div>
                 )}
                 <div className="bottom-actions">
                   <div className="btn-row">
                     <button className="btn lg" onClick={() => setTutor("hint")}>
-                      <Lightbulb size={18} aria-hidden="true" /> AI 助教讲解
+                      <Lightbulb size={18} aria-hidden="true" /> {t("practice.explain")}
                     </button>
                     <button className="btn primary lg" disabled={busy}
                       onClick={() => (log.length >= ROUND ? setShowSummary(true) : loadNext())}>
-                      {log.length >= ROUND ? "查看结果" : "下一题"}
+                      {log.length >= ROUND ? t("practice.result") : t("practice.next")}
                     </button>
                   </div>
                 </div>
@@ -166,33 +168,27 @@ export function Practice() {
         )}
 
         {showSummary && (
-          <section className="card pad-lg stack loose" aria-label="本轮结果">
+          <section className="card pad-lg stack loose" aria-label={t("practice.roundResult")}>
             <div className="page-head">
-              <span className="eyebrow">本轮完成</span>
-              <h1>
-                答对 {correctCount} / {log.length} 题
-              </h1>
+              <span className="eyebrow">{t("practice.roundDone")}</span>
+              <h1>{t("practice.score", { c: correctCount, n: log.length })}</h1>
             </div>
             <div className="row between">
-              <span className="soft">掌握度</span>
+              <span className="soft">{t("practice.level")}</span>
               <Mastery n={stars} />
             </div>
             <p className="small soft">
-              {stars >= 3
-                ? "这个知识点已经掌握，过几天会安排复习。"
-                : stars > (stars0 ?? 0)
-                  ? "掌握度提升了，再练一轮会更稳。"
-                  : "看一看错题的解析，或者请 AI 助教讲解后再练一轮。"}
+              {stars >= 3 ? t("practice.msgMastered") : stars > (stars0 ?? 0) ? t("practice.msgUp") : t("practice.msgTry")}
             </p>
             <div className="stack">
               <button className="btn primary lg block" onClick={() => {
                 setStars0(stars);
                 setRound((r) => r + 1);
               }}>
-                再练 {ROUND} 题
+                {t("practice.again", { n: ROUND })}
               </button>
               <Link className="btn lg block" to={`/learn/${cid}`}>
-                返回今日
+                {t("practice.backToday")}
               </Link>
             </div>
           </section>

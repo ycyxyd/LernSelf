@@ -1,10 +1,11 @@
-"""AI 辅导：按配置选择后端，统一做安全检查、兜底和记录。"""
+"""KI-Tutor: Backend nach Konfiguration, gemeinsame Sicherheitsprüfung, Ausweichlösung und Protokoll."""
 from __future__ import annotations
 
 import logging
 from typing import AsyncIterator
 
 from ..config import Settings
+from ..i18n import tr
 from .base import TutorBackend, TutorError, TutorRequest
 from .deeptutor import DeepTutorTutor
 from .offline import OfflineTutor
@@ -34,7 +35,7 @@ class TutorService:
         self.offline = OfflineTutor()
 
     async def run(self, req: TutorRequest, ai_enabled: bool = True) -> AsyncIterator[dict]:
-        """产出事件：{"type": "delta", "text"} / {"type": "blocked", "text", "flag"} / {"type": "done", "backend"}。"""
+        """Ereignisse: {"type": "delta", "text"} / {"type": "blocked", "text", "flag"} / {"type": "done", "backend"}."""
         if req.mode == "chat":
             chk = check_child_message(req.message)
             if not chk.ok:
@@ -52,9 +53,9 @@ class TutorService:
                 if total > MAX_CHARS * 3:
                     break
         except TutorError as e:
-            log.warning("辅导后端 %s 出错：%s，改用离线模式", backend.name, e)
+            log.warning("Tutor-Backend %s fehlgeschlagen: %s, weiter offline", backend.name, e)
             used = "offline-fallback"
-            yield {"type": "notice", "text": "（AI 小助手暂时连不上，先用课本内容讲给你听）\n"}
+            yield {"type": "notice", "text": tr("tutor.fallback_notice", req.lang)}
             async for piece in self.offline.stream(req):
                 yield {"type": "delta", "text": piece}
         yield {"type": "done", "backend": used}

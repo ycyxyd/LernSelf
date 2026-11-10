@@ -40,9 +40,21 @@ def test_commercial_mode_blocks_nc_pack(client):
     meta = client.get("/api/meta").json()
     assert meta["commercialMode"] is True
     assert all(p["license"]["commercial"] for p in meta["packs"])
-    if HAS_CN:
-        assert any(b["id"] == "cn-taxonomy" for b in meta["blockedPacks"])
     assert "116 111" in meta["helpline"]
+    assert [l["id"] for l in meta["langs"]] == ["de", "en", "zh"] and meta["defaultLang"] == "de"
+    assert len(meta["states"]) == 16 and meta["grades"][-1]["label"] == "Klasse 13"
+
+
+def test_cn_edition_blocks_nc_pack(tmp_path):
+    if not HAS_CN:
+        pytest.skip("cn-taxonomy ist nicht importiert")
+    from conftest import CN_PACKS
+    cfg = make_settings(tmp_path, commercial=True)
+    cfg.packs_dir = CN_PACKS
+    with TestClient(create_app(cfg)) as c:
+        meta = c.get("/api/meta").json()
+    assert any(b["id"] == "cn-taxonomy" for b in meta["blockedPacks"])
+    assert [p["id"] for p in meta["packs"]] == ["demo-math"]
 
 
 def test_child_cannot_open_parent_area(client):

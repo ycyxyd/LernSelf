@@ -68,22 +68,27 @@ class DeepTutorTutor:
                 r = await client.post(f"{self.base_url}/api/auth/login",
                                       json={"username": self.username, "password": self.password})
                 if r.status_code != 200:
-                    raise TutorError(f"DeepTutor 登录失败（{r.status_code}）")
+                    raise TutorError(f"DeepTutor login failed ({r.status_code})")
                 tok = r.cookies.get("dt_token") or ""
                 if not tok:
-                    raise TutorError("DeepTutor 登录成功但没有返回 dt_token")
+                    raise TutorError("DeepTutor login returned no dt_token")
                 self.token, self._token_at = tok, time.time()
         return self.token
 
     async def stream(self, req: TutorRequest) -> AsyncIterator[str]:
+        async for piece in self.stream_raw(deeptutor_message(req), req):
+            yield piece
+
+    async def stream_raw(self, content: str, req: TutorRequest) -> AsyncIterator[str]:
+        """Eine Runde mit beliebigem Text. Ohne req.session_key wird eine neue Sitzung angelegt."""
         token = await self._ensure_token()
         url = self.ws_url + (f"?token={quote(token)}" if token else "")
         command = {
             "type": "start_turn",
             "protocol_version": PROTOCOL,
-            "content": deeptutor_message(req),
+            "content": content,
             "capability": "chat",
-            "language": "zh",
+            "language": req.lang or "de",
             "tools": self.tools,
         }
         if self.mcp:
@@ -98,7 +103,7 @@ class DeepTutorTutor:
                 while True:
                     remaining = deadline - time.monotonic()
                     if remaining <= 0:
-                        raise TutorError("DeepTutor 回复超时")
+                        raise TutorError("DeepTutor timed out")
                     raw = await asyncio.wait_for(ws.recv(), timeout=remaining)
                     ev = json.loads(raw)
                     etype = ev.get("type")
@@ -107,11 +112,11 @@ class DeepTutorTutor:
                     if etype == "content" and ev.get("content"):
                         yield ev["content"]
                     elif etype in ("error", "protocol_error"):
-                        raise TutorError(f"DeepTutor：{ev.get('content') or ev.get('message') or etype}")
+                        raise TutorError(f"DeepTutor: {ev.get('content') or ev.get('message') or etype}")
                     elif etype == "done":
                         break
         except websockets.InvalidStatus as e:
             code = getattr(getattr(e, "response", None), "status_code", "?")
-            raise TutorError(f"DeepTutor 拒绝连接（HTTP {code}）") from e
+            raise TutorError(f"DeepTutor refused the connection (HTTP {code})") from e
         except (OSError, websockets.WebSocketException, asyncio.TimeoutError) as e:
-            raise TutorError(f"连接 DeepTutor 失败：{e}") from e
+            raise TutorError(f"cannot connect to DeepTutor: {e}") from e

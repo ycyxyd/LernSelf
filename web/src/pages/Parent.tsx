@@ -1,21 +1,25 @@
-import { TriangleAlert } from "lucide-react";
+import { Plus, Sparkles, TriangleAlert } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { PinPad } from "../components/PinPad";
-import { AVATAR_COLORS, Avatar, ErrorBox, Footer, Loading, Modal, useLoad } from "../components/ui";
+import { AVATAR_COLORS, Avatar, ErrorBox, Footer, LangSwitch, Loading, Modal, useLoad } from "../components/ui";
+import { LANG_NAMES, LANGS, fmtDate, fmtDateTime, locale, rememberChildLang, t, useLang, type Lang } from "../i18n";
 import { api, onSessionChange, session } from "../lib/api";
 import { gradeLabel, useMeta } from "../lib/meta";
 import type { ChildBrief, ChildSettings, Family, Report, Subject } from "../lib/types";
+import { STATUS_KEY } from "./ChildHome";
+import { PathNew } from "./Paths";
 
 function ParentGate({ children }: { children: ReactNode }) {
   const nav = useNavigate();
   const [, setTick] = useState(0);
-  useEffect(() => onSessionChange(() => setTick((t) => t + 1)), []);
+  useLang();
+  useEffect(() => onSessionChange(() => setTick((x) => x + 1)), []);
   if (!session.parent)
     return (
       <>
         <main className="page narrow" />
-        <PinPad onClose={() => nav("/")} onOk={() => setTick((t) => t + 1)} />
+        <PinPad onClose={() => nav("/")} onOk={() => setTick((x) => x + 1)} />
       </>
     );
   return <>{children}</>;
@@ -49,7 +53,17 @@ export function ParentChild() {
   );
 }
 
-/** /parent：有孩子就进第一个孩子的报告，没有就先添加。 */
+export function ParentNewPath() {
+  const { cid = "" } = useParams();
+  const nav = useNavigate();
+  return (
+    <ParentGate>
+      <PathNew asParent cid={cid} onCreated={() => nav(`/parent/child/${cid}#paths`, { replace: true })} />
+    </ParentGate>
+  );
+}
+
+/** /parent: mit Kindern zum ersten Kind, sonst zuerst eins anlegen. */
 function ParentEntry() {
   const nav = useNavigate();
   const [sp] = useSearchParams();
@@ -65,11 +79,11 @@ function ParentEntry() {
       <main className="page wide">
         <section className="card pad-lg stack loose" style={{ maxWidth: 560 }}>
           <div className="page-head">
-            <h1>添加第一个孩子</h1>
-            <p className="soft small">只需要昵称和年级。孩子不需要邮箱，也不需要真实姓名。</p>
+            <h1>{t("parent.firstTitle")}</h1>
+            <p className="soft small">{t("parent.firstText")}</p>
           </div>
           <button className="btn primary lg" onClick={() => setAdding(true)}>
-            添加孩子
+            {t("parent.add")}
           </button>
         </section>
         <AccountSection family={f} />
@@ -90,16 +104,16 @@ function ParentHeader({ family, cid, onAdd }: { family: Family; cid?: string; on
   return (
     <header className="topbar wide" style={{ background: "var(--surface)", borderBottom: "1px solid var(--line)" }}>
       <div className="topbar-inner" style={{ flexWrap: "wrap", gap: 12 }}>
-        <Link to="/" className="row nowrap" style={{ gap: 10, color: "var(--text)" }} aria-label="返回学习">
+        <Link to="/" className="row nowrap" style={{ gap: 10, color: "var(--text)" }} aria-label={t("parent.backToLearning")}>
           <span className="brand-mark">L</span>
           <b>LernSelf</b>
-          <span className="small muted">家长中心</span>
+          <span className="small muted">{t("parent.center")}</span>
         </Link>
         <div className="grow" />
         {family.children.length > 0 && cid && (
           <>
             <label htmlFor="child-sel" className="small soft">
-              孩子
+              {t("parent.child")}
             </label>
             <select id="child-sel" className="input" style={{ width: "auto", minHeight: 40 }} value={cid}
               onChange={(e) => nav(`/parent/child/${e.target.value}`)}>
@@ -113,30 +127,21 @@ function ParentHeader({ family, cid, onAdd }: { family: Family; cid?: string; on
         )}
         {onAdd && family.children.length < 6 && (
           <button className="btn" style={{ minHeight: 40 }} onClick={onAdd}>
-            添加孩子
+            {t("parent.add")}
           </button>
         )}
         <button className="btn" style={{ minHeight: 40 }} onClick={() => {
           session.setParent(null);
           nav("/");
         }}>
-          锁定
+          {t("parent.lock")}
         </button>
       </div>
     </header>
   );
 }
 
-const NAV = [
-  ["overview", "概览"],
-  ["vocab", "单词"],
-  ["weak", "薄弱知识点"],
-  ["diag", "摸底记录"],
-  ["ai", "AI 对话记录"],
-  ["rules", "学习规则"],
-  ["profile", "孩子档案"],
-  ["account", "账号与设置"],
-] as const;
+const NAV = ["overview", "vocab", "paths", "weak", "diag", "ai", "rules", "profile", "account"] as const;
 
 function ParentDashboard() {
   const { cid = "" } = useParams();
@@ -146,6 +151,14 @@ function ParentDashboard() {
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState(false);
   const [active, setActive] = useState("overview");
+
+  // Lernpfade in Arbeit: Bericht regelmäßig neu laden
+  const pending = rep.data?.paths.some((p) => p.status === "queued" || p.status === "generating");
+  useEffect(() => {
+    if (!pending) return;
+    const id = setInterval(() => api.report(cid).then(rep.setData).catch(() => {}), 4000);
+    return () => clearInterval(id);
+  }, [pending, cid, rep.setData]);
 
   if ((rep.loading && !rep.data) || (fam.loading && !fam.data)) return <Loading />;
   if (rep.error && !rep.data) return <main className="page"><ErrorBox error={rep.error} onRetry={rep.reload} /></main>;
@@ -157,32 +170,35 @@ function ParentDashboard() {
       <ParentHeader family={f} cid={cid} onAdd={() => setAdding(true)} />
       <main className="page wide">
         <div className="parent-layout">
-          <nav className="parent-nav" aria-label="家长中心导航">
-            {NAV.map(([id, label]) => (
+          <nav className="parent-nav" aria-label={t("parent.nav")}>
+            {NAV.map((id) => (
               <a key={id} href={`#${id}`} className={active === id ? "active" : ""} onClick={() => setActive(id)}>
-                {label}
+                {t(`pnav.${id}`)}
               </a>
             ))}
           </nav>
           <div className="parent-content">
             <Overview r={r} />
             <VocabSection r={r} />
+            <PathsSection r={r} cid={cid} family={f} onChanged={rep.reload} />
             <WeakSection r={r} />
             <DiagSection r={r} />
             <AiSection r={r} family={f} onFamily={fam.reload} />
             <RulesSection r={r} cid={cid} onSaved={(s) => rep.setData({ ...r, settings: { ...r.settings, ...s } })} />
             <section id="profile" className="card stack">
-              <h2>孩子档案</h2>
+              <h2>{t("prof.title")}</h2>
               <div className="row between">
                 <div className="row nowrap">
                   <Avatar i={r.child.avatar} name={r.child.nickname} />
                   <div>
                     <div style={{ fontWeight: 600 }}>{r.child.nickname}</div>
-                    <div className="small muted">{r.gradeLabel}</div>
+                    <div className="small muted">
+                      {[r.gradeLabel, r.schoolText, LANG_NAMES[(r.child.lang as Lang) ?? "de"]].filter(Boolean).join(" · ")}
+                    </div>
                   </div>
                 </div>
                 <button className="btn" onClick={() => setEditing(true)}>
-                  修改档案
+                  {t("prof.edit")}
                 </button>
               </div>
               <DeleteChild cid={cid} name={r.child.nickname} onDeleted={() => nav("/parent")} />
@@ -218,46 +234,46 @@ function Overview({ r }: { r: Report }) {
     d.setDate(d.getDate() - (6 - i));
     const local = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     const hit = r.week.find((w) => w.day === local);
-    return { label: "日一二三四五六"[d.getDay()], total: hit?.total ?? 0, correct: hit?.correct ?? 0 };
+    return { label: d.toLocaleDateString(locale(), { weekday: "short" }), total: hit?.total ?? 0, correct: hit?.correct ?? 0 };
   });
   const max = Math.max(1, ...days.map((d) => d.total));
   return (
     <>
       <div id="overview" className="page-head">
-        <h1>{r.child.nickname}的学习概览</h1>
-        <span className="small muted">最近 7 天</span>
+        <h1>{t("parent.overview", { name: r.child.nickname })}</h1>
+        <span className="small muted">{t("parent.last7")}</span>
       </div>
       <div className="grid kpis">
         <div className="card kpi">
-          <span className="label">今天学习</span>
-          <span className="value">{r.minutesToday} 分钟</span>
-          <span className="note">{limit ? `每天上限 ${limit} 分钟` : "没有时长上限"}</span>
+          <span className="label">{t("kpi.today")}</span>
+          <span className="value">{t("kpi.minutes", { n: r.minutesToday })}</span>
+          <span className="note">{limit ? t("kpi.limit", { n: limit }) : t("kpi.noLimit")}</span>
         </div>
         <div className="card kpi">
-          <span className="label">本周做题</span>
-          <span className="value">{r.weekTotal} 题</span>
-          <span className="note">{acc === null ? "暂无记录" : `正确率 ${acc}%`}</span>
+          <span className="label">{t("kpi.week")}</span>
+          <span className="value">{t("kpi.tasks", { n: r.weekTotal })}</span>
+          <span className="note">{acc === null ? t("kpi.noData") : t("kpi.accuracy", { n: acc })}</span>
         </div>
         <div className="card kpi">
-          <span className="label">本周单词</span>
-          <span className="value">{r.vocab?.weekNew ?? 0} 个新词</span>
-          <span className="note">复习 {r.vocab ? r.vocab.weekReviews - r.vocab.weekNew : 0} 次</span>
+          <span className="label">{t("kpi.words")}</span>
+          <span className="value">{t("kpi.newWords", { n: r.vocab?.weekNew ?? 0 })}</span>
+          <span className="note">{t("kpi.reviews", { n: r.vocab ? r.vocab.weekReviews - r.vocab.weekNew : 0 })}</span>
         </div>
         <div className="card kpi">
-          <span className="label">连续学习</span>
-          <span className="value">{r.streak} 天</span>
-          <span className="note">做题或背单词都算</span>
+          <span className="label">{t("kpi.streak")}</span>
+          <span className="value">{t("kpi.days", { n: r.streak })}</span>
+          <span className="note">{t("kpi.streakNote")}</span>
         </div>
       </div>
-      <section className="card stack loose" aria-label="每天做题">
+      <section className="card stack loose" aria-label={t("chart.title")}>
         <div className="section-title">
-          <h2>每天做题</h2>
+          <h2>{t("chart.title")}</h2>
           <div className="legend">
-            <span><i style={{ background: "var(--chart-1)" }} />做题</span>
-            <span><i style={{ background: "var(--accent)" }} />答对</span>
+            <span><i style={{ background: "var(--chart-1)" }} />{t("chart.tasks")}</span>
+            <span><i style={{ background: "var(--accent)" }} />{t("chart.correct")}</span>
           </div>
         </div>
-        <div className="chart" role="img" aria-label={`最近 7 天做题：${days.map((d) => `${d.label} ${d.total} 题`).join("，")}`}>
+        <div className="chart" role="img" aria-label={t("chart.aria", { list: days.map((d) => `${d.label} ${d.total}`).join(", ") })}>
           {days.map((d, i) => (
             <div key={i} className="col">
               <span className="num">{d.total || ""}</span>
@@ -270,15 +286,15 @@ function Overview({ r }: { r: Report }) {
         </div>
       </section>
       <section className="card stack">
-        <h2>各科进度</h2>
+        <h2>{t("subj.title")}</h2>
         <div className="table-wrap">
           <table className="table">
             <thead>
               <tr>
-                <th>科目</th>
-                <th className="num">练过</th>
-                <th className="num">掌握</th>
-                <th className="num">需要补</th>
+                <th>{t("subj.subject")}</th>
+                <th className="num">{t("subj.practiced")}</th>
+                <th className="num">{t("subj.mastered")}</th>
+                <th className="num">{t("subj.weak")}</th>
               </tr>
             </thead>
             <tbody>
@@ -300,18 +316,18 @@ function Overview({ r }: { r: Report }) {
 
 function VocabSection({ r }: { r: Report }) {
   const v = r.vocab;
-  if (!v) return <section id="vocab" className="card"><h2>单词</h2><p className="small muted">服务器上没有可用的词库。</p></section>;
+  if (!v) return <section id="vocab" className="card"><h2>{t("pnav.vocab")}</h2><p className="small muted">{t("pv.none")}</p></section>;
   const pct = (v.totals.inBook / Math.max(1, v.book.count)) * 100;
   return (
     <section id="vocab" className="card stack loose">
       <div className="section-title">
-        <h2>单词</h2>
-        <span className="small muted">每天 {v.dailyNew} 个新词</span>
+        <h2>{t("pnav.vocab")}</h2>
+        <span className="small muted">{t("words.perDay", { n: v.dailyNew })}</span>
       </div>
       <div className="grid stats3">
-        <div className="stat"><b>{v.totals.learned}</b><span>已学</span></div>
-        <div className="stat"><b>{v.totals.mastered}</b><span>已掌握</span></div>
-        <div className="stat"><b>{v.totals.wrong}</b><span>错词本</span></div>
+        <div className="stat"><b>{v.totals.learned}</b><span>{t("words.learned")}</span></div>
+        <div className="stat"><b>{v.totals.mastered}</b><span>{t("words.mastered")}</span></div>
+        <div className="stat"><b>{v.totals.wrong}</b><span>{t("words.wrong")}</span></div>
       </div>
       <div className="stack tight">
         <div className="row between small soft">
@@ -320,7 +336,70 @@ function VocabSection({ r }: { r: Report }) {
         </div>
         <div className="bar"><i style={{ width: `${pct}%` }} /></div>
       </div>
-      {v.recentWrong.length > 0 && <p className="small soft">最近常错：{v.recentWrong.slice(0, 6).join("、")}</p>}
+      {v.recentWrong.length > 0 && <p className="small soft">{t("pv.oftenWrong", { list: v.recentWrong.slice(0, 6).join(", ") })}</p>}
+    </section>
+  );
+}
+
+function PathsSection({ r, cid, family, onChanged }: { r: Report; cid: string; family: Family; onChanged: () => void }) {
+  const { meta } = useMeta();
+  const nav = useNavigate();
+  const [confirm, setConfirm] = useState<{ id: string; title: string } | null>(null);
+  const [err, setErr] = useState("");
+  const canCreate = !!meta?.aiPaths && family.settings.aiTutor;
+  async function remove(pid: string) {
+    try {
+      await api.deletePath(cid, pid);
+      setConfirm(null);
+      onChanged();
+    } catch (e) {
+      setErr((e as Error).message);
+    }
+  }
+  return (
+    <section id="paths" className="card stack loose">
+      <div className="section-title">
+        <h2>{t("pp.title")}</h2>
+        {canCreate && (
+          <button className="btn small" onClick={() => nav(`/parent/child/${cid}/paths/new`)}>
+            <Plus size={16} aria-hidden="true" /> {t("pp.new")}
+          </button>
+        )}
+      </div>
+      {r.paths.length === 0 ? (
+        <p className="small muted">{t("pp.none")}</p>
+      ) : (
+        <div className="rows">
+          {r.paths.map((p) => (
+            <div key={p.id} className="r">
+              <Sparkles size={18} strokeWidth={1.8} aria-hidden="true" style={{ color: "var(--accent)" }} />
+              <div className="grow">
+                <div style={{ fontWeight: 600 }}>{p.title}</div>
+                <div className="xsmall muted">
+                  {p.subjectName} · {p.gradeLabel} · {fmtDate(p.createdAt)} · {p.createdBy === "parent" ? t("pp.byParent") : t("pp.byChild")}
+                  {p.status === "ready" && ` · ${t("path.topicsMastered", { m: p.mastered, n: p.topicCount })}`}
+                </div>
+                <div className="xsmall soft">{t("path.goal", { goal: p.goal })}</div>
+                {p.status === "failed" && <div className="xsmall" style={{ color: "var(--bad)" }}>{p.error}</div>}
+              </div>
+              {p.status !== "ready" && <span className={`chip ${p.status === "failed" ? "bad" : "accent"}`}>{t(STATUS_KEY[p.status])}</span>}
+              <button className="btn small ghost" onClick={() => setConfirm({ id: p.id, title: p.title })}>{t("common.delete")}</button>
+            </div>
+          ))}
+        </div>
+      )}
+      <p className="xsmall muted">{t("pp.note")}</p>
+      {err && <div className="error">{err}</div>}
+      {confirm && (
+        <Modal onClose={() => setConfirm(null)} label={t("path.deleteQ")}>
+          <h2>{t("path.deleteQ")}</h2>
+          <p className="small soft"><b>{confirm.title}</b>. {t("path.deleteText")}</p>
+          <div className="row end">
+            <button className="btn ghost" onClick={() => setConfirm(null)}>{t("common.cancel")}</button>
+            <button className="btn danger-solid" onClick={() => remove(confirm.id)}>{t("common.delete")}</button>
+          </div>
+        </Modal>
+      )}
     </section>
   );
 }
@@ -328,27 +407,30 @@ function VocabSection({ r }: { r: Report }) {
 function WeakSection({ r }: { r: Report }) {
   return (
     <section id="weak" className="card stack">
-      <h2>需要加强的知识点</h2>
+      <h2>{t("weak.title")}</h2>
       {r.weak.length === 0 ? (
-        <p className="small muted">目前没有明显的薄弱点。</p>
+        <p className="small muted">{t("weak.none")}</p>
       ) : (
         <div className="table-wrap">
           <table className="table">
             <thead>
               <tr>
-                <th>知识点</th>
-                <th>年级</th>
-                <th className="num">掌握度</th>
-                <th className="num">做过</th>
+                <th>{t("weak.topic")}</th>
+                <th>{t("weak.grade")}</th>
+                <th className="num">{t("weak.level")}</th>
+                <th className="num">{t("weak.done")}</th>
               </tr>
             </thead>
             <tbody>
               {r.weak.map((w) => (
                 <tr key={w.id}>
-                  <td>{w.name}</td>
+                  <td>
+                    {w.name}
+                    {w.path && <span className="xsmall muted"> · {t("weak.path")}</span>}
+                  </td>
                   <td className="soft">{w.gradeLabel}</td>
                   <td className="num" style={{ color: w.p < 0.4 ? "var(--bad)" : "var(--warn)" }}>{Math.round(w.p * 100)}%</td>
-                  <td className="num">{w.attempts} 题</td>
+                  <td className="num">{t("weak.n", { n: w.attempts })}</td>
                 </tr>
               ))}
             </tbody>
@@ -362,27 +444,27 @@ function WeakSection({ r }: { r: Report }) {
 function DiagSection({ r }: { r: Report }) {
   return (
     <section id="diag" className="card stack">
-      <h2>摸底记录</h2>
+      <h2>{t("pd.title")}</h2>
       {r.diagnoses.length === 0 ? (
-        <p className="small muted">还没有做过摸底测评。</p>
+        <p className="small muted">{t("pd.none")}</p>
       ) : (
         <div className="table-wrap">
           <table className="table">
             <thead>
               <tr>
-                <th>日期</th>
-                <th>范围</th>
-                <th>结果</th>
-                <th>薄弱点的根源</th>
+                <th>{t("pd.date")}</th>
+                <th>{t("pd.range")}</th>
+                <th>{t("pd.result")}</th>
+                <th>{t("pd.roots")}</th>
               </tr>
             </thead>
             <tbody>
               {r.diagnoses.map((d) => (
                 <tr key={d.id}>
-                  <td className="nowrap-text">{new Date(d.createdAt * 1000).toLocaleDateString("zh-CN")}</td>
+                  <td className="nowrap-text">{fmtDate(d.createdAt)}</td>
                   <td>{d.title}</td>
-                  <td className="nowrap-text">{d.done ? `掌握 ${d.counts.mastered} · 需要补 ${d.counts.weak}` : "未完成"}</td>
-                  <td>{d.roots.map((x) => x.name).join("、") || "无"}</td>
+                  <td className="nowrap-text">{d.done ? t("pd.counts", { m: d.counts.mastered, w: d.counts.weak }) : t("pd.open")}</td>
+                  <td>{d.roots.map((x) => x.name).join(", ") || t("common.none")}</td>
                 </tr>
               ))}
             </tbody>
@@ -393,58 +475,65 @@ function DiagSection({ r }: { r: Report }) {
   );
 }
 
-const TUTOR_REQ: Record<string, string> = { "[explain]": "（请求讲解知识点）", "[hint]": "（请求解题提示）" };
-
 function AiSection({ r, family, onFamily }: { r: Report; family: Family; onFamily: () => void }) {
   const { meta } = useMeta();
   const [err, setErr] = useState("");
-  async function toggle(v: boolean) {
+  async function set(patch: { aiTutor?: boolean; childPaths?: boolean }) {
     try {
-      await api.familySettings({ aiTutor: v });
+      await api.familySettings(patch);
       onFamily();
     } catch (e) {
       setErr((e as Error).message);
     }
   }
+  const req: Record<string, string> = { "[explain]": t("ai.reqExplain"), "[hint]": t("ai.reqHint") };
   return (
     <section id="ai" className="card stack loose">
       <div className="section-title">
-        <h2>AI 对话记录</h2>
+        <h2>{t("ai.title")}</h2>
         <span className="small muted">
-          今天 {r.tutor.today} 次 · 每天上限 {r.tutor.limit} 次 · 保留 {meta?.tutorLogDays ?? 90} 天
+          {t("ai.stats", { today: r.tutor.today, limit: r.tutor.limit, days: meta?.tutorLogDays ?? 90 })}
         </span>
       </div>
       <label className="check">
-        <input type="checkbox" checked={family.settings.aiTutor} onChange={(e) => toggle(e.target.checked)} />
+        <input type="checkbox" checked={family.settings.aiTutor} onChange={(e) => set({ aiTutor: e.target.checked })} />
         <span>
-          <b>允许使用 AI 助教</b>
+          <b>{t("ai.allow")}</b>
           <span className="small muted" style={{ display: "block" }}>
-            {meta?.tutorBackend === "offline"
-              ? "服务器没有接 AI 模型，AI 助教只讲课本要点和题目解析。"
-              : `打开后孩子的提问会发给 AI 服务（${meta?.tutorBackend}）。关闭后只讲课本要点，不联网。`}
-            这个设置对全家所有孩子生效。
+            {meta?.tutorBackend === "offline" && !meta?.aiPaths
+              ? t("ai.offline")
+              : t("ai.online", { backend: [meta?.tutorBackend, meta?.pathsBackend].filter((x, i, a) => x && x !== "offline" && a.indexOf(x) === i).join(", ") })}
+            {" "}{t("ai.family")}
           </span>
         </span>
       </label>
+      {meta?.aiPaths && (
+        <label className="check">
+          <input type="checkbox" checked={family.settings.childPaths} disabled={!family.settings.aiTutor}
+            onChange={(e) => set({ childPaths: e.target.checked })} />
+          <span>
+            <b>{t("ai.childPaths")}</b>
+            <span className="small muted" style={{ display: "block" }}>{t("ai.childPathsDesc")}</span>
+          </span>
+        </label>
+      )}
       {err && <div className="error">{err}</div>}
       {r.tutor.flagged.length > 0 && (
         <div className="notice">
           <TriangleAlert size={18} aria-hidden="true" />
-          <div>有 {r.tutor.flagged.length} 条对话触发了安全提醒（例如提到个人信息），请查看下面标黄的内容。</div>
+          <div>{t("ai.flagged", { n: r.tutor.flagged.length })}</div>
         </div>
       )}
       {r.tutor.recent.length === 0 ? (
-        <p className="small muted">还没有对话。</p>
+        <p className="small muted">{t("ai.none")}</p>
       ) : (
         <div className="log">
-          {r.tutor.recent.map((t, i) => (
-            <div key={i} className={`item ${t.flagged ? "flag" : ""}`}>
-              <span className="who">{t.role === "child" ? r.child.nickname : "AI 助教"}</span>
+          {r.tutor.recent.map((x, i) => (
+            <div key={i} className={`item ${x.flagged ? "flag" : ""}`}>
+              <span className="who">{x.role === "child" ? r.child.nickname : t("tutor.name")}</span>
               <span className="grow">
-                {TUTOR_REQ[t.content] ?? t.content}
-                <span className="xsmall muted" style={{ display: "block" }}>
-                  {new Date(t.created_at * 1000).toLocaleString("zh-CN")}
-                </span>
+                {req[x.content] ?? x.content}
+                <span className="xsmall muted" style={{ display: "block" }}>{fmtDateTime(x.created_at)}</span>
               </span>
             </div>
           ))}
@@ -460,7 +549,7 @@ function RulesSection({ r, cid, onSaved }: { r: Report; cid: string; onSaved: (s
     try {
       await api.patchChild(cid, patch);
       onSaved(patch);
-      setMsg("已保存");
+      setMsg(t("common.saved"));
       setTimeout(() => setMsg(""), 1500);
     } catch (e) {
       setMsg((e as Error).message);
@@ -470,48 +559,48 @@ function RulesSection({ r, cid, onSaved }: { r: Report; cid: string; onSaved: (s
   return (
     <section id="rules" className="card stack loose">
       <div className="section-title">
-        <h2>学习规则</h2>
+        <h2>{t("rules.title")}</h2>
         {msg && <span className="small soft" role="status">{msg}</span>}
       </div>
       <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))" }}>
         <div className="field">
-          <label htmlFor="mins">每天最多学习</label>
+          <label htmlFor="mins">{t("rules.maxTime")}</label>
           <select id="mins" className="input" value={r.settings.dailyMinutes ?? 30} onChange={(e) => set({ dailyMinutes: Number(e.target.value) })}>
             {[0, 15, 20, 30, 45, 60, 90].map((n) => (
-              <option key={n} value={n}>{n === 0 ? "不限" : `${n} 分钟`}</option>
+              <option key={n} value={n}>{n === 0 ? t("rules.unlimited") : t("rules.min", { n })}</option>
             ))}
           </select>
         </div>
         <div className="field">
-          <label htmlFor="goal">每天目标题数</label>
+          <label htmlFor="goal">{t("rules.goal")}</label>
           <select id="goal" className="input" value={r.settings.dailyGoal ?? 10} onChange={(e) => set({ dailyGoal: Number(e.target.value) })}>
             {[5, 10, 15, 20, 30].map((n) => (
-              <option key={n} value={n}>{n} 题</option>
+              <option key={n} value={n}>{t("rules.tasks", { n })}</option>
             ))}
           </select>
         </div>
         {v && (
           <>
             <div className="field">
-              <label htmlFor="vdaily">每天新词</label>
+              <label htmlFor="vdaily">{t("rules.newWords")}</label>
               <select id="vdaily" className="input" value={v.dailyNew} onChange={(e) => set({ vocabDaily: Number(e.target.value) })}>
                 {[0, 5, 10, 15, 20, 30].map((n) => (
-                  <option key={n} value={n}>{n === 0 ? "只复习" : `${n} 个`}</option>
+                  <option key={n} value={n}>{n === 0 ? t("rules.reviewOnly") : t("rules.words", { n })}</option>
                 ))}
               </select>
             </div>
             <div className="field">
-              <label htmlFor="vbook">词库</label>
+              <label htmlFor="vbook">{t("rules.book")}</label>
               <select id="vbook" className="input" value={v.book.id} onChange={(e) => set({ vocabBook: e.target.value })}>
                 {v.books.map((b) => (
-                  <option key={b.id} value={b.id}>{b.name}（{b.count} 词）</option>
+                  <option key={b.id} value={b.id}>{t("rules.bookOpt", { name: b.name, n: b.count })}</option>
                 ))}
               </select>
             </div>
           </>
         )}
       </div>
-      <p className="xsmall muted">时长按做题和背单词的间隔估算。到了上限，孩子端会提示休息。</p>
+      <p className="xsmall muted">{t("rules.note")}</p>
     </section>
   );
 }
@@ -530,41 +619,48 @@ function AccountSection({ family }: { family: Family }) {
   }
   return (
     <section id="account" className="card stack">
-      <h2>账号与设置</h2>
+      <h2>{t("acc.title")}</h2>
       <div>
         <div className="setting-row">
           <div>
-            <div style={{ fontWeight: 600 }}>家长 PIN</div>
-            <div className="desc">进入家长中心时使用</div>
+            <div style={{ fontWeight: 600 }}>{t("acc.lang")}</div>
+            <div className="desc">{t("acc.langDesc")}</div>
           </div>
-          <button className="btn" onClick={() => setPinOpen(true)}>修改 PIN</button>
+          <LangSwitch />
         </div>
         <div className="setting-row">
           <div>
-            <div style={{ fontWeight: 600 }}>导出数据</div>
-            <div className="desc">全家的学习数据（JSON 文件）· 账号 {family.email}</div>
+            <div style={{ fontWeight: 600 }}>{t("acc.pin")}</div>
+            <div className="desc">{t("acc.pinDesc")}</div>
           </div>
-          <button className="btn" onClick={exportAll}>导出</button>
+          <button className="btn" onClick={() => setPinOpen(true)}>{t("acc.pinChange")}</button>
         </div>
         <div className="setting-row">
           <div>
-            <div style={{ fontWeight: 600 }}>这台设备</div>
-            <div className="desc">退出后需要重新登录</div>
+            <div style={{ fontWeight: 600 }}>{t("acc.export")}</div>
+            <div className="desc">{t("acc.exportDesc", { email: family.email })}</div>
+          </div>
+          <button className="btn" onClick={exportAll}>{t("acc.exportBtn")}</button>
+        </div>
+        <div className="setting-row">
+          <div>
+            <div style={{ fontWeight: 600 }}>{t("acc.device")}</div>
+            <div className="desc">{t("acc.deviceDesc")}</div>
           </div>
           <div className="row">
-            <Link className="btn ghost" to="/server">服务器设置</Link>
+            <Link className="btn ghost" to="/server">{t("welcome.serverSettings")}</Link>
             <button className="btn" onClick={() => {
               session.logout();
               nav("/welcome");
-            }}>退出登录</button>
+            }}>{t("acc.logout")}</button>
           </div>
         </div>
         <div className="setting-row">
           <div>
-            <div style={{ fontWeight: 600 }}>删除账号</div>
-            <div className="desc">永久删除家长账号和所有孩子的数据，不能恢复</div>
+            <div style={{ fontWeight: 600 }}>{t("acc.del")}</div>
+            <div className="desc">{t("acc.delDesc")}</div>
           </div>
-          <button className="btn danger" onClick={() => setDelOpen(true)}>删除账号</button>
+          <button className="btn danger" onClick={() => setDelOpen(true)}>{t("acc.del")}</button>
         </div>
       </div>
       {err && <div className="error">{err}</div>}
@@ -581,18 +677,18 @@ function DeleteChild({ cid, name, onDeleted }: { cid: string; name: string; onDe
     <>
       <div className="setting-row">
         <div>
-          <div style={{ fontWeight: 600 }}>删除档案</div>
-          <div className="desc">作答记录、单词、测评和对话一起删除</div>
+          <div style={{ fontWeight: 600 }}>{t("prof.delete")}</div>
+          <div className="desc">{t("prof.deleteDesc")}</div>
         </div>
-        <button className="btn danger" onClick={() => setOpen(true)}>删除档案</button>
+        <button className="btn danger" onClick={() => setOpen(true)}>{t("prof.delete")}</button>
       </div>
       {open && (
-        <Modal onClose={() => setOpen(false)} label="删除档案">
-          <h2>删除{name}的档案？</h2>
-          <p className="small soft">所有学习记录都会被永久删除。</p>
+        <Modal onClose={() => setOpen(false)} label={t("prof.delete")}>
+          <h2>{t("prof.deleteQ", { name })}</h2>
+          <p className="small soft">{t("prof.deleteText")}</p>
           {err && <div className="error">{err}</div>}
           <div className="row end">
-            <button className="btn ghost" onClick={() => setOpen(false)}>取消</button>
+            <button className="btn ghost" onClick={() => setOpen(false)}>{t("common.cancel")}</button>
             <button className="btn danger-solid" onClick={async () => {
               try {
                 await api.deleteChild(cid);
@@ -600,7 +696,7 @@ function DeleteChild({ cid, name, onDeleted }: { cid: string; name: string; onDe
               } catch (e) {
                 setErr((e as Error).message);
               }
-            }}>确认删除</button>
+            }}>{t("prof.deleteOk")}</button>
           </div>
         </Modal>
       )}
@@ -633,23 +729,28 @@ function ChildForm({ child, onClose, onSaved }: {
   onSaved: (c: { id: string }) => void;
 }) {
   const { meta } = useMeta();
+  const deviceLang = useLang();
   const subjects = useLoad(() => api.subjects(), []);
   const [nickname, setNickname] = useState(child?.nickname ?? "");
   const [avatar, setAvatar] = useState(child?.avatar ?? 0);
   const [grade, setGrade] = useState(child?.grade ?? 3);
   const [subs, setSubs] = useState<string[]>(child?.settings?.subjects ?? []);
+  const [lang, setLangValue] = useState<string>(child?.settings?.lang ?? child?.lang ?? deviceLang);
+  const [state, setState] = useState(child?.settings?.state ?? "");
+  const [school, setSchool] = useState(child?.settings?.school ?? "");
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
+  const langs = (meta?.langs.map((l) => l.id) ?? LANGS) as Lang[];
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
-    if (!nickname.trim()) return setErr("请填写昵称");
+    if (!nickname.trim()) return setErr(t("cf.nickRequired"));
     setBusy(true);
     setErr("");
+    const body = { nickname: nickname.trim(), avatar, grade, subjects: subs, lang, state, school };
     try {
-      const c = child
-        ? await api.patchChild(child.id, { nickname: nickname.trim(), avatar, grade, subjects: subs })
-        : await api.addChild({ nickname: nickname.trim(), avatar, grade, subjects: subs });
+      const c = child ? await api.patchChild(child.id, body) : await api.addChild(body);
+      rememberChildLang(c.id, lang);
       onSaved(c);
     } catch (e) {
       setErr((e as Error).message);
@@ -659,18 +760,18 @@ function ChildForm({ child, onClose, onSaved }: {
   }
 
   return (
-    <Modal onClose={onClose} label={child ? "修改档案" : "添加孩子"}>
+    <Modal onClose={onClose} label={child ? t("cf.edit") : t("cf.add")}>
       <form onSubmit={save} className="stack loose">
-        <h2>{child ? "修改档案" : "添加孩子"}</h2>
+        <h2>{child ? t("cf.edit") : t("cf.add")}</h2>
         <div className="field">
-          <label htmlFor="nick">昵称（不要用真实姓名）</label>
-          <input id="nick" className="input" maxLength={12} value={nickname} onChange={(e) => setNickname(e.target.value)} placeholder="例如：小雨" />
+          <label htmlFor="nick">{t("cf.nick")}</label>
+          <input id="nick" className="input" maxLength={12} value={nickname} onChange={(e) => setNickname(e.target.value)} placeholder={t("cf.nickPh")} />
         </div>
         <div className="field">
-          <span className="label">头像颜色</span>
+          <span className="label">{t("cf.color")}</span>
           <div className="row" style={{ gap: 8 }}>
             {AVATAR_COLORS.map((_, i) => (
-              <button key={i} type="button" onClick={() => setAvatar(i)} aria-pressed={i === avatar} aria-label={`颜色 ${i + 1}`}
+              <button key={i} type="button" onClick={() => setAvatar(i)} aria-pressed={i === avatar} aria-label={t("cf.colorN", { n: i + 1 })}
                 style={{ border: "none", background: "none", padding: 0, cursor: "pointer", borderRadius: "50%",
                   outline: i === avatar ? "2px solid var(--accent)" : "none", outlineOffset: 2 }}>
                 <Avatar i={i} name={nickname || "A"} size="sm" />
@@ -678,24 +779,59 @@ function ChildForm({ child, onClose, onSaved }: {
             ))}
           </div>
         </div>
-        <div className="field">
-          <label htmlFor="grade">年级</label>
-          <select id="grade" className="input" value={grade} onChange={(e) => setGrade(Number(e.target.value))}>
-            {(meta?.grades ?? []).map((g) => (
-              <option key={g.grade} value={g.grade}>{g.label}</option>
-            ))}
-          </select>
-        </div>
-        {subjects.data && (
+        <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 180px), 1fr))" }}>
           <div className="field">
-            <span className="label">学习科目</span>
+            <label htmlFor="grade">{t("cf.grade")}</label>
+            <select id="grade" className="input" value={grade} onChange={(e) => setGrade(Number(e.target.value))}>
+              {(meta?.grades ?? []).map((g) => (
+                <option key={g.grade} value={g.grade}>{g.label}</option>
+              ))}
+            </select>
+          </div>
+          {langs.length > 1 && (
+            <div className="field">
+              <label htmlFor="clang">{t("cf.lang")}</label>
+              <select id="clang" className="input" value={lang} onChange={(e) => setLangValue(e.target.value)}>
+                {langs.map((l) => (
+                  <option key={l} value={l} lang={l}>{LANG_NAMES[l]}</option>
+                ))}
+              </select>
+            </div>
+          )}
+          {meta && meta.states.length > 0 && (
+            <div className="field">
+              <label htmlFor="cstate">{t("cf.state")}</label>
+              <select id="cstate" className="input" value={state} onChange={(e) => setState(e.target.value)}>
+                <option value="">{t("common.notSet")}</option>
+                {meta.states.map((s) => (
+                  <option key={s.id} value={s.id}>{s.name}</option>
+                ))}
+              </select>
+            </div>
+          )}
+          {meta && meta.schoolTypes.length > 0 && (
+            <div className="field">
+              <label htmlFor="cschool">{t("cf.school")}</label>
+              <select id="cschool" className="input" value={school} onChange={(e) => setSchool(e.target.value)}>
+                <option value="">{t("common.notSet")}</option>
+                {meta.schoolTypes.map((s) => (
+                  <option key={s.id} value={s.id}>{s.name}</option>
+                ))}
+              </select>
+            </div>
+          )}
+        </div>
+        {meta && meta.states.length > 0 && <p className="xsmall muted">{t("cf.profileNote")}</p>}
+        {subjects.data && subjects.data.length > 1 && (
+          <div className="field">
+            <span className="label">{t("cf.subjects")}</span>
             <SubjectPicker all={subjects.data} value={subs} onChange={setSubs} />
           </div>
         )}
         {err && <div className="error">{err}</div>}
         <div className="row end">
-          <button type="button" className="btn ghost" onClick={onClose}>取消</button>
-          <button className="btn primary" disabled={busy}>保存</button>
+          <button type="button" className="btn ghost" onClick={onClose}>{t("common.cancel")}</button>
+          <button className="btn primary" disabled={busy}>{t("common.save")}</button>
         </div>
       </form>
     </Modal>
@@ -708,7 +844,7 @@ function ChangePin({ onClose }: { onClose: () => void }) {
   const [ok, setOk] = useState(false);
   async function save(e: React.FormEvent) {
     e.preventDefault();
-    if (!/^\d{4,6}$/.test(pin)) return setErr("PIN 是 4 到 6 位数字");
+    if (!/^\d{4,6}$/.test(pin)) return setErr(t("err.pin"));
     try {
       const r = await api.setPin(pin);
       session.setParent(r.token);
@@ -718,22 +854,22 @@ function ChangePin({ onClose }: { onClose: () => void }) {
     }
   }
   return (
-    <Modal onClose={onClose} label="修改 PIN">
+    <Modal onClose={onClose} label={t("cp.title")}>
       <form onSubmit={save} className="stack loose">
-        <h2>修改 PIN</h2>
+        <h2>{t("cp.title")}</h2>
         {ok ? (
-          <div className="notice good">新的 PIN 已保存。</div>
+          <div className="notice good">{t("cp.saved")}</div>
         ) : (
           <div className="field">
-            <label htmlFor="np">新 PIN</label>
+            <label htmlFor="np">{t("cp.new")}</label>
             <input id="np" className="input" type="password" inputMode="numeric" maxLength={6} value={pin}
               onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))} />
           </div>
         )}
         {err && <div className="error">{err}</div>}
         <div className="row end">
-          <button type="button" className="btn ghost" onClick={onClose}>{ok ? "关闭" : "取消"}</button>
-          {!ok && <button className="btn primary">保存</button>}
+          <button type="button" className="btn ghost" onClick={onClose}>{ok ? t("common.close") : t("common.cancel")}</button>
+          {!ok && <button className="btn primary">{t("common.save")}</button>}
         </div>
       </form>
     </Modal>
@@ -755,18 +891,18 @@ function DeleteAccount({ onClose }: { onClose: () => void }) {
     }
   }
   return (
-    <Modal onClose={onClose} label="删除账号">
+    <Modal onClose={onClose} label={t("acc.del")}>
       <form onSubmit={del} className="stack loose">
-        <h2>删除账号</h2>
-        <p className="small soft">家长账号、所有孩子的档案、作答记录、单词、测评和 AI 对话记录都会被永久删除。</p>
+        <h2>{t("acc.del")}</h2>
+        <p className="small soft">{t("acc.delText")}</p>
         <div className="field">
-          <label htmlFor="dpw">输入登录密码确认</label>
+          <label htmlFor="dpw">{t("acc.delPw")}</label>
           <input id="dpw" className="input" type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} />
         </div>
         {err && <div className="error">{err}</div>}
         <div className="row end">
-          <button type="button" className="btn ghost" onClick={onClose}>取消</button>
-          <button className="btn danger-solid" disabled={!pw}>永久删除</button>
+          <button type="button" className="btn ghost" onClick={onClose}>{t("common.cancel")}</button>
+          <button className="btn danger-solid" disabled={!pw}>{t("acc.delOk")}</button>
         </div>
       </form>
     </Modal>

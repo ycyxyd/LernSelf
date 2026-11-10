@@ -44,9 +44,12 @@ class Settings:
     deeptutor_password: str = field(default_factory=lambda: os.environ.get("DEEPTUTOR_PASSWORD", ""))
     # DeepTutor（MCP）和外部工具读课程图谱用的密钥（/mcp 和 /api/curriculum/*）。留空则这些接口关闭
     curriculum_api_key: str = field(default_factory=lambda: os.environ.get("LERNSELF_CURRICULUM_KEY", ""))
-    # 孩子说出求助信号时给的热线。默认是德国的 Nummer gegen Kummer（儿童和青少年热线，免费）
-    helpline: str = field(default_factory=lambda: os.environ.get(
-        "TUTOR_HELPLINE", "116 111（德国儿童与青少年热线 Nummer gegen Kummer，免费）"))
+    # KI-Lernpfade: welches Backend erzeugt sie (openai | deeptutor | offline). Leer: wie TUTOR_BACKEND
+    paths_backend: str = field(default_factory=lambda: os.environ.get("PATHS_BACKEND", ""))
+    paths_per_day: int = field(default_factory=lambda: int(os.environ.get("PATHS_PER_DAY", "5")))
+    paths_max: int = field(default_factory=lambda: int(os.environ.get("PATHS_MAX", "30")))
+    # Sprachen und Schulsystem stehen in i18n.py (LERNSELF_LANGS, LERNSELF_SCHOOL);
+    # die Hilfe-Hotline bei Notfall-Nachrichten in TUTOR_HELPLINE (Standard: Nummer gegen Kummer 116 111)
     # AI 对话记录保留天数，到期自动删除
     tutor_log_days: int = field(default_factory=lambda: int(os.environ.get("TUTOR_LOG_DAYS", "90")))
     # 运营方信息，显示在隐私说明和 Impressum 页面

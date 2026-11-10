@@ -4,16 +4,25 @@ import {
   BookOpenText,
   Calculator,
   ChevronLeft,
+  FlaskConical,
+  Globe,
   House,
+  Landmark,
   Languages,
+  Leaf,
   Map as MapIcon,
+  Monitor,
+  NotebookPen,
+  Scale,
+  Sprout,
   UserRound,
   type LucideIcon,
 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
+import { LANG_NAMES, LANGS, locale, setLang, t, useLang, type Lang } from "../i18n";
 
-/** 头像：昵称第一个字 + 家长选的颜色（12 种）。 */
+/** Avatar: erster Buchstabe des Spitznamens und eine der 12 Farben. */
 export const AVATAR_COLORS = [
   "#2D5BE3", "#12795A", "#B54708", "#7A4CE0", "#C11574", "#0E7090",
   "#475467", "#B42318", "#3B7C0F", "#155EEF", "#C4320A", "#6941C6",
@@ -36,10 +45,11 @@ export function Avatar({ i, name, size }: { i: number; name: string; size?: "sm"
   );
 }
 
-/** 掌握度：3 个点。 */
+/** Lernstand: 3 Punkte. */
 export function Mastery({ n, max = 3 }: { n: number; max?: number }) {
+  useLang();
   return (
-    <span className="dots" role="img" aria-label={`掌握度 ${n} / ${max}`}>
+    <span className="dots" role="img" aria-label={t("mastery.aria", { n, max })}>
       {Array.from({ length: max }, (_, i) => (
         <i key={i} className={i < n ? "on" : ""} />
       ))}
@@ -49,9 +59,20 @@ export function Mastery({ n, max = 3 }: { n: number; max?: number }) {
 
 export const SUBJECT_ICON: Record<string, LucideIcon> = {
   math: Calculator,
+  german: BookOpenText,
   chinese: BookOpenText,
   english: Languages,
+  french: Languages,
+  latin: Languages,
   physics: Atom,
+  chemistry: FlaskConical,
+  biology: Leaf,
+  sachunterricht: Sprout,
+  history: Landmark,
+  geography: Globe,
+  computer: Monitor,
+  politics: Scale,
+  other: NotebookPen,
 };
 
 export function SubjectIcon({ id, size = 18 }: { id: string; size?: number }) {
@@ -59,11 +80,12 @@ export function SubjectIcon({ id, size = 18 }: { id: string; size?: number }) {
   return <I size={size} strokeWidth={1.8} aria-hidden="true" />;
 }
 
-export function Loading({ text = "加载中" }: { text?: string }) {
+export function Loading({ text }: { text?: string }) {
+  useLang();
   return (
     <div className="loading" role="status">
       <div className="spin" />
-      <span>{text}</span>
+      <span>{text ?? t("common.loading")}</span>
     </div>
   );
 }
@@ -75,7 +97,7 @@ export function ErrorBox({ error, onRetry }: { error: unknown; onRetry?: () => v
       <div className="grow">{msg}</div>
       {onRetry && (
         <button className="btn" onClick={onRetry}>
-          重试
+          {t("common.retry")}
         </button>
       )}
     </div>
@@ -96,16 +118,17 @@ export function TopBar({
   wide?: boolean;
 }) {
   const nav = useNavigate();
+  useLang();
   return (
     <header className={`topbar ${wide ? "wide" : ""}`}>
       <div className="topbar-inner">
         {back &&
           (back === true ? (
-            <button className="btn icon ghost" onClick={() => nav(-1)} aria-label="返回">
+            <button className="btn icon ghost" onClick={() => nav(-1)} aria-label={t("common.back")}>
               <ChevronLeft size={22} />
             </button>
           ) : (
-            <Link className="btn icon ghost" to={back} aria-label="返回">
+            <Link className="btn icon ghost" to={back} aria-label={t("common.back")}>
               <ChevronLeft size={22} />
             </Link>
           ))}
@@ -120,35 +143,36 @@ export function TopBar({
 }
 
 const TABS = [
-  { to: "", label: "今日", icon: House, end: true },
-  { to: "/words", label: "单词", icon: BookOpen, end: false },
-  { to: "/courses", label: "课程", icon: MapIcon, end: false },
-  { to: "/me", label: "我的", icon: UserRound, end: false },
-];
+  { to: "", label: "nav.today", icon: House, end: true },
+  { to: "/words", label: "nav.words", icon: BookOpen, end: false },
+  { to: "/courses", label: "nav.courses", icon: MapIcon, end: false },
+  { to: "/me", label: "nav.me", icon: UserRound, end: false },
+] as const;
 
-/** 孩子端外框：手机上底部四个标签，宽屏上左侧导航。 */
+/** Rahmen im Kinderbereich: auf dem Handy vier Tabs unten, breit eine Leiste links. */
 export function ChildShell({ cid, children }: { cid: string; children: ReactNode }) {
   const base = `/learn/${cid}`;
+  useLang();
   return (
     <div className="shell with-tabs">
-      <nav className="siderail" aria-label="主导航">
+      <nav className="siderail" aria-label={t("nav.main")}>
         <div className="brand">
           <span className="brand-mark">L</span>
           LernSelf
         </div>
-        {TABS.map((t) => (
-          <NavLink key={t.label} to={base + t.to} end={t.end} className={({ isActive }) => `nav ${isActive ? "active" : ""}`}>
-            <t.icon size={20} strokeWidth={1.8} aria-hidden="true" />
-            {t.label}
+        {TABS.map((tab) => (
+          <NavLink key={tab.label} to={base + tab.to} end={tab.end} className={({ isActive }) => `nav ${isActive ? "active" : ""}`}>
+            <tab.icon size={20} strokeWidth={1.8} aria-hidden="true" />
+            {t(tab.label)}
           </NavLink>
         ))}
       </nav>
       <div className="shell-main">{children}</div>
-      <nav className="tabbar" aria-label="主导航">
-        {TABS.map((t) => (
-          <NavLink key={t.label} to={base + t.to} end={t.end} className={({ isActive }) => (isActive ? "active" : "")}>
-            <t.icon size={22} strokeWidth={1.8} aria-hidden="true" />
-            {t.label}
+      <nav className="tabbar" aria-label={t("nav.main")}>
+        {TABS.map((tab) => (
+          <NavLink key={tab.label} to={base + tab.to} end={tab.end} className={({ isActive }) => (isActive ? "active" : "")}>
+            <tab.icon size={22} strokeWidth={1.8} aria-hidden="true" />
+            {t(tab.label)}
           </NavLink>
         ))}
       </nav>
@@ -157,21 +181,38 @@ export function ChildShell({ cid, children }: { cid: string; children: ReactNode
 }
 
 export function Footer() {
+  useLang();
   return (
     <footer className="footer">
-      <Link to="/about">关于与许可</Link>
-      <Link to="/privacy">隐私说明</Link>
-      <Link to="/imprint">Impressum</Link>
+      <Link to="/about">{t("footer.about")}</Link>
+      <Link to="/privacy">{t("footer.privacy")}</Link>
+      <Link to="/imprint">{t("footer.imprint")}</Link>
     </footer>
   );
 }
 
-/** 通用异步加载 */
+/** Sprachauswahl für dieses Gerät. */
+export function LangSwitch({ compact }: { compact?: boolean }) {
+  const lang = useLang();
+  return (
+    <div className="segmented lang-switch" role="radiogroup" aria-label={t("lang.label")}>
+      {LANGS.map((l) => (
+        <button key={l} role="radio" aria-checked={l === lang} aria-selected={l === lang} lang={l}
+          onClick={() => setLang(l as Lang)}>
+          {compact ? l.toUpperCase() : LANG_NAMES[l]}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Daten laden; lädt neu, wenn sich die Sprache ändert. */
 export function useLoad<T>(fn: () => Promise<T>, deps: unknown[]) {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [loading, setLoading] = useState(true);
   const [tick, setTick] = useState(0);
+  const lang = useLang();
   useEffect(() => {
     let alive = true;
     setLoading(true);
@@ -184,7 +225,7 @@ export function useLoad<T>(fn: () => Promise<T>, deps: unknown[]) {
       alive = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [...deps, tick]);
+  }, [...deps, tick, lang]);
   return { data, error, loading, reload: () => setTick((t) => t + 1), setData };
 }
 
@@ -204,13 +245,12 @@ export function Modal({ children, onClose, label }: { children: ReactNode; onClo
 
 export function greeting(): string {
   const h = new Date().getHours();
-  if (h < 11) return "早上好";
-  if (h < 14) return "中午好";
-  if (h < 18) return "下午好";
-  return "晚上好";
+  if (h < 11) return t("greet.morning");
+  if (h < 14) return t("greet.noon");
+  if (h < 18) return t("greet.afternoon");
+  return t("greet.evening");
 }
 
 export function todayLabel(): string {
-  const d = new Date();
-  return `${d.getMonth() + 1} 月 ${d.getDate()} 日 星期${"日一二三四五六"[d.getDay()]}`;
+  return new Date().toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long" });
 }

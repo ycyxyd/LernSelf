@@ -35,7 +35,7 @@ class OpenAICompatTutor:
                                          json=body) as resp:
                     if resp.status_code != 200:
                         detail = (await resp.aread()).decode(errors="replace")[:300]
-                        raise TutorError(f"模型服务返回 {resp.status_code}：{detail}")
+                        raise TutorError(f"model service returned {resp.status_code}: {detail}")
                     async for line in resp.aiter_lines():
                         if not line.startswith("data:"):
                             continue
@@ -51,4 +51,4 @@ class OpenAICompatTutor:
                             if delta:
                                 yield delta
         except httpx.HTTPError as e:
-            raise TutorError(f"连接模型服务失败：{e}") from e
+            raise TutorError(f"cannot connect to model service: {e}") from e

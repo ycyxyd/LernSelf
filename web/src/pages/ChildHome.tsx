@@ -1,20 +1,43 @@
-import { BookOpen, ChevronRight, CircleAlert, CirclePlus, Clock, RefreshCw, type LucideIcon } from "lucide-react";
+import { BookOpen, ChevronRight, CircleAlert, CirclePlus, Clock, Plus, RefreshCw, Route as RouteIcon, type LucideIcon } from "lucide-react";
+import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Avatar, ChildShell, ErrorBox, Footer, Loading, SUBJECT_ICON, greeting, todayLabel, useLoad } from "../components/ui";
+import { rememberChildLang, setOverride, t, type Key, type Lang } from "../i18n";
 import { api } from "../lib/api";
-import type { Home, PlanItem } from "../lib/types";
+import type { Home, PathBrief, PlanItem } from "../lib/types";
 
-const KIND: Record<PlanItem["kind"], { icon: LucideIcon; label: string; tone: string }> = {
-  review: { icon: RefreshCw, label: "复习", tone: "good" },
-  fix: { icon: CircleAlert, label: "补漏", tone: "warn" },
-  new: { icon: CirclePlus, label: "新内容", tone: "" },
+const KIND: Record<PlanItem["kind"], { icon: LucideIcon; label: Key; tone: string }> = {
+  review: { icon: RefreshCw, label: "kind.review", tone: "good" },
+  fix: { icon: CircleAlert, label: "kind.fix", tone: "warn" },
+  new: { icon: CirclePlus, label: "kind.new", tone: "" },
 };
 
-const SUBJECT_NAME: Record<string, string> = { math: "数学", chinese: "语文", english: "英语", physics: "物理" };
+export const STATUS_KEY: Record<PathBrief["status"], Key> = {
+  queued: "pathStatus.queued",
+  generating: "pathStatus.generating",
+  ready: "pathStatus.ready",
+  failed: "pathStatus.failed",
+};
 
 export function ChildHome() {
   const { cid = "" } = useParams();
   const { data, error, loading, reload } = useLoad(() => api.home(cid), [cid]);
+
+  // Sprache des Kindes merken und anwenden (falls sie sich im Elternbereich geändert hat)
+  useEffect(() => {
+    if (data?.child.lang) {
+      rememberChildLang(cid, data.child.lang);
+      setOverride(data.child.lang as Lang);
+    }
+  }, [cid, data?.child.lang]);
+
+  // Lernpfade in Arbeit: regelmäßig nachsehen
+  const pending = data?.paths.some((p) => p.status === "queued" || p.status === "generating");
+  useEffect(() => {
+    if (!pending) return;
+    const id = setInterval(reload, 4000);
+    return () => clearInterval(id);
+  }, [pending, reload]);
 
   return (
     <ChildShell cid={cid}>
@@ -28,13 +51,42 @@ export function ChildHome() {
   );
 }
 
+export function PathRow({ cid, p }: { cid: string; p: PathBrief }) {
+  const busy = p.status === "queued" || p.status === "generating";
+  const pct = p.topicCount ? Math.round((p.mastered / p.topicCount) * 100) : 0;
+  const I = SUBJECT_ICON[p.subject] ?? RouteIcon;
+  return (
+    <Link className="list-row" to={`/learn/${cid}/paths/${p.id}`}>
+      <span className="icon-box accent">
+        <I size={20} strokeWidth={1.8} aria-hidden="true" />
+      </span>
+      <div className="grow stack tight" style={{ gap: 4 }}>
+        <div className="title">{p.title}</div>
+        <div className="meta">
+          {p.subjectName} · {p.gradeLabel}
+          {p.status === "ready" && ` · ${t("path.topicsMastered", { m: p.mastered, n: p.topicCount })}`}
+        </div>
+        {p.status === "ready" && (
+          <div className="bar thin">
+            <i style={{ width: `${pct}%` }} />
+          </div>
+        )}
+      </div>
+      {p.status !== "ready" && (
+        <span className={`chip ${p.status === "failed" ? "bad" : busy ? "accent" : ""}`}>{t(STATUS_KEY[p.status])}</span>
+      )}
+      <ChevronRight size={18} className="chev" aria-hidden="true" />
+    </Link>
+  );
+}
+
 function HomeBody({ cid, data }: { cid: string; data: Home }) {
   const timeUp = data.dailyMinutes > 0 && data.minutesToday >= data.dailyMinutes;
   const undiagnosed = data.subjects.filter((s) => !data.diagnosed.includes(s.id));
   const acc = data.todayCount ? Math.round((data.todayCorrect / data.todayCount) * 100) : null;
   const progress = data.dailyMinutes > 0
-    ? { label: `已学 ${data.minutesToday} / ${data.dailyMinutes} 分钟`, pct: (data.minutesToday / data.dailyMinutes) * 100 }
-    : { label: `已做 ${data.todayCount} / ${data.dailyGoal} 题`, pct: (data.todayCount / Math.max(1, data.dailyGoal)) * 100 };
+    ? { label: t("home.minutes", { done: data.minutesToday, limit: data.dailyMinutes }), pct: (data.minutesToday / data.dailyMinutes) * 100 }
+    : { label: t("home.tasks", { done: data.todayCount, goal: data.dailyGoal }), pct: (data.todayCount / Math.max(1, data.dailyGoal)) * 100 };
   const v = data.vocab;
   const vocabLeft = v ? v.newLeft + v.dueLeft : 0;
 
@@ -48,18 +100,16 @@ function HomeBody({ cid, data }: { cid: string; data: Home }) {
       <div className="row between nowrap">
         <div className="page-head">
           <span className="eyebrow">{todayLabel()}</span>
-          <h1>
-            {greeting()}，{data.child.nickname}
-          </h1>
+          <h1>{t("greet.with", { greeting: greeting(), name: data.child.nickname })}</h1>
         </div>
-        <Link to={`/learn/${cid}/me`} aria-label="我的">
+        <Link to={`/learn/${cid}/me`} aria-label={t("nav.me")}>
           <Avatar i={data.child.avatar} name={data.child.nickname} />
         </Link>
       </div>
 
-      <section className="card stack loose" aria-label="今日进度">
+      <section className="card stack loose" aria-label={t("home.progress")}>
         <div className="section-title">
-          <h2>今日进度</h2>
+          <h2>{t("home.progress")}</h2>
           <span className="small soft">{progress.label}</span>
         </div>
         <div className="bar">
@@ -67,16 +117,16 @@ function HomeBody({ cid, data }: { cid: string; data: Home }) {
         </div>
         <div className="grid stats3">
           <div className="stat">
-            <b>{data.streak} 天</b>
-            <span>连续学习</span>
+            <b>{t("home.days", { n: data.streak })}</b>
+            <span>{t("home.streak")}</span>
           </div>
           <div className="stat">
-            <b>{acc === null ? "暂无" : `${acc}%`}</b>
-            <span>今日正确率</span>
+            <b>{acc === null ? t("home.noneYet") : `${acc}%`}</b>
+            <span>{t("home.accuracy")}</span>
           </div>
           <div className="stat">
             <b>{data.mastered}</b>
-            <span>已掌握知识点</span>
+            <span>{t("home.mastered")}</span>
           </div>
         </div>
       </section>
@@ -84,23 +134,25 @@ function HomeBody({ cid, data }: { cid: string; data: Home }) {
       {timeUp ? (
         <div className="notice info" role="status">
           <Clock size={18} aria-hidden="true" />
-          <div>今天的学习时间已用完，明天再继续。</div>
+          <div>{t("home.timeUp")}</div>
         </div>
       ) : (
-        <section className="stack" aria-label="今日计划">
-          <h2>今日计划</h2>
+        <section className="stack" aria-label={t("home.plan")}>
+          <h2>{t("home.plan")}</h2>
           {v && (
             <Link className="list-row" to={`/learn/${cid}/words`}>
               <span className="icon-box accent">
                 <BookOpen size={20} strokeWidth={1.8} aria-hidden="true" />
               </span>
               <div className="grow">
-                <div className="title">每日单词</div>
+                <div className="title">{t("home.words")}</div>
                 <div className="meta">
-                  {vocabLeft ? `新词 ${v.newLeft} · 复习 ${v.dueLeft} · ${v.book}` : `今天已完成 · ${v.book}`}
+                  {vocabLeft
+                    ? t("home.wordsLeft", { newLeft: v.newLeft, dueLeft: v.dueLeft, book: v.book })
+                    : t("home.wordsDone", { book: v.book })}
                 </div>
               </div>
-              {vocabLeft ? <span className="chip accent">待完成</span> : <span className="chip good">已完成</span>}
+              {vocabLeft ? <span className="chip accent">{t("home.todo")}</span> : <span className="chip good">{t("home.done")}</span>}
             </Link>
           )}
           {data.plan.map((p) => {
@@ -112,10 +164,10 @@ function HomeBody({ cid, data }: { cid: string; data: Home }) {
                 </span>
                 <div className="grow">
                   <div className="title">
-                    {K.label} · {p.name}
+                    {t(K.label)} · {p.name}
                   </div>
                   <div className="meta">
-                    {SUBJECT_NAME[p.subject] ?? p.subject} {p.gradeLabel} · {p.why}
+                    {p.gradeLabel} · {p.why}
                   </div>
                 </div>
                 <ChevronRight size={18} className="chev" aria-hidden="true" />
@@ -123,9 +175,7 @@ function HomeBody({ cid, data }: { cid: string; data: Home }) {
             );
           })}
           {data.plan.length === 0 && !v && (
-            <div className="card soft small">
-              {undiagnosed.length ? "先做一次摸底测评，系统会据此安排学习计划。" : "本册内容已基本学完，可以在课程里挑选新的知识点。"}
-            </div>
+            <div className="card soft small">{undiagnosed.length ? t("home.emptyDiag") : t("home.emptyDone")}</div>
           )}
         </section>
       )}
@@ -133,48 +183,74 @@ function HomeBody({ cid, data }: { cid: string; data: Home }) {
       {!timeUp && undiagnosed.length > 0 && (
         <section className="card dark row nowrap">
           <div className="grow stack tight" style={{ gap: 4 }}>
-            <h2>{undiagnosed[0].name}摸底测评</h2>
-            <span className="sub small">约 15 题，找出需要补的知识点</span>
+            <h2>{t("home.diagTitle", { subject: undiagnosed[0].name })}</h2>
+            <span className="sub small">{t("home.diagSub")}</span>
           </div>
           <Link className="btn light" to={`/learn/${cid}/diagnose?subject=${undiagnosed[0].id}`}>
-            开始
+            {t("home.go")}
           </Link>
         </section>
       )}
 
-      <section className="stack" aria-label="课程进度">
-        <div className="section-title">
-          <h2>课程进度</h2>
-          <Link className="small" to={`/learn/${cid}/courses`}>
-            全部课程
-          </Link>
-        </div>
-        <div className="card flush">
-          <div className="rows">
-            {data.subjects.map((s) => {
-              const I = SUBJECT_ICON[s.id];
-              const pct = s.gradeTopics ? Math.round((s.gradeMastered / s.gradeTopics) * 100) : 0;
-              const g = s.grades.some((x) => x.grade === data.child.grade) ? data.child.grade : s.grades[0]?.grade;
-              return (
-                <Link key={s.id} className="r" to={`/learn/${cid}/courses/${s.id}/${g}`}>
-                  {I && <I size={18} strokeWidth={1.8} aria-hidden="true" />}
-                  <div className="grow stack tight" style={{ gap: 6 }}>
-                    <div className="row between">
-                      <span>{s.name}</span>
-                      <span className="small muted">
-                        {s.gradeTopics ? `本年级 ${s.gradeMastered} / ${s.gradeTopics}` : "本年级暂无内容"}
-                      </span>
-                    </div>
-                    <div className="bar thin">
-                      <i style={{ width: `${pct}%` }} />
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
+      {(data.paths.length > 0 || data.canCreatePaths) && (
+        <section className="stack" aria-label={t("home.paths")}>
+          <div className="section-title">
+            <h2>{t("home.paths")}</h2>
+            {data.canCreatePaths && (
+              <Link className="small row nowrap" style={{ gap: 4 }} to={`/learn/${cid}/paths/new`}>
+                <Plus size={16} aria-hidden="true" /> {t("home.newPath")}
+              </Link>
+            )}
           </div>
-        </div>
-      </section>
+          {data.paths.map((p) => (
+            <PathRow key={p.id} cid={cid} p={p} />
+          ))}
+          {data.paths.length === 0 && (
+            <Link className="card stack tight dashed" to={`/learn/${cid}/paths/new`} style={{ color: "inherit" }}>
+              <span className="row nowrap" style={{ gap: 8, fontWeight: 600 }}>
+                <RouteIcon size={18} aria-hidden="true" style={{ color: "var(--accent)" }} /> {t("home.newPath")}
+              </span>
+              <span className="small soft">{t("home.pathsEmpty")}</span>
+            </Link>
+          )}
+        </section>
+      )}
+
+      {data.subjects.length > 0 && (
+        <section className="stack" aria-label={t("home.courses")}>
+          <div className="section-title">
+            <h2>{t("home.courses")}</h2>
+            <Link className="small" to={`/learn/${cid}/courses`}>
+              {t("home.allCourses")}
+            </Link>
+          </div>
+          <div className="card flush">
+            <div className="rows">
+              {data.subjects.map((s) => {
+                const I = SUBJECT_ICON[s.id];
+                const pct = s.gradeTopics ? Math.round((s.gradeMastered / s.gradeTopics) * 100) : 0;
+                const g = s.grades.some((x) => x.grade === data.child.grade) ? data.child.grade : s.grades[s.grades.length - 1]?.grade;
+                return (
+                  <Link key={s.id} className="r" to={`/learn/${cid}/courses/${s.id}/${g}`}>
+                    {I && <I size={18} strokeWidth={1.8} aria-hidden="true" />}
+                    <div className="grow stack tight" style={{ gap: 6 }}>
+                      <div className="row between">
+                        <span>{s.name}</span>
+                        <span className="small muted">
+                          {s.gradeTopics ? t("home.gradeProgress", { done: s.gradeMastered, total: s.gradeTopics }) : t("home.gradeEmpty")}
+                        </span>
+                      </div>
+                      <div className="bar thin">
+                        <i style={{ width: `${pct}%` }} />
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
     </>
   );
 }
