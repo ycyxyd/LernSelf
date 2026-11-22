@@ -15,6 +15,7 @@
 | 商店版 | 打包时写死服务器地址，App 里不显示服务器设置 |
 | 安卓 | 签名脚本、上传密钥、AAB 和 APK 已在本机打出（测试包，没有服务器地址） |
 | iOS | 隐私清单 PrivacyInfo.xcprivacy、三种语言声明、加密出口声明、GitHub Actions 签名并上传 TestFlight 的流程 |
+| 微信小程序（中文版） | `editions/cn/miniprogram`：免费、无广告、数据只存手机，发布步骤见那里的 README |
 | 商店资料 | `store/listing.json` 三语文字，`store/images/` 各尺寸截图和 Play 宣传图，问卷答案见 `docs/STORE.md` |
 
 ## 需要你亲自做的
@@ -30,16 +31,13 @@
 
 ### 2. 服务器（App 必须连它才能用）
 
-1. 租一台欧盟的服务器（例如 Hetzner 德国机房，2 核 4 GB 足够起步），买一个域名，把域名 A 记录指向服务器。
-2. 在服务器上：
+1. 租一台欧盟的服务器（例如 Hetzner 德国机房，Ubuntu，2 核 4 GB 足够起步），买一个域名，把域名 A 记录指向服务器 IP。
+2. 把项目放到服务器上（`git clone` 你的私有仓库），然后运行：
    ```
-   git clone <你的仓库> lernself && cd lernself/deploy
-   cp .env.example .env    # 填 DOMAIN、LERNSELF_SECRET、OPERATOR_*、ANTHROPIC_API_KEY
-   docker compose up -d --build
+   sudo bash deploy/setup-server.sh
    ```
-3. `LERNSELF_COMMERCIAL=true` 必须保持为 true。
-4. 每天备份：`crontab -e` 加一行 `30 3 * * * /路径/lernself/deploy/backup.sh`，备份再定期拷到另一台机器。
-5. 打开 `https://你的域名/welcome` 注册一个测试家庭，试一遍。
+   脚本会安装 Docker、问域名、运营方信息和 Claude API 密钥、生成 `.env`、启动服务（自动申请 HTTPS 证书）、设置每天 3:30 自动备份。
+3. 打开 `https://你的域名/welcome` 注册一个测试家庭，试一遍。备份文件在 `deploy/data/lernself/backups`，请定期再拷到另一台机器。
 
 ### 3. Claude API
 
@@ -78,7 +76,11 @@ iOS 只能在 Mac 上编译。没有 Mac 时用 GitHub Actions：
 
 ### 7. 审核用的测试账号
 
-在正式服务器上注册一个家庭，例如 `review@你的域名`，设好家长 PIN，加一个孩子档案。账号、密码和 PIN 写进两边商店的审核说明（模板见 `docs/STORE.md`）。
+在服务器上运行（会建好家庭、家长 PIN 和一个孩子档案 Mia）：
+```
+docker compose exec lernself python -m lernself review-account review@你的域名 <密码> <4 位 PIN>
+```
+账号、密码和 PIN 写进两边商店的审核说明（模板见 `docs/STORE.md`）。
 
 ## 上线以后
 

@@ -29,8 +29,33 @@ def reports(argv: list[str]) -> None:
         sys.stdout.write("\n")
 
 
+def review_account(argv: list[str]) -> None:
+    """lernself review-account E-Mail Passwort PIN: Testkonto für die App-Prüfung (Apple, Google) anlegen."""
+    import sys
+
+    from .api import CONSENT_VERSION
+    from .auth import hash_secret
+    from .config import Settings
+    from .store import Store
+
+    if len(argv) != 3 or len(argv[1]) < 8 or not (argv[2].isdigit() and len(argv[2]) == 4):
+        sys.exit("Aufruf: lernself review-account E-Mail Passwort(min. 8 Zeichen) PIN(4 Ziffern)")
+    email, password, pin = argv
+    store = Store(Settings().db_path)
+    if store.family_by_email(email):
+        sys.exit(f"{email} gibt es schon")
+    fid = store.create_family(email, hash_secret(password))
+    store.update_family_settings(fid, {"consentVersion": CONSENT_VERSION, "lang": "de"})
+    store.set_pin(fid, hash_secret(pin))
+    store.add_child(fid, "Mia", 0, 4, {"subjects": ["math", "english"], "dailyGoal": 10, "dailyMinutes": 30, "lang": "de"})
+    print(f"Testkonto angelegt: {email} (PIN {pin}, Kind Mia, Klasse 4)")
+
+
 def main() -> None:
     import sys
+
+    if sys.argv[1:2] == ["review-account"]:
+        return review_account(sys.argv[2:])
 
     if sys.argv[1:2] == ["reports"]:
         return reports(sys.argv[2:])
