@@ -9,6 +9,7 @@
 | 部分 | 状态 |
 |---|---|
 | 后端 | FastAPI + SQLite，多家庭账号，家长 PIN，孩子档案，导出和删除账号 |
+| 内容 | 自带 1 至 6 年级数学 321 道题（三语讲解，测试逐题检查），英语单词 1411 个；其他科目和年级靠 AI 学习路径 |
 | AI | Claude API（`TUTOR_BACKEND=anthropic`），助教用 claude-haiku-5-5，学习路径用 claude-sonnet-5-5 |
 | 上架要求的功能 | App 内反馈 AI 内容和题目错误（Google Play AI 内容政策）、App 内删除账号、公开删除页面 `/delete-account`、家长确认已成年、外部链接要家长 PIN |
 | 商店版 | 打包时写死服务器地址，App 里不显示服务器设置 |
