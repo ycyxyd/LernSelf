@@ -13,7 +13,7 @@ Page({
       .map((p) => Object.assign(p, {
         subjectName: content.subjects[p.subject],
         kindText: { review: '复习', fix: '补漏', new: '新课' }[p.kind],
-        starText: '★★★'.slice(0, p.stars) + '☆☆☆'.slice(p.stars)
+        starText: p.kind === 'new' && !p.stars ? '' : '★★★'.slice(0, p.stars) + '☆☆☆'.slice(p.stars)
       }));
     const today = store.todayStats(st);
     const diagTodo = profile.subjects.filter((s) => !st.diag[s]).map((s) => ({ id: s, name: content.subjects[s] }));

@@ -34,7 +34,7 @@ Page({
       topics: u.topics.map((t) => {
         const s = st.mastery[t.id];
         const n = s ? mastery.stars(s.p) : 0;
-        return { id: t.id, name: t.name, stars: '★★★'.slice(0, n) + '☆☆☆'.slice(n), started: !!s };
+        return { id: t.id, name: t.name, stars: s ? '★★★'.slice(0, n) + '☆☆☆'.slice(n) : '', started: !!s };
       })
     }));
     this.setData({ units: units });
