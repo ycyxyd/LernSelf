@@ -45,6 +45,28 @@ EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 LANG_PATTERN = r"^(de|en|zh)$"
 
 
+def ai_provider(cfg: Settings, *backends: Optional[str]) -> str:
+    """Name des KI-Dienstes für Datenschutzerklärung und Elternbereich. AI_PROVIDER_NAME überschreibt."""
+    if os.environ.get("AI_PROVIDER_NAME"):
+        return os.environ["AI_PROVIDER_NAME"]
+    names = []
+    for b in backends:
+        if not b or b == "offline":
+            continue
+        if b == "anthropic":
+            name = "Anthropic (Claude)"
+        elif b == "openai":
+            host = re.sub(r"^https?://", "", cfg.llm_base_url).split("/")[0]
+            name = host or "OpenAI-compatible service"
+        elif b == "deeptutor":
+            name = "DeepTutor"
+        else:
+            name = b
+        if name not in names:
+            names.append(name)
+    return ", ".join(names)
+
+
 def fail(status: int, key: str, **kw: Any) -> HTTPException:
     """Fehler mit Code (für die App) und übersetzter Meldung."""
     return HTTPException(status, {"code": key, "message": tr(key, **kw)})
@@ -114,6 +136,13 @@ class FamilySettings(BaseModel):
     lang: Optional[str] = Field(default=None, pattern=LANG_PATTERN)
 
 
+class ReportBody(BaseModel):
+    kind: str = Field(pattern=r"^(tutor|question|path)$")
+    ref: str = Field(default="", max_length=80)
+    reason: str = Field(default="other", pattern=r"^(wrong|inappropriate|unclear|other)$")
+    excerpt: str = Field(default="", max_length=2000)
+
+
 class DeleteFamilyBody(BaseModel):
     password: str
 
@@ -173,6 +202,7 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
     limiter = RateLimiter()
     jobs: set[asyncio.Task] = set()
     store.purge_tutor_log(cfg.tutor_log_days)
+    store.purge_reports(365)
     stale = store.fail_stale_paths()
     if stale:
         log.info("%d unterbrochene Lernpfade als fehlgeschlagen markiert", stale)
@@ -308,6 +338,7 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
             "tutorBackend": tutor_service.backend.name,
             "aiPaths": completer is not None,
             "pathsBackend": getattr(completer, "name", None),
+            "aiProvider": ai_provider(cfg, tutor_service.backend.name, getattr(completer, "name", None)),
             "langs": [{"id": l, "name": LANG_NAMES[l]} for l in enabled_langs()],
             "defaultLang": default_lang(),
             "lang": lang(),
@@ -947,6 +978,19 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
 
         return StreamingResponse(events(), media_type="text/event-stream",
                                  headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+    # ------------------------------------------------------------------ Meldungen
+    # KI-Antworten, KI-Aufgaben und Aufgabenfehler lassen sich direkt in der App melden
+    # (Google Play: Richtlinie zu KI-generierten Inhalten). Der Betreiber sieht sie mit `lernself reports`.
+    @app.post("/api/children/{cid}/reports")
+    def report(cid: str, body: ReportBody, fid: str = Depends(family_auth)) -> dict[str, Any]:
+        own_child(cid, fid)
+        check_rate(f"report:{cid}", 10, 600)
+        if store.reports_count_since(cid, time.time() - 86400) >= 50:
+            raise fail(429, "rate.limited")
+        rid = store.add_report(fid, cid, body.kind, body.ref, body.reason, body.excerpt.strip(), lang())
+        log.info("Meldung %s (%s, %s) zu %s", rid, body.kind, body.reason, body.ref or "-")
+        return {"ok": True, "id": rid}
 
     # ------------------------------------------------------------------ Vokabeln
     @app.get("/api/vocab/books")

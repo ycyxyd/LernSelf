@@ -3,7 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from "
 import { childLangs, setOverride } from "./i18n";
 import { onSessionChange, session } from "./lib/api";
 import { MetaProvider } from "./lib/meta";
-import { About, Imprint, Privacy } from "./pages/Legal";
+import { About, DeleteAccount, Imprint, Privacy } from "./pages/Legal";
 import { DiagnoseRun, DiagnoseStart } from "./pages/Diagnose";
 import { ChildHome } from "./pages/ChildHome";
 import { Parent, ParentChild, ParentNewPath } from "./pages/Parent";
@@ -68,6 +68,7 @@ export function App() {
           <Route path="/about" element={<About />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/imprint" element={<Imprint />} />
+          <Route path="/delete-account" element={<DeleteAccount />} />
           <Route
             path="/setup-pin"
             element={

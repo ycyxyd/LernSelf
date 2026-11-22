@@ -32,6 +32,8 @@ export interface Meta {
   tutorBackend: string;
   aiPaths: boolean;
   pathsBackend: string | null;
+  /** Name des KI-Dienstes für Datenschutz und Elternbereich, leer wenn keine KI */
+  aiProvider: string;
   langs: { id: string; name: string }[];
   defaultLang: string;
   lang: string;
@@ -399,3 +401,6 @@ export interface TutorEvent {
   flag?: string;
   backend?: string;
 }
+
+export type ReportKind = "tutor" | "question" | "path";
+export type ReportReason = "wrong" | "inappropriate" | "unclear" | "other";

@@ -32,19 +32,25 @@ class Settings:
         "LERNSELF_CORS",
         "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8080,capacitor://localhost,https://localhost,http://localhost",
     ))
-    # offline | openai | deeptutor
+    # offline | anthropic | openai | deeptutor
     tutor_backend: str = field(default_factory=lambda: os.environ.get("TUTOR_BACKEND", "offline"))
     tutor_daily_limit: int = field(default_factory=lambda: int(os.environ.get("TUTOR_DAILY_LIMIT", "60")))
     llm_base_url: str = field(default_factory=lambda: os.environ.get("LLM_BASE_URL", "https://api.openai.com/v1"))
     llm_api_key: str = field(default_factory=lambda: os.environ.get("LLM_API_KEY", ""))
     llm_model: str = field(default_factory=lambda: os.environ.get("LLM_MODEL", "gpt-4o-mini"))
+    # Claude (Anthropic Messages API). Schlüssel aus der Claude Console, nicht aus dem Claude-Abo
+    anthropic_api_key: str = field(default_factory=lambda: os.environ.get("ANTHROPIC_API_KEY", ""))
+    anthropic_base_url: str = field(default_factory=lambda: os.environ.get("ANTHROPIC_BASE_URL", "https://api.anthropic.com"))
+    anthropic_version: str = field(default_factory=lambda: os.environ.get("ANTHROPIC_VERSION", "2023-06-01"))
+    anthropic_model: str = field(default_factory=lambda: os.environ.get("ANTHROPIC_MODEL", "claude-haiku-5-5"))
+    anthropic_paths_model: str = field(default_factory=lambda: os.environ.get("ANTHROPIC_PATHS_MODEL", "claude-sonnet-5-5"))
     deeptutor_url: str = field(default_factory=lambda: os.environ.get("DEEPTUTOR_URL", "http://localhost:8001"))
     deeptutor_token: str = field(default_factory=lambda: os.environ.get("DEEPTUTOR_TOKEN", ""))
     deeptutor_username: str = field(default_factory=lambda: os.environ.get("DEEPTUTOR_USERNAME", ""))
     deeptutor_password: str = field(default_factory=lambda: os.environ.get("DEEPTUTOR_PASSWORD", ""))
     # DeepTutor（MCP）和外部工具读课程图谱用的密钥（/mcp 和 /api/curriculum/*）。留空则这些接口关闭
     curriculum_api_key: str = field(default_factory=lambda: os.environ.get("LERNSELF_CURRICULUM_KEY", ""))
-    # KI-Lernpfade: welches Backend erzeugt sie (openai | deeptutor | offline). Leer: wie TUTOR_BACKEND
+    # KI-Lernpfade: welches Backend erzeugt sie (anthropic | openai | deeptutor | offline). Leer: wie TUTOR_BACKEND
     paths_backend: str = field(default_factory=lambda: os.environ.get("PATHS_BACKEND", ""))
     paths_per_day: int = field(default_factory=lambda: int(os.environ.get("PATHS_PER_DAY", "5")))
     paths_max: int = field(default_factory=lambda: int(os.environ.get("PATHS_MAX", "30")))

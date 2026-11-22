@@ -7,6 +7,7 @@ Ablauf
      Wissenspunkte mit weniger als 3 brauchbaren Aufgaben fallen weg, ihre Kanten werden überbrückt.
 
 Backend
+  anthropic  Claude über die Messages API (ANTHROPIC_*, Modell ANTHROPIC_PATHS_MODEL)
   openai     jede OpenAI-kompatible Chat-Completions-Schnittstelle (LLM_*)
   deeptutor  eine Runde über DeepTutors WebSocket (Protokoll 2.0). DeepTutors eigene Mastery-Path-Erzeugung
              (/topics/draft) wird nicht benutzt: sie schreibt in der global eingestellten Sprache von DeepTutor
@@ -93,6 +94,21 @@ class OpenAICompleter:
             raise GenerationError("paths.failed", "unexpected model response") from e
 
 
+class AnthropicCompleter:
+    name = "anthropic"
+
+    def __init__(self, client) -> None:   # client: AnthropicClient
+        self.client = client
+
+    async def complete(self, system: str, user: str, lang: str) -> str:
+        from .anthropic_api import AnthropicError
+
+        try:
+            return await self.client.create(system, [{"role": "user", "content": user}], max_tokens=8000)
+        except AnthropicError as e:
+            raise GenerationError("paths.failed", str(e)) from e
+
+
 class DeepTutorCompleter:
     name = "deeptutor"
 
@@ -115,6 +131,11 @@ class DeepTutorCompleter:
 
 def build_completer(cfg) -> Optional[Completer]:
     kind = (cfg.paths_backend or cfg.tutor_backend or "").lower()
+    if kind == "anthropic" and cfg.anthropic_api_key:
+        from .anthropic_api import AnthropicClient
+
+        return AnthropicCompleter(AnthropicClient(cfg.anthropic_api_key, cfg.anthropic_paths_model,
+                                                  cfg.anthropic_base_url, cfg.anthropic_version, timeout=240.0))
     if kind == "openai" and cfg.llm_base_url:
         return OpenAICompleter(cfg.llm_base_url, cfg.llm_api_key, cfg.llm_model)
     if kind == "deeptutor":

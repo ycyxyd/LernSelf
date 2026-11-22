@@ -2,6 +2,7 @@ import { Lightbulb, Send, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { t, useLang } from "../i18n";
 import { streamTutor, type TutorAsk } from "../lib/api";
+import { ReportButton } from "./ReportButton";
 
 interface Msg {
   role: "tutor" | "child";
@@ -109,16 +110,20 @@ export function TutorPanel({ cid, topicId, topicName, start, questionId, onClose
           {msgs.length === 0 && (
             <div className="bubble tutor">{t("tutor.welcome", { topic: topicName })}</div>
           )}
-          {msgs.map((m, i) => (
-            <div
-              key={i}
-              className={`bubble ${m.role} ${m.kind === "blocked" ? "blocked" : ""} ${
-                busy && i === msgs.length - 1 && m.role === "tutor" ? "typing" : ""
-              }`}
-            >
-              {m.text}
-            </div>
-          ))}
+          {msgs.map((m, i) => {
+            const typing = busy && i === msgs.length - 1 && m.role === "tutor";
+            return (
+              <div key={i} className={`bubble-wrap ${m.role}`}>
+                <div className={`bubble ${m.role} ${m.kind === "blocked" ? "blocked" : ""} ${typing ? "typing" : ""}`}>
+                  {m.text}
+                </div>
+                {m.role === "tutor" && !m.kind && !typing && m.text && (
+                  <ReportButton cid={cid} kind="tutor" refId={topicId}
+                    excerpt={`${msgs[i - 1]?.role === "child" ? `[child] ${msgs[i - 1].text}\n` : ""}[tutor] ${m.text}`} />
+                )}
+              </div>
+            );
+          })}
           {err && <div className="notice bad">{err}</div>}
         </div>
         <div className="quick">

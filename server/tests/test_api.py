@@ -194,3 +194,30 @@ def test_reveal_only_for_self_check_questions(client):
     if self_q:
         r = client.get(f"/api/children/{cid}/questions/{self_q.id}/reveal", headers=fam)
         assert r.status_code == 200 and r.json()["answer"] == self_q.answer
+
+
+
+def test_report_ai_content(client):
+    fam, parent, cid = family(client)
+    r = client.post(f"/api/children/{cid}/reports", headers=fam,
+                    json={"kind": "tutor", "ref": "topic-1", "reason": "inappropriate", "excerpt": "Antwort"})
+    assert r.status_code == 200 and r.json()["ok"]
+    store = client.app.state.store
+    rows = store.reports()
+    assert len(rows) == 1 and rows[0]["kind"] == "tutor" and rows[0]["excerpt"] == "Antwort"
+    assert client.post(f"/api/children/{cid}/reports", headers=fam, json={"kind": "spam"}).status_code == 422
+    other, _, _ = family(client, "other@example.de")
+    assert client.post(f"/api/children/{cid}/reports", headers=other, json={"kind": "tutor"}).status_code in (403, 404)
+    store.set_report_status(rows[0]["id"], "done")
+    assert store.reports() == []
+    client.request("DELETE", "/api/family", json={"password": "geheim-123"}, headers=parent)
+    assert store.reports("done") == []
+
+
+def test_meta_names_ai_provider(tmp_path):
+    cfg = make_settings(tmp_path, commercial=True)
+    cfg.anthropic_api_key = "sk-test"
+    cfg.tutor_backend = "anthropic"
+    with TestClient(create_app(cfg)) as c:
+        meta = c.get("/api/meta").json()
+    assert meta["tutorBackend"] == "anthropic" and meta["aiProvider"].startswith("Anthropic")

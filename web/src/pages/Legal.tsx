@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { Footer, Loading, TopBar } from "../components/ui";
 import { rich, t, useLang, type Key, type Lang } from "../i18n";
 import { session } from "../lib/api";
@@ -123,6 +124,8 @@ export function About() {
         <p className="xsmall muted">{t("about.dtNote")}</p>
         <h2>{t("about.tutorTitle")}</h2>
         <p>{t("about.tutorText")}</p>
+        <h2>{t("about.aiSafetyTitle")}</h2>
+        <p>{t("about.aiSafetyText")}</p>
       </main>
       <Footer />
     </>
@@ -147,9 +150,10 @@ function privacyText(lang: Lang, days: number, ai: string): PrivacyText {
           "Technical data: to protect against attacks, the server briefly keeps the IP address of sign-in attempts in memory. It is not written to the database.",
         ] },
         { h: "3. Purposes and legal bases", p: "The data is used only to provide the learning service, to create reports for parents and to keep the service secure (Art. 6(1)(b) GDPR). For children under 16, the parents give consent (Art. 6(1)(a), Art. 8 GDPR). There is no advertising, no profiling, no sale of data and no third-party analytics." },
-        { h: "4. AI tutor and AI learning paths", p: `If parents allow AI, the child's question, the current topic and the exercise are sent to the AI service set up by the operator (currently: ${ai}). For learning paths, the grade, subject, federal state, school type and the topic entered are sent as well. Phone numbers, email addresses and postal addresses are filtered out first. The nickname, the account and the learning data are not sent. Parents can switch AI off at any time in the parent area. After that, nothing more is sent to the AI service.` },
-        { h: "5. Storage period", p: `The data is kept until parents delete the child's profile or the parent account. AI conversations are deleted automatically after ${days} days.` },
-        { h: "6. Your rights", p: "In the parent area you can export all data at any time (Art. 15, 20 GDPR), correct the profile (Art. 16), delete a profile or the whole account (Art. 17) and withdraw your consent (Art. 7(3)). You also have the right to complain to a data protection supervisory authority (Art. 77)." },
+        { h: "4. AI tutor and AI learning paths", p: `If parents allow AI, the child's question, the current topic and the exercise are sent to the AI service set up by the operator (currently: ${ai}). For learning paths, the grade, subject, federal state, school type and the topic entered are sent as well. Phone numbers, email addresses and postal addresses are filtered out first. The nickname, the account and the learning data are not sent. Parents can switch AI off at any time in the parent area. After that, nothing more is sent to the AI service. If the AI service processes data outside the EU, the transfer is based on the safeguards named by the operator (for example EU standard contractual clauses).` },
+        { h: "5. Reports", p: "If something is reported in the app (an AI answer or a mistake in an exercise), we store the reported text, the reason and the time so the operator can check it. Reports are deleted together with the account, and after 12 months at the latest." },
+        { h: "6. Storage period", p: `The data is kept until parents delete the child's profile or the parent account. AI conversations are deleted automatically after ${days} days.` },
+        { h: "7. Your rights", p: "In the parent area you can export all data at any time (Art. 15, 20 GDPR), correct the profile (Art. 16), delete a profile or the whole account (Art. 17) and withdraw your consent (Art. 7(3)). You also have the right to complain to a data protection supervisory authority (Art. 77)." },
       ],
     };
   if (lang === "zh")
@@ -166,9 +170,10 @@ function privacyText(lang: Lang, days: number, ai: string): PrivacyText {
           "技术数据：为了防范攻击，服务器会在内存中短时间记录登录尝试的 IP 地址，不会写入数据库。",
         ] },
         { h: "3. 目的和法律依据", p: "这些数据只用于提供学习服务、为家长生成报告和保障安全（DSGVO 第 6 条第 1 款 b 项）。孩子未满 16 岁时，由家长表示同意（DSGVO 第 6 条第 1 款 a 项、第 8 条）。没有广告，不做用户画像，不出售数据，也不使用第三方分析服务。" },
-        { h: "4. AI 助教和 AI 学习路径", p: `家长允许使用 AI 后，孩子的提问、当前知识点和题目会发送给运营方设置的 AI 服务（目前：${ai}）。生成学习路径时，还会发送年级、科目、联邦州、学校类型和输入的主题。电话号码、邮箱地址和住址会事先过滤掉。昵称、账号和学习数据不会发送。家长可以随时在家长中心关闭 AI，关闭后不再向 AI 服务发送任何内容。` },
-        { h: "5. 保存期限", p: `数据会一直保存，直到家长删除孩子档案或家长账号。AI 对话在 ${days} 天后自动删除。` },
-        { h: "6. 您的权利", p: "在家长中心，您可以随时导出全部数据（DSGVO 第 15、20 条），更正档案（第 16 条），删除某个档案或整个账号（第 17 条），以及撤回同意（第 7 条第 3 款）。您还有权向数据保护监管机构投诉（第 77 条）。" },
+        { h: "4. AI 助教和 AI 学习路径", p: `家长允许使用 AI 后，孩子的提问、当前知识点和题目会发送给运营方设置的 AI 服务（目前：${ai}）。生成学习路径时，还会发送年级、科目、联邦州、学校类型和输入的主题。电话号码、邮箱地址和住址会事先过滤掉。昵称、账号和学习数据不会发送。家长可以随时在家长中心关闭 AI，关闭后不再向 AI 服务发送任何内容。如果 AI 服务在欧盟以外处理数据，传输依据运营方说明的保障措施（例如欧盟标准合同条款）。` },
+        { h: "5. 反馈记录", p: "如果在 App 里反馈了内容（AI 的回答或题目里的错误），我们会保存被反馈的文字、原因和时间，供运营方检查。反馈记录随账号一起删除，最迟 12 个月后删除。" },
+        { h: "6. 保存期限", p: `数据会一直保存，直到家长删除孩子档案或家长账号。AI 对话在 ${days} 天后自动删除。` },
+        { h: "7. 您的权利", p: "在家长中心，您可以随时导出全部数据（DSGVO 第 15、20 条），更正档案（第 16 条），删除某个档案或整个账号（第 17 条），以及撤回同意（第 7 条第 3 款）。您还有权向数据保护监管机构投诉（第 77 条）。" },
       ],
     };
   return {
@@ -184,9 +189,10 @@ function privacyText(lang: Lang, days: number, ai: string): PrivacyText {
         "Technische Daten: Zum Schutz vor Angriffen merkt sich der Server die IP-Adresse von Anmeldeversuchen kurzzeitig im Arbeitsspeicher. Sie wird nicht in die Datenbank geschrieben.",
       ] },
       { h: "3. Zwecke und Rechtsgrundlagen", p: "Die Daten dienen nur dazu, das Lernangebot bereitzustellen, Berichte für Eltern zu erstellen und die Sicherheit zu gewährleisten (Art. 6 Abs. 1 lit. b DSGVO). Für Kinder unter 16 Jahren willigen die Eltern ein (Art. 6 Abs. 1 lit. a, Art. 8 DSGVO). Es gibt keine Werbung, kein Profiling, keinen Verkauf von Daten und keine Analysedienste Dritter." },
-      { h: "4. KI-Tutor und KI-Lernpfade", p: `Wenn Eltern die KI erlauben, gehen die Frage des Kindes, das aktuelle Thema und die Aufgabe sowie bei Lernpfaden Klasse, Fach, Bundesland, Schulform und das eingegebene Thema an den vom Betreiber eingerichteten KI-Dienst (derzeit: ${ai}). Telefonnummern, E-Mail-Adressen und Adressen werden vorher herausgefiltert. Spitzname, Konto und Lerndaten werden nicht übermittelt. Eltern können die KI im Elternbereich jederzeit ausschalten. Danach wird nichts mehr an den KI-Dienst gesendet.` },
-      { h: "5. Speicherdauer", p: `Die Daten bleiben gespeichert, bis Eltern das Profil des Kindes oder das Elternkonto löschen. KI-Gespräche werden nach ${days} Tagen automatisch gelöscht.` },
-      { h: "6. Ihre Rechte", p: "Im Elternbereich können Sie jederzeit alle Daten exportieren (Art. 15, 20 DSGVO), das Profil berichtigen (Art. 16), ein Profil oder das ganze Konto löschen (Art. 17) und Ihre Einwilligung widerrufen (Art. 7 Abs. 3). Sie haben außerdem das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77)." },
+      { h: "4. KI-Tutor und KI-Lernpfade", p: `Wenn Eltern die KI erlauben, gehen die Frage des Kindes, das aktuelle Thema und die Aufgabe sowie bei Lernpfaden Klasse, Fach, Bundesland, Schulform und das eingegebene Thema an den vom Betreiber eingerichteten KI-Dienst (derzeit: ${ai}). Telefonnummern, E-Mail-Adressen und Adressen werden vorher herausgefiltert. Spitzname, Konto und Lerndaten werden nicht übermittelt. Eltern können die KI im Elternbereich jederzeit ausschalten. Danach wird nichts mehr an den KI-Dienst gesendet. Verarbeitet der KI-Dienst Daten außerhalb der EU, erfolgt die Übermittlung auf Grundlage der vom Betreiber genannten Garantien (zum Beispiel EU-Standardvertragsklauseln).` },
+      { h: "5. Meldungen", p: "Wird in der App etwas gemeldet (eine KI-Antwort oder ein Fehler in einer Aufgabe), speichern wir den gemeldeten Text, den Grund und den Zeitpunkt, damit der Betreiber ihn prüfen kann. Meldungen werden mit dem Konto gelöscht, spätestens nach 12 Monaten." },
+      { h: "6. Speicherdauer", p: `Die Daten bleiben gespeichert, bis Eltern das Profil des Kindes oder das Elternkonto löschen. KI-Gespräche werden nach ${days} Tagen automatisch gelöscht.` },
+      { h: "7. Ihre Rechte", p: "Im Elternbereich können Sie jederzeit alle Daten exportieren (Art. 15, 20 DSGVO), das Profil berichtigen (Art. 16), ein Profil oder das ganze Konto löschen (Art. 17) und Ihre Einwilligung widerrufen (Art. 7 Abs. 3). Sie haben außerdem das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77)." },
     ],
   };
 }
@@ -195,7 +201,7 @@ export function Privacy() {
   const { meta } = useMeta();
   const lang = useLang();
   const op = meta?.operator;
-  const ai = [meta?.tutorBackend, meta?.pathsBackend].filter((x, i, a) => x && a.indexOf(x) === i).join(", ") || "offline";
+  const ai = meta?.aiProvider || "-";
   const text = privacyText(lang, meta?.tutorLogDays ?? 90, ai);
   return (
     <>
@@ -227,6 +233,9 @@ export function Privacy() {
             )}
           </section>
         ))}
+        <p>
+          <Link to="/delete-account">{t("delete.title")}</Link>
+        </p>
       </main>
       <Footer />
     </>
@@ -255,6 +264,33 @@ export function Imprint() {
           <b>Kontakt</b>
           <br />
           E-Mail: {op?.email || "-"}
+        </p>
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+/** Öffentliche Seite zur Kontolöschung (Google Play verlangt dafür eine Web-Adresse). */
+export function DeleteAccount() {
+  const { meta } = useMeta();
+  useLang();
+  const email = meta?.operator?.email || "-";
+  return (
+    <>
+      <TopBar title={t("delete.title")} back />
+      <main className="page prose">
+        <h1>{t("delete.title")}</h1>
+        <p>{t("delete.intro")}</p>
+        <ol>
+          <li>{t("delete.step1")}</li>
+          <li>{t("delete.step2")}</li>
+          <li>{t("delete.step3")}</li>
+        </ol>
+        <p>{t("delete.what")}</p>
+        <p>{t("delete.noAccess", { email })}</p>
+        <p>
+          <Link className="btn" to="/login">{t("delete.login")}</Link>
         </p>
       </main>
       <Footer />

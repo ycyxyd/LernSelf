@@ -1966,3 +1966,24 @@ textarea.input {
 .card.dashed { border-style: dashed; background: transparent; }
 textarea.input { min-height: 88px; padding-block: 12px; resize: vertical; line-height: 1.5; font: inherit; }
 .rows .r .btn.small { flex: none; }
+
+/* Inhalte melden */
+.bubble-wrap { display: flex; flex-direction: column; gap: 2px; width: 100%; }
+.bubble-wrap.child { align-items: flex-end; }
+.bubble-wrap.tutor { align-items: flex-start; }
+.report-link {
+  display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;
+  background: none; border: 0; padding: 4px 2px; font: inherit; font-size: 12px;
+  color: var(--text-4); cursor: pointer;
+}
+.report-link:hover { color: var(--text); text-decoration: underline; }
+.report-link .bad { color: var(--bad); }
+.report-note { font-size: 12px; color: var(--text-4); padding: 4px 2px; }
+.report-box { display: flex; flex-direction: column; gap: 6px; padding: 6px 0; }
+.report-reasons { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip-btn {
+  font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: inherit; cursor: pointer;
+}
+.chip-btn.ghost { border-color: transparent; background: none; }
+.chip-btn:disabled { opacity: .5; }

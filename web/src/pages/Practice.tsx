@@ -2,6 +2,7 @@ import { Check, Clock, Lightbulb, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { QuestionView, type SubmitPayload } from "../components/QuestionView";
+import { ReportButton } from "../components/ReportButton";
 import { TutorPanel } from "../components/TutorPanel";
 import { ErrorBox, Loading, Mastery, TopBar, useLoad } from "../components/ui";
 import { t } from "../i18n";
@@ -144,6 +145,8 @@ export function Practice() {
                     </span>
                   </div>
                 </section>
+                <ReportButton key={`r${seq}`} cid={cid} kind="question" refId={q.id} excerpt={q.prompt}
+                  label={t("report.question")} />
                 {res.suggest && (
                   <div className="notice">
                     <div>

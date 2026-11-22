@@ -12,6 +12,8 @@ import type {
   PathDetail,
   Question,
   Report,
+  ReportKind,
+  ReportReason,
   Reveal,
   Subject,
   SubjectMap,
@@ -209,6 +211,8 @@ export const api = {
   parentSession: (pin: string) => post<{ token: string; ttl: number }>("/api/family/parent-session", { pin }),
   familySettings: (s: { aiTutor?: boolean; childPaths?: boolean; lang?: string }) =>
     patch<Family["settings"]>("/api/family/settings", s, "parent"),
+  flag: (cid: string, r: { kind: ReportKind; ref?: string; reason: ReportReason; excerpt?: string }) =>
+    post<{ ok: boolean }>(`/api/children/${cid}/reports`, r),
   deleteFamily: (password: string) => del<{ deleted: boolean }>("/api/family", { password }, "parent"),
   addChild: (c: { nickname: string; avatar: number; grade: number; subjects?: string[]; lang?: string; state?: string; school?: string }) =>
     post<Child>("/api/family/children", c, "parent"),

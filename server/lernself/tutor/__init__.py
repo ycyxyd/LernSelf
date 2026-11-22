@@ -6,6 +6,8 @@ from typing import AsyncIterator
 
 from ..config import Settings
 from ..i18n import tr
+from ..anthropic_api import AnthropicClient
+from .anthropic import AnthropicTutor
 from .base import TutorBackend, TutorError, TutorRequest
 from .deeptutor import DeepTutorTutor
 from .offline import OfflineTutor
@@ -20,6 +22,9 @@ __all__ = ["TutorService", "TutorRequest", "TutorError"]
 
 def build_backend(cfg: Settings) -> TutorBackend:
     kind = cfg.tutor_backend.lower()
+    if kind == "anthropic" and cfg.anthropic_api_key:
+        return AnthropicTutor(AnthropicClient(cfg.anthropic_api_key, cfg.anthropic_model, cfg.anthropic_base_url,
+                                              cfg.anthropic_version))
     if kind == "openai":
         return OpenAICompatTutor(cfg.llm_base_url, cfg.llm_api_key, cfg.llm_model)
     if kind == "deeptutor":

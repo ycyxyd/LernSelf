@@ -125,6 +125,19 @@ CREATE TABLE IF NOT EXISTS paths (
     updated_at REAL NOT NULL
 );
 CREATE INDEX IF NOT EXISTS paths_child ON paths(child_id, created_at);
+CREATE TABLE IF NOT EXISTS reports (
+    id TEXT PRIMARY KEY,
+    family_id TEXT NOT NULL REFERENCES families(id) ON DELETE CASCADE,
+    child_id TEXT REFERENCES children(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL,
+    ref TEXT NOT NULL DEFAULT '',
+    reason TEXT NOT NULL DEFAULT '',
+    excerpt TEXT NOT NULL DEFAULT '',
+    lang TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL DEFAULT 'open',
+    created_at REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS reports_created ON reports(created_at);
 """
 
 
@@ -408,6 +421,27 @@ class Store:
         self._exec("DELETE FROM paths WHERE id=?", (pid,))
 
     # ------------------------------------------------------------------ 导出
+    # ------------------------------------------------------------ Meldungen (KI-Inhalte, Aufgabenfehler)
+    def add_report(self, fid: str, cid: str, kind: str, ref: str, reason: str, excerpt: str, lang: str) -> str:
+        rid = uuid.uuid4().hex[:16]
+        self._exec("INSERT INTO reports (id, family_id, child_id, kind, ref, reason, excerpt, lang, created_at) "
+                   "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", (rid, fid, cid, kind, ref, reason, excerpt, lang, _now()))
+        return rid
+
+    def reports_count_since(self, cid: str, since: float) -> int:
+        r = self._one("SELECT COUNT(*) AS n FROM reports WHERE child_id = ? AND created_at >= ?", (cid, since))
+        return int(r["n"]) if r else 0
+
+    def reports(self, status: str = "open", limit: int = 200) -> list[dict[str, Any]]:
+        rows = self._all("SELECT * FROM reports WHERE status = ? ORDER BY created_at DESC LIMIT ?", (status, limit))
+        return [dict(r) for r in rows]
+
+    def purge_reports(self, days: int = 365) -> int:
+        return self._exec("DELETE FROM reports WHERE created_at < ?", (_now() - days * 86400,)).rowcount
+
+    def set_report_status(self, rid: str, status: str) -> None:
+        self._exec("UPDATE reports SET status = ? WHERE id = ?", (status, rid))
+
     def export_child(self, cid: str) -> dict[str, Any]:
         return {
             "child": self.child(cid),

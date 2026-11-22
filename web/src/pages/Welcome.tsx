@@ -7,6 +7,8 @@ import { api, apiBase, session } from "../lib/api";
 import { useMeta } from "../lib/meta";
 import { isNative } from "../lib/native";
 
+const BUILT_IN_SERVER = !!(import.meta.env.VITE_API_BASE as string | undefined);
+
 const FEATURES = [
   { icon: Search, title: "feat.diag.title", text: "feat.diag.text" },
   { icon: RouteIcon, title: "feat.paths.title", text: "feat.paths.text" },
@@ -69,7 +71,8 @@ export function Welcome() {
         ) : null}
         <p className="xsmall muted center">
           {meta && !meta.commercialMode && `${t("welcome.nonCommercial")} · `}
-          <Link to="/server">{t("welcome.serverSettings")}</Link>
+          {/* Store-Builds haben eine feste Serveradresse (VITE_API_BASE); dann keine Servereinstellungen zeigen */}
+          {!BUILT_IN_SERVER && <Link to="/server">{t("welcome.serverSettings")}</Link>}
         </p>
       </main>
       <Footer />
