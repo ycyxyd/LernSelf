@@ -981,7 +981,7 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
 
     # ------------------------------------------------------------------ Meldungen
     # KI-Antworten, KI-Aufgaben und Aufgabenfehler lassen sich direkt in der App melden
-    # (Google Play: Richtlinie zu KI-generierten Inhalten). Der Betreiber sieht sie mit `lernself reports`.
+    # (Google Play: Richtlinie zu KI-generierten Inhalten). Der Betreiber sieht sie mit `python -m lernself reports`.
     @app.post("/api/children/{cid}/reports")
     def report(cid: str, body: ReportBody, fid: str = Depends(family_auth)) -> dict[str, Any]:
         own_child(cid, fid)

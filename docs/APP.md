@@ -20,18 +20,14 @@ npm run ios         # 同上，打开 Xcode（需要 macOS）
 npm run apk:debug   # 不开 Android Studio，直接出 debug APK（需要 Android SDK）
 ```
 
-## 上架前要改的
+## 上架
 
-- **包名。** 默认 `com.lernself.app`。换成你自己的反向域名（例如 `de.deinefirma.lernself`）：Android 设置环境变量 `LERNSELF_APP_ID` 或改 `mobile/android/app/build.gradle`；iOS 在 Xcode 的 Signing & Capabilities 里改 Bundle Identifier。上架后不能再改。
-- **Android 签名。** 生成密钥库（`keytool -genkey -v -keystore release.jks -alias lernself -keyalg RSA -keysize 2048 -validity 10000`），妥善备份。GitHub 打包时把它 base64 后存成 `ANDROID_KEYSTORE_BASE64`，再加 `ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_ALIAS`、`ANDROID_KEY_PASSWORD` 三个 Secret，工作流会额外产出给 Google Play 用的 `.aab`。
-- **iOS 签名。** 需要付费的 Apple 开发者账号，在 Xcode 里选团队、Archive、上传到 App Store Connect。
+完整步骤见 [RELEASE.md](RELEASE.md)，商店文字、截图和问卷答案见 [STORE.md](STORE.md)。要点：
+
+- **包名。** 默认 `com.lernself.app`，第一次上传后不能再改。Windows 打包脚本用 `-AppId` 换，GitHub 打包用变量 `LERNSELF_APP_ID`。
+- **Android 签名。** Windows 上运行一次 `mobile\scripts\new-upload-key.ps1` 生成上传密钥，之后用 `mobile\scripts\release-android.ps1 -ApiBase https://你的域名` 打 AAB 和 APK。
+- **iOS 签名。** GitHub Actions 的 `ios-release` 用 App Store Connect API 密钥自动签名并上传 TestFlight；有 Mac 时也可以在 Xcode 里 Archive。
 - **服务器 CORS。** 服务器的 `LERNSELF_CORS` 要包含 `https://localhost`（Android）和 `capacitor://localhost`（iOS），`.env.example` 里已经写好。
-
-## 儿童类应用的商店要求
-
-- Google Play：在 Play Console 的「目标受众和内容」里选儿童年龄段，就要遵守「家庭」政策；填写数据安全表单（LernSelf 收集：家长邮箱、孩子昵称、学习记录、AI 对话；不收集位置、通讯录、设备 ID；不和第三方共享，除了家长打开 AI 辅导时发给模型服务的提问）。
-- App Store：选「儿童」类目时，不能有第三方广告和统计，外部链接要放在家长门后面。LernSelf 没有统计和广告 SDK；App 里「关于与许可」的外部链接只有输入家长 PIN 后才能点开。
-- 两边都要提供隐私政策网址：用你网站上的 `/privacy` 页面（先请律师审核德语版本）。
 
 ## 已经做好的
 

@@ -1987,3 +1987,6 @@ textarea.input { min-height: 88px; padding-block: 12px; resize: vertical; line-h
 }
 .chip-btn.ghost { border-color: transparent; background: none; }
 .chip-btn:disabled { opacity: .5; }
+
+/* Drei Schaltflächen nebeneinander: lange Beschriftungen umbrechen statt überlaufen */
+.btn-row.wrap .btn { white-space: normal; line-height: 1.2; padding: 6px 8px; text-align: center; }

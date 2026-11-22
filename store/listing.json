@@ -1,0 +1,36 @@
+{
+  "_comment": "Store-Texte für App Store Connect und Google Play Console. Längen prüft tools/check_store_texts.py. URLs ersetzen, sobald die Domain feststeht.",
+  "urls": {
+    "privacy": "https://DEINE-DOMAIN/privacy",
+    "support": "https://DEINE-DOMAIN/about",
+    "marketing": "https://DEINE-DOMAIN/welcome",
+    "deleteAccount": "https://DEINE-DOMAIN/delete-account"
+  },
+  "de-DE": {
+    "name": "LernSelf: Mathe und Englisch",
+    "subtitle": "Lernplan für Klasse 1 bis 13",
+    "promotionalText": "Jeden Tag ein klarer Lernplan, Lernpfade zu jedem Ziel und ein KI-Tutor, der Hinweise gibt statt Lösungen. Für Kinder an deutschen Schulen, ohne Werbung.",
+    "keywords": "mathe,englisch,vokabeln,schule,grundschule,gymnasium,hausaufgaben,üben,lernplan,nachhilfe,tutor",
+    "shortDescription": "Lernplan, Lernpfade und KI-Tutor für Kinder an deutschen Schulen",
+    "description": "LernSelf hilft Kindern, selbstständig zu lernen. Die App zeigt jeden Tag, was dran ist, erklärt Fehler sofort und passt sich dem Lernstand an.\n\nTÄGLICHER LERNPLAN\nNach einem kurzen Einstufungstest weiß die App, was schon sitzt und wo Lücken sind. Der Plan für heute mischt neue Themen, Wiederholung und Vokabeln.\n\nMATHE KLASSE 1 BIS 6\nEigene Übungen zu Zahlen, Rechnen, Brüchen und mehr, mit Zahlenfeld, sofortiger Rückmeldung und Erklärung zu jeder Aufgabe.\n\nLERNPFADE ZU JEDEM ZIEL\n„Brüche addieren“, „Photosynthese“ oder „Simple Past“: Die KI erstellt einen Lernpfad mit Übungen, passend zu Klasse, Schulform und Bundesland. Jede Aufgabe wird vor dem Einsatz automatisch geprüft.\n\nKI-TUTOR MIT HINWEISEN\nDer Tutor erklärt in einfachen Worten und gibt Hinweise, statt die Lösung zu verraten. Er ist klar als KI gekennzeichnet. Antworten lassen sich mit einem Tipp melden.\n\nENGLISCH-VOKABELN\nWortschatz von der Grundschule bis Klasse 10, mit Aussprache, Rechtschreibtraining und Wiederholung genau dann, wenn ein Wort sonst vergessen würde.\n\nFÜR ELTERN\n• Elternbereich mit PIN\n• Fortschritt, Fehlerliste und Lernzeit auf einen Blick\n• Tägliches Zeitlimit\n• KI jederzeit ausschaltbar\n• Daten exportieren oder das Konto löschen\n\nDREI SPRACHEN\nDie App gibt es auf Deutsch, Englisch und Chinesisch. Jedes Kind kann seine eigene Sprache haben.\n\nDATENSCHUTZ\nKeine Werbung, kein Tracking, keine Weitergabe zu Werbezwecken. Kinder nutzen nur einen Spitznamen. Nachrichten mit Telefonnummern oder Adressen werden nicht an die KI geschickt.",
+    "whatsNew": "Erste Version."
+  },
+  "en-GB": {
+    "name": "LernSelf: Maths and English",
+    "subtitle": "Study plan for years 1 to 13",
+    "promotionalText": "A clear learning plan every day, learning paths for any goal and an AI tutor that gives hints instead of answers. For children at German schools, with no ads.",
+    "keywords": "maths,math,english,vocabulary,school,homework,practice,tutor,germany,learning plan,primary",
+    "shortDescription": "Learning plan, learning paths and an AI tutor for children at German schools",
+    "description": "LernSelf helps children learn on their own. Every day the app shows what to do next, explains mistakes straight away and adapts to what the child already knows.\n\nDAILY LEARNING PLAN\nAfter a short placement test the app knows what is secure and where the gaps are. Today's plan mixes new topics, review and vocabulary.\n\nMATHS FOR YEARS 1 TO 6\nBuilt-in exercises on numbers, arithmetic, fractions and more, with a number pad, instant feedback and an explanation for every exercise.\n\nLEARNING PATHS FOR ANY GOAL\n\"Adding fractions\", \"photosynthesis\" or \"simple past\": the AI creates a learning path with exercises that matches the school year, school type and federal state. Every exercise is checked automatically before it is used.\n\nAN AI TUTOR THAT GIVES HINTS\nThe tutor explains in simple words and gives hints instead of the answer. It is clearly labelled as an AI. Answers can be reported with one tap.\n\nENGLISH VOCABULARY\nWords from primary school to year 10, with pronunciation, spelling practice and review just before a word would be forgotten.\n\nFOR PARENTS\n• Parent area protected by a PIN\n• Progress, mistakes and learning time at a glance\n• Daily time limit\n• AI can be switched off at any time\n• Export the data or delete the account\n\nTHREE LANGUAGES\nThe app is available in German, English and Chinese. Each child can have their own language.\n\nPRIVACY\nNo ads, no tracking, no sharing for advertising. Children only use a nickname. Messages containing phone numbers or addresses are not sent to the AI.",
+    "whatsNew": "First release."
+  },
+  "zh-Hans": {
+    "name": "LernSelf：数学和英语",
+    "subtitle": "德国 1 到 13 年级学习计划",
+    "promotionalText": "每天一份清楚的学习计划，为每个目标生成学习路径，AI 助教只给提示、不直接给答案。适合在德国上学的孩子，没有广告。",
+    "keywords": "数学,英语,单词,德国,上学,作业,练习,辅导,学习计划,小学,中学",
+    "shortDescription": "为在德国上学的孩子准备的学习计划、学习路径和 AI 助教",
+    "description": "LernSelf 帮助孩子自主学习。App 每天告诉孩子该学什么，做错时马上讲解，并根据掌握情况调整。\n\n每日学习计划\n做完一次简短的摸底测评后，App 就知道哪些已经掌握、哪里有漏洞。每天的计划包括新内容、复习和单词。\n\n1 到 6 年级数学\n自带数、计算、分数等练习，有数字键盘，答完马上知道对错，每道题都有讲解。\n\n为每个目标生成学习路径\n比如“分数加法”“光合作用”或“一般过去时”：AI 会按年级、学校类型和联邦州生成带练习的学习路径。每道题使用前都会自动检查。\n\nAI 助教只给提示\n助教用简单的话讲解，引导孩子自己想出答案，并且明确标为 AI。回答可以一键反馈。\n\n英语单词\n从小学到 10 年级的词汇，有发音、拼写练习，在快忘记之前安排复习。\n\n给家长\n• 家长中心有 PIN 保护\n• 一眼看到进度、错题和学习时间\n• 每日时间限制\n• 随时可以关闭 AI\n• 可以导出数据或删除账号\n\n三种语言\nApp 支持德语、英语和中文，每个孩子可以用自己的语言。\n\n隐私\n没有广告，没有跟踪，不会为广告分享数据。孩子只用昵称。含有电话号码或地址的消息不会发给 AI。",
+    "whatsNew": "第一个版本。"
+  }
+}

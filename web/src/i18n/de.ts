@@ -371,7 +371,7 @@ export const de = {
   "card.forms": "Wortformen",
   "card.hint": "Lies das Wort zweimal und merk dir Schreibweise und Bedeutung. Dann sag, wie gut du es kanntest. Danach richtet sich die Wiederholung.",
   "card.unknown": "Kenne ich nicht",
-  "card.some": "Kommt mir bekannt vor",
+  "card.some": "Etwas bekannt",
   "card.known": "Kenne ich",
   "choice.pick": "Richtige Bedeutung wählen",
   "choice.right": "Richtig",

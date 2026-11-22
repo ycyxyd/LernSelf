@@ -336,7 +336,7 @@ function CardTask({ item, onDone }: { item: QueueItem; onDone: (r: VocabResult) 
       </section>
       <p className="small muted">{t("card.hint")}</p>
       <div className="bottom-actions">
-        <div className="btn-row" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
+        <div className="btn-row wrap" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
           {/* bei neuen Wörtern ist „kenne ich nicht“ normal und zählt nicht als falsch; gewertet wird die Prüfung danach */}
           <button className="btn lg danger" onClick={() => onDone(item.kind === "new" ? "hard" : "again")}>
             {t("card.unknown")}
