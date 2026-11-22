@@ -9,7 +9,11 @@ Beispielpaket editions/cn/packs/demo-math.
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from math_generators import extra_questions  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "content" / "packs" / "lernself-mathe"
@@ -596,11 +600,19 @@ def build() -> None:
             if qid in figures:
                 item["figure"] = figures[qid]
             questions.append(item)
+        # regelbasierte Zusatzaufgaben (tools/math_generators.py), Nummern ab 101
+        existing = {q["prompt"]["de"] for q in Q[tid]}
+        for i, q in enumerate(extra_questions(tid, existing)):
+            item = {"id": f"lsm_{tid}_q{101 + i}", "topic": f"lsm_{tid}", "level": q["level"], "type": q["type"],
+                    "prompt": q["prompt"], "answer": q["answer"], "explanation": q["explanation"]}
+            if q.get("choices"):
+                item["choices"] = q["choices"]
+            questions.append(item)
     edges = [{"from": f"lsm_{e[0]}", "to": f"lsm_{e[1]}", "strength": e[2] if len(e) > 2 else "hard"} for e in EDGES]
     pack = {
         "id": "lernself-mathe",
         "name": L("LernSelf Mathematik Klasse 1 bis 6", "LernSelf Maths Grades 1 to 6", "LernSelf 数学 1 至 6 年级"),
-        "version": "1.0.0",
+        "version": "1.1.0",
         "subjects": [{"id": "math", "name": L("Mathematik", "Maths", "数学")}],
         "license": {
             "spdx": "LicenseRef-LernSelf-Original", "url": None, "commercial": True,

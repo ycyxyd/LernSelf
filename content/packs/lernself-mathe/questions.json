@@ -82,6 +82,173 @@
   }
  },
  {
+  "id": "lsm_m01_q101",
+  "topic": "lsm_m01",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "Welche Zahl kommt nach 13?",
+   "en": "Which number comes after 13?",
+   "zh": "13 后面的一个数是几？"
+  },
+  "answer": "14",
+  "explanation": {
+   "de": "Nach 13 kommt 14.",
+   "en": "14 comes after 13.",
+   "zh": "13 后面是 14。"
+  }
+ },
+ {
+  "id": "lsm_m01_q102",
+  "topic": "lsm_m01",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "Welche Zahl kommt nach 9?",
+   "en": "Which number comes after 9?",
+   "zh": "9 后面的一个数是几？"
+  },
+  "answer": "10",
+  "explanation": {
+   "de": "Nach 9 kommt 10.",
+   "en": "10 comes after 9.",
+   "zh": "9 后面是 10。"
+  }
+ },
+ {
+  "id": "lsm_m01_q103",
+  "topic": "lsm_m01",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "Welche Zahl kommt vor 16?",
+   "en": "Which number comes before 16?",
+   "zh": "16 前面的一个数是几？"
+  },
+  "answer": "15",
+  "explanation": {
+   "de": "Vor 16 kommt 15.",
+   "en": "15 comes before 16.",
+   "zh": "16 前面是 15。"
+  }
+ },
+ {
+  "id": "lsm_m01_q104",
+  "topic": "lsm_m01",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "Welche Zahl kommt vor 5?",
+   "en": "Which number comes before 5?",
+   "zh": "5 前面的一个数是几？"
+  },
+  "answer": "4",
+  "explanation": {
+   "de": "Vor 5 kommt 4.",
+   "en": "4 comes before 5.",
+   "zh": "5 前面是 4。"
+  }
+ },
+ {
+  "id": "lsm_m01_q105",
+  "topic": "lsm_m01",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "1 Zehner und 3 Einer. Welche Zahl ist das?",
+   "en": "1 ten and 3 ones. Which number is that?",
+   "zh": "1 个十和 3 个一合起来是几？"
+  },
+  "answer": "13",
+  "explanation": {
+   "de": "1 Zehner ist 10, dazu 3 Einer: 13.",
+   "en": "1 ten is 10, plus 3 ones makes 13.",
+   "zh": "1 个十是 10，再加 3 个一是 13。"
+  }
+ },
+ {
+  "id": "lsm_m01_q106",
+  "topic": "lsm_m01",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "1 Zehner und 1 Einer. Welche Zahl ist das?",
+   "en": "1 ten and 1 ones. Which number is that?",
+   "zh": "1 个十和 1 个一合起来是几？"
+  },
+  "answer": "11",
+  "explanation": {
+   "de": "1 Zehner ist 10, dazu 1 Einer: 11.",
+   "en": "1 ten is 10, plus 1 ones makes 11.",
+   "zh": "1 个十是 10，再加 1 个一是 11。"
+  }
+ },
+ {
+  "id": "lsm_m01_q107",
+  "topic": "lsm_m01",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Welche Zahl liegt genau zwischen 6 und 8?",
+   "en": "Which number is exactly between 6 and 8?",
+   "zh": "哪个数正好在 6 和 8 中间？"
+  },
+  "answer": "7",
+  "explanation": {
+   "de": "6, 7, 8: in der Mitte steht 7.",
+   "en": "6, 7, 8: 7 is in the middle.",
+   "zh": "6、7、8，中间的是 7。"
+  }
+ },
+ {
+  "id": "lsm_m01_q108",
+  "topic": "lsm_m01",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Welche Zahl liegt genau zwischen 17 und 19?",
+   "en": "Which number is exactly between 17 and 19?",
+   "zh": "哪个数正好在 17 和 19 中间？"
+  },
+  "answer": "18",
+  "explanation": {
+   "de": "17, 18, 19: in der Mitte steht 18.",
+   "en": "17, 18, 19: 18 is in the middle.",
+   "zh": "17、18、19，中间的是 18。"
+  }
+ },
+ {
+  "id": "lsm_m01_q109",
+  "topic": "lsm_m01",
+  "level": 1,
+  "type": "choice",
+  "prompt": {
+   "de": "Welche Zahl ist am kleinsten?",
+   "en": "Which number is the smallest?",
+   "zh": "下面哪个数最小？"
+  },
+  "answer": "A",
+  "explanation": {
+   "de": "1 ist kleiner als die anderen Zahlen.",
+   "en": "1 is smaller than the other numbers.",
+   "zh": "1 比另外两个数都小。"
+  },
+  "choices": [
+   {
+    "key": "A",
+    "text": "1"
+   },
+   {
+    "key": "B",
+    "text": "7"
+   },
+   {
+    "key": "C",
+    "text": "18"
+   }
+  ]
+ },
+ {
   "id": "lsm_m02_q1",
   "topic": "lsm_m02",
   "level": 1,
@@ -162,6 +329,159 @@
     "text": "2 + 5"
    }
   ]
+ },
+ {
+  "id": "lsm_m02_q101",
+  "topic": "lsm_m02",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "1 + 3 = ?",
+   "en": "1 + 3 = ?",
+   "zh": "1 + 3 = ?"
+  },
+  "answer": "4",
+  "explanation": {
+   "de": "1 und 3 zusammen sind 4.",
+   "en": "1 and 3 together make 4.",
+   "zh": "1 和 3 合起来是 4。"
+  }
+ },
+ {
+  "id": "lsm_m02_q102",
+  "topic": "lsm_m02",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "4 + 2 = ?",
+   "en": "4 + 2 = ?",
+   "zh": "4 + 2 = ?"
+  },
+  "answer": "6",
+  "explanation": {
+   "de": "4 und 2 zusammen sind 6.",
+   "en": "4 and 2 together make 6.",
+   "zh": "4 和 2 合起来是 6。"
+  }
+ },
+ {
+  "id": "lsm_m02_q103",
+  "topic": "lsm_m02",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "2 + 3 = ?",
+   "en": "2 + 3 = ?",
+   "zh": "2 + 3 = ?"
+  },
+  "answer": "5",
+  "explanation": {
+   "de": "2 und 3 zusammen sind 5.",
+   "en": "2 and 3 together make 5.",
+   "zh": "2 和 3 合起来是 5。"
+  }
+ },
+ {
+  "id": "lsm_m02_q104",
+  "topic": "lsm_m02",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "5 + 4 = ?",
+   "en": "5 + 4 = ?",
+   "zh": "5 + 4 = ?"
+  },
+  "answer": "9",
+  "explanation": {
+   "de": "5 und 4 zusammen sind 9.",
+   "en": "5 and 4 together make 9.",
+   "zh": "5 和 4 合起来是 9。"
+  }
+ },
+ {
+  "id": "lsm_m02_q105",
+  "topic": "lsm_m02",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "2 + 8 = ?",
+   "en": "2 + 8 = ?",
+   "zh": "2 + 8 = ?"
+  },
+  "answer": "10",
+  "explanation": {
+   "de": "2 und 8 zusammen sind 10.",
+   "en": "2 and 8 together make 10.",
+   "zh": "2 和 8 合起来是 10。"
+  }
+ },
+ {
+  "id": "lsm_m02_q106",
+  "topic": "lsm_m02",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "7 + □ = 10. Welche Zahl gehört in das Kästchen?",
+   "en": "7 + □ = 10. Which number goes in the box?",
+   "zh": "7 + □ = 10，□ 里应该填几？"
+  },
+  "answer": "3",
+  "explanation": {
+   "de": "Von 7 bis 10 fehlen 3: 7 + 3 = 10.",
+   "en": "From 7 to 10 you need 3 more: 7 + 3 = 10.",
+   "zh": "从 7 到 10 还差 3：7 + 3 = 10。"
+  }
+ },
+ {
+  "id": "lsm_m02_q107",
+  "topic": "lsm_m02",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "7 + □ = 9. Welche Zahl gehört in das Kästchen?",
+   "en": "7 + □ = 9. Which number goes in the box?",
+   "zh": "7 + □ = 9，□ 里应该填几？"
+  },
+  "answer": "2",
+  "explanation": {
+   "de": "Von 7 bis 9 fehlen 2: 7 + 2 = 9.",
+   "en": "From 7 to 9 you need 2 more: 7 + 2 = 9.",
+   "zh": "从 7 到 9 还差 2：7 + 2 = 9。"
+  }
+ },
+ {
+  "id": "lsm_m02_q108",
+  "topic": "lsm_m02",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Lena hat 2 Murmeln und bekommt 3 dazu. Wie viele Murmeln sind es jetzt?",
+   "en": "Lena has 2 marbles and gets 3 more. How many marbles are there now?",
+   "zh": "莉娜有 2 颗弹珠，又得到 3 颗。现在一共有几颗？"
+  },
+  "answer": "5",
+  "explanation": {
+   "de": "Zusammen heißt plus: 2 + 3 = 5.",
+   "en": "Altogether means adding: 2 + 3 = 5.",
+   "zh": "求一共有多少用加法：2 + 3 = 5。"
+  }
+ },
+ {
+  "id": "lsm_m02_q109",
+  "topic": "lsm_m02",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Auf dem Dach sitzen 5 Vögel. 1 Vögel kommen dazu. Wie viele sind es jetzt?",
+   "en": "There are 5 birds on the roof. 1 more birds arrive. How many are there now?",
+   "zh": "房顶上有 5 只鸟，又飞来 1 只。现在一共有几只？"
+  },
+  "answer": "6",
+  "explanation": {
+   "de": "Zusammen heißt plus: 5 + 1 = 6.",
+   "en": "Altogether means adding: 5 + 1 = 6.",
+   "zh": "求一共有多少用加法：5 + 1 = 6。"
+  }
  },
  {
   "id": "lsm_m03_q1",
@@ -246,6 +566,142 @@
   ]
  },
  {
+  "id": "lsm_m03_q101",
+  "topic": "lsm_m03",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "10 - 6 = ?",
+   "en": "10 - 6 = ?",
+   "zh": "10 - 6 = ?"
+  },
+  "answer": "4",
+  "explanation": {
+   "de": "Von 10 nimmst du 6 weg, es bleiben 4.",
+   "en": "Take 6 away from 10 and 4 are left.",
+   "zh": "10 去掉 6 还剩 4。"
+  }
+ },
+ {
+  "id": "lsm_m03_q102",
+  "topic": "lsm_m03",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "10 - 5 = ?",
+   "en": "10 - 5 = ?",
+   "zh": "10 - 5 = ?"
+  },
+  "answer": "5",
+  "explanation": {
+   "de": "Von 10 nimmst du 5 weg, es bleiben 5.",
+   "en": "Take 5 away from 10 and 5 are left.",
+   "zh": "10 去掉 5 还剩 5。"
+  }
+ },
+ {
+  "id": "lsm_m03_q103",
+  "topic": "lsm_m03",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "6 - 2 = ?",
+   "en": "6 - 2 = ?",
+   "zh": "6 - 2 = ?"
+  },
+  "answer": "4",
+  "explanation": {
+   "de": "Von 6 nimmst du 2 weg, es bleiben 4.",
+   "en": "Take 2 away from 6 and 4 are left.",
+   "zh": "6 去掉 2 还剩 4。"
+  }
+ },
+ {
+  "id": "lsm_m03_q104",
+  "topic": "lsm_m03",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "10 - 8 = ?",
+   "en": "10 - 8 = ?",
+   "zh": "10 - 8 = ?"
+  },
+  "answer": "2",
+  "explanation": {
+   "de": "Von 10 nimmst du 8 weg, es bleiben 2.",
+   "en": "Take 8 away from 10 and 2 are left.",
+   "zh": "10 去掉 8 还剩 2。"
+  }
+ },
+ {
+  "id": "lsm_m03_q105",
+  "topic": "lsm_m03",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "8 - □ = 2. Welche Zahl gehört in das Kästchen?",
+   "en": "8 - □ = 2. Which number goes in the box?",
+   "zh": "8 - □ = 2，□ 里应该填几？"
+  },
+  "answer": "6",
+  "explanation": {
+   "de": "Weil 2 + 6 = 8 ist, gilt 8 - 6 = 2.",
+   "en": "Because 2 + 6 = 8, it follows that 8 - 6 = 2.",
+   "zh": "因为 2 + 6 = 8，所以 8 - 6 = 2。"
+  }
+ },
+ {
+  "id": "lsm_m03_q106",
+  "topic": "lsm_m03",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "7 - □ = 3. Welche Zahl gehört in das Kästchen?",
+   "en": "7 - □ = 3. Which number goes in the box?",
+   "zh": "7 - □ = 3，□ 里应该填几？"
+  },
+  "answer": "4",
+  "explanation": {
+   "de": "Weil 3 + 4 = 7 ist, gilt 7 - 4 = 3.",
+   "en": "Because 3 + 4 = 7, it follows that 7 - 4 = 3.",
+   "zh": "因为 3 + 4 = 7，所以 7 - 4 = 3。"
+  }
+ },
+ {
+  "id": "lsm_m03_q107",
+  "topic": "lsm_m03",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Sofia hat 8 Äpfel und verschenkt 7. Wie viele Äpfel bleiben übrig?",
+   "en": "Sofia has 8 apples and gives 7 away. How many apples are left?",
+   "zh": "索菲亚有 8 个苹果，送给别人 7 个。还剩几个？"
+  },
+  "answer": "1",
+  "explanation": {
+   "de": "Übrig heißt minus: 8 - 7 = 1.",
+   "en": "Left over means subtracting: 8 - 7 = 1.",
+   "zh": "求还剩多少用减法：8 - 7 = 1。"
+  }
+ },
+ {
+  "id": "lsm_m03_q108",
+  "topic": "lsm_m03",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Ben hat 9 Äpfel und verschenkt 6. Wie viele Äpfel bleiben übrig?",
+   "en": "Ben has 9 apples and gives 6 away. How many apples are left?",
+   "zh": "本有 9 个苹果，送给别人 6 个。还剩几个？"
+  },
+  "answer": "3",
+  "explanation": {
+   "de": "Übrig heißt minus: 9 - 6 = 3.",
+   "en": "Left over means subtracting: 9 - 6 = 3.",
+   "zh": "求还剩多少用减法：9 - 6 = 3。"
+  }
+ },
+ {
   "id": "lsm_m04_q1",
   "topic": "lsm_m04",
   "level": 1,
@@ -325,6 +781,125 @@
    "de": "7 + 8: zerlege 7 in 5 und 2, 8 + 2 = 10, 10 + 5 = 15.",
    "en": "7 + 8: split 7 into 5 and 2, 8 + 2 = 10, 10 + 5 = 15.",
    "zh": "7 + 8：把 7 分成 5 和 2，8 + 2 = 10，10 + 5 = 15。"
+  }
+ },
+ {
+  "id": "lsm_m04_q101",
+  "topic": "lsm_m04",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "9 + 7 = ?",
+   "en": "9 + 7 = ?",
+   "zh": "9 + 7 = ?"
+  },
+  "answer": "16",
+  "explanation": {
+   "de": "Zerlege 7 in 1 und 6: 9 + 1 = 10, 10 + 6 = 16.",
+   "en": "Split 7 into 1 and 6: 9 + 1 = 10, 10 + 6 = 16.",
+   "zh": "把 7 分成 1 和 6：9 + 1 = 10，10 + 6 = 16。"
+  }
+ },
+ {
+  "id": "lsm_m04_q102",
+  "topic": "lsm_m04",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "8 + 4 = ?",
+   "en": "8 + 4 = ?",
+   "zh": "8 + 4 = ?"
+  },
+  "answer": "12",
+  "explanation": {
+   "de": "Zerlege 4 in 2 und 2: 8 + 2 = 10, 10 + 2 = 12.",
+   "en": "Split 4 into 2 and 2: 8 + 2 = 10, 10 + 2 = 12.",
+   "zh": "把 4 分成 2 和 2：8 + 2 = 10，10 + 2 = 12。"
+  }
+ },
+ {
+  "id": "lsm_m04_q103",
+  "topic": "lsm_m04",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "8 + 3 = ?",
+   "en": "8 + 3 = ?",
+   "zh": "8 + 3 = ?"
+  },
+  "answer": "11",
+  "explanation": {
+   "de": "Zerlege 3 in 2 und 1: 8 + 2 = 10, 10 + 1 = 11.",
+   "en": "Split 3 into 2 and 1: 8 + 2 = 10, 10 + 1 = 11.",
+   "zh": "把 3 分成 2 和 1：8 + 2 = 10，10 + 1 = 11。"
+  }
+ },
+ {
+  "id": "lsm_m04_q104",
+  "topic": "lsm_m04",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "4 + 9 = ?",
+   "en": "4 + 9 = ?",
+   "zh": "4 + 9 = ?"
+  },
+  "answer": "13",
+  "explanation": {
+   "de": "Zerlege 9 in 6 und 3: 4 + 6 = 10, 10 + 3 = 13.",
+   "en": "Split 9 into 6 and 3: 4 + 6 = 10, 10 + 3 = 13.",
+   "zh": "把 9 分成 6 和 3：4 + 6 = 10，10 + 3 = 13。"
+  }
+ },
+ {
+  "id": "lsm_m04_q105",
+  "topic": "lsm_m04",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "5 + 6 = ?",
+   "en": "5 + 6 = ?",
+   "zh": "5 + 6 = ?"
+  },
+  "answer": "11",
+  "explanation": {
+   "de": "Zerlege 6 in 5 und 1: 5 + 5 = 10, 10 + 1 = 11.",
+   "en": "Split 6 into 5 and 1: 5 + 5 = 10, 10 + 1 = 11.",
+   "zh": "把 6 分成 5 和 1：5 + 5 = 10，10 + 1 = 11。"
+  }
+ },
+ {
+  "id": "lsm_m04_q106",
+  "topic": "lsm_m04",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Noah klebt 9 Sticker ins Heft und dann noch 5. Wie viele Sticker sind im Heft?",
+   "en": "Noah puts 9 stickers in a book and then 5 more. How many stickers are in the book?",
+   "zh": "诺亚先在本子上贴了 9 张贴纸，又贴了 5 张。本子上一共有几张？"
+  },
+  "answer": "14",
+  "explanation": {
+   "de": "Zerlege 5 in 1 und 4: 9 + 1 = 10, 10 + 4 = 14.",
+   "en": "Split 5 into 1 and 4: 9 + 1 = 10, 10 + 4 = 14.",
+   "zh": "把 5 分成 1 和 4：9 + 1 = 10，10 + 4 = 14。"
+  }
+ },
+ {
+  "id": "lsm_m04_q107",
+  "topic": "lsm_m04",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Tim klebt 9 Sticker ins Heft und dann noch 4. Wie viele Sticker sind im Heft?",
+   "en": "Tim puts 9 stickers in a book and then 4 more. How many stickers are in the book?",
+   "zh": "蒂姆先在本子上贴了 9 张贴纸，又贴了 4 张。本子上一共有几张？"
+  },
+  "answer": "13",
+  "explanation": {
+   "de": "Zerlege 4 in 1 und 3: 9 + 1 = 10, 10 + 3 = 13.",
+   "en": "Split 4 into 1 and 3: 9 + 1 = 10, 10 + 3 = 13.",
+   "zh": "把 4 分成 1 和 3：9 + 1 = 10，10 + 3 = 13。"
   }
  },
  {
@@ -422,6 +997,125 @@
   }
  },
  {
+  "id": "lsm_m05_q101",
+  "topic": "lsm_m05",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "14 - 9 = ?",
+   "en": "14 - 9 = ?",
+   "zh": "14 - 9 = ?"
+  },
+  "answer": "5",
+  "explanation": {
+   "de": "Zerlege 9 in 4 und 5: 14 - 4 = 10, 10 - 5 = 5.",
+   "en": "Split 9 into 4 and 5: 14 - 4 = 10, 10 - 5 = 5.",
+   "zh": "把 9 分成 4 和 5：14 - 4 = 10，10 - 5 = 5。"
+  }
+ },
+ {
+  "id": "lsm_m05_q102",
+  "topic": "lsm_m05",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "13 - 9 = ?",
+   "en": "13 - 9 = ?",
+   "zh": "13 - 9 = ?"
+  },
+  "answer": "4",
+  "explanation": {
+   "de": "Zerlege 9 in 3 und 6: 13 - 3 = 10, 10 - 6 = 4.",
+   "en": "Split 9 into 3 and 6: 13 - 3 = 10, 10 - 6 = 4.",
+   "zh": "把 9 分成 3 和 6：13 - 3 = 10，10 - 6 = 4。"
+  }
+ },
+ {
+  "id": "lsm_m05_q103",
+  "topic": "lsm_m05",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "16 - 7 = ?",
+   "en": "16 - 7 = ?",
+   "zh": "16 - 7 = ?"
+  },
+  "answer": "9",
+  "explanation": {
+   "de": "Zerlege 7 in 6 und 1: 16 - 6 = 10, 10 - 1 = 9.",
+   "en": "Split 7 into 6 and 1: 16 - 6 = 10, 10 - 1 = 9.",
+   "zh": "把 7 分成 6 和 1：16 - 6 = 10，10 - 1 = 9。"
+  }
+ },
+ {
+  "id": "lsm_m05_q104",
+  "topic": "lsm_m05",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "17 - 8 = ?",
+   "en": "17 - 8 = ?",
+   "zh": "17 - 8 = ?"
+  },
+  "answer": "9",
+  "explanation": {
+   "de": "Zerlege 8 in 7 und 1: 17 - 7 = 10, 10 - 1 = 9.",
+   "en": "Split 8 into 7 and 1: 17 - 7 = 10, 10 - 1 = 9.",
+   "zh": "把 8 分成 7 和 1：17 - 7 = 10，10 - 1 = 9。"
+  }
+ },
+ {
+  "id": "lsm_m05_q105",
+  "topic": "lsm_m05",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "13 - 4 = ?",
+   "en": "13 - 4 = ?",
+   "zh": "13 - 4 = ?"
+  },
+  "answer": "9",
+  "explanation": {
+   "de": "Zerlege 4 in 3 und 1: 13 - 3 = 10, 10 - 1 = 9.",
+   "en": "Split 4 into 3 and 1: 13 - 3 = 10, 10 - 1 = 9.",
+   "zh": "把 4 分成 3 和 1：13 - 3 = 10，10 - 1 = 9。"
+  }
+ },
+ {
+  "id": "lsm_m05_q106",
+  "topic": "lsm_m05",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Lena hat 12 Äpfel und verschenkt 3. Wie viele Äpfel bleiben übrig?",
+   "en": "Lena has 12 apples and gives 3 away. How many apples are left?",
+   "zh": "莉娜有 12 个苹果，送给别人 3 个。还剩几个？"
+  },
+  "answer": "9",
+  "explanation": {
+   "de": "Zerlege 3 in 2 und 1: 12 - 2 = 10, 10 - 1 = 9.",
+   "en": "Split 3 into 2 and 1: 12 - 2 = 10, 10 - 1 = 9.",
+   "zh": "把 3 分成 2 和 1：12 - 2 = 10，10 - 1 = 9。"
+  }
+ },
+ {
+  "id": "lsm_m05_q107",
+  "topic": "lsm_m05",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Paul hat 15 Äpfel und verschenkt 7. Wie viele Äpfel bleiben übrig?",
+   "en": "Paul has 15 apples and gives 7 away. How many apples are left?",
+   "zh": "保罗有 15 个苹果，送给别人 7 个。还剩几个？"
+  },
+  "answer": "8",
+  "explanation": {
+   "de": "Zerlege 7 in 5 und 2: 15 - 5 = 10, 10 - 2 = 8.",
+   "en": "Split 7 into 5 and 2: 15 - 5 = 10, 10 - 2 = 8.",
+   "zh": "把 7 分成 5 和 2：15 - 5 = 10，10 - 2 = 8。"
+  }
+ },
+ {
   "id": "lsm_m06_q1",
   "topic": "lsm_m06",
   "level": 1,
@@ -504,6 +1198,173 @@
   }
  },
  {
+  "id": "lsm_m06_q101",
+  "topic": "lsm_m06",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "Wie viele Zehner hat die Zahl 85?",
+   "en": "How many tens does 85 have?",
+   "zh": "85 里面有几个十？"
+  },
+  "answer": "8",
+  "explanation": {
+   "de": "85 besteht aus 8 Zehnern und 5 Einern.",
+   "en": "85 is 8 tens and 5 ones.",
+   "zh": "85 由 8 个十和 5 个一组成。"
+  }
+ },
+ {
+  "id": "lsm_m06_q102",
+  "topic": "lsm_m06",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "Wie viele Zehner hat die Zahl 88?",
+   "en": "How many tens does 88 have?",
+   "zh": "88 里面有几个十？"
+  },
+  "answer": "8",
+  "explanation": {
+   "de": "88 besteht aus 8 Zehnern und 8 Einern.",
+   "en": "88 is 8 tens and 8 ones.",
+   "zh": "88 由 8 个十和 8 个一组成。"
+  }
+ },
+ {
+  "id": "lsm_m06_q103",
+  "topic": "lsm_m06",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "5 Zehner und 2 Einer. Welche Zahl ist das?",
+   "en": "5 tens and 2 ones. Which number is that?",
+   "zh": "5 个十和 2 个一合起来是几？"
+  },
+  "answer": "52",
+  "explanation": {
+   "de": "5 Zehner sind 50, dazu 2 Einer: 52.",
+   "en": "5 tens are 50, plus 2 ones makes 52.",
+   "zh": "5 个十是 50，再加 2 个一是 52。"
+  }
+ },
+ {
+  "id": "lsm_m06_q104",
+  "topic": "lsm_m06",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "8 Zehner und 5 Einer. Welche Zahl ist das?",
+   "en": "8 tens and 5 ones. Which number is that?",
+   "zh": "8 个十和 5 个一合起来是几？"
+  },
+  "answer": "85",
+  "explanation": {
+   "de": "8 Zehner sind 80, dazu 5 Einer: 85.",
+   "en": "8 tens are 80, plus 5 ones makes 85.",
+   "zh": "8 个十是 80，再加 5 个一是 85。"
+  }
+ },
+ {
+  "id": "lsm_m06_q105",
+  "topic": "lsm_m06",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Welche Zahl kommt nach 49?",
+   "en": "Which number comes after 49?",
+   "zh": "49 后面的一个数是几？"
+  },
+  "answer": "50",
+  "explanation": {
+   "de": "Nach 49 kommt der nächste volle Zehner: 50.",
+   "en": "After 49 comes the next ten: 50.",
+   "zh": "49 后面是整十数 50。"
+  }
+ },
+ {
+  "id": "lsm_m06_q106",
+  "topic": "lsm_m06",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Welche Zahl kommt nach 89?",
+   "en": "Which number comes after 89?",
+   "zh": "89 后面的一个数是几？"
+  },
+  "answer": "90",
+  "explanation": {
+   "de": "Nach 89 kommt der nächste volle Zehner: 90.",
+   "en": "After 89 comes the next ten: 90.",
+   "zh": "89 后面是整十数 90。"
+  }
+ },
+ {
+  "id": "lsm_m06_q107",
+  "topic": "lsm_m06",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "Welche Zahl ist 10 mehr als 55?",
+   "en": "Which number is 10 more than 55?",
+   "zh": "比 55 多 10 的数是几？"
+  },
+  "answer": "65",
+  "explanation": {
+   "de": "Ein Zehner mehr: 55 + 10 = 65.",
+   "en": "One more ten: 55 + 10 = 65.",
+   "zh": "多一个十：55 + 10 = 65。"
+  }
+ },
+ {
+  "id": "lsm_m06_q108",
+  "topic": "lsm_m06",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "Welche Zahl ist 10 mehr als 84?",
+   "en": "Which number is 10 more than 84?",
+   "zh": "比 84 多 10 的数是几？"
+  },
+  "answer": "94",
+  "explanation": {
+   "de": "Ein Zehner mehr: 84 + 10 = 94.",
+   "en": "One more ten: 84 + 10 = 94.",
+   "zh": "多一个十：84 + 10 = 94。"
+  }
+ },
+ {
+  "id": "lsm_m06_q109",
+  "topic": "lsm_m06",
+  "level": 2,
+  "type": "choice",
+  "prompt": {
+   "de": "Welche Zahl ist am größten?",
+   "en": "Which number is the largest?",
+   "zh": "下面哪个数最大？"
+  },
+  "answer": "B",
+  "explanation": {
+   "de": "Zuerst die Zehner vergleichen, dann die Einer: 32 ist am größten.",
+   "en": "Compare the tens first, then the ones: 32 is the largest.",
+   "zh": "先比十位，再比个位：32 最大。"
+  },
+  "choices": [
+   {
+    "key": "A",
+    "text": "23"
+   },
+   {
+    "key": "B",
+    "text": "32"
+   },
+   {
+    "key": "C",
+    "text": "21"
+   }
+  ]
+ },
+ {
   "id": "lsm_m07_q1",
   "topic": "lsm_m07",
   "level": 1,
@@ -569,6 +1430,142 @@
    "de": "65 - 24: Einer 5 - 4 = 1, Zehner 6 - 2 = 4. Es bleiben 41.",
    "en": "65 - 24: ones 5 - 4 = 1, tens 6 - 2 = 4. 41 are left.",
    "zh": "65 - 24：个位 5 - 4 = 1，十位 6 - 2 = 4，还剩 41 本。"
+  }
+ },
+ {
+  "id": "lsm_m07_q101",
+  "topic": "lsm_m07",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "21 + 20 = ?",
+   "en": "21 + 20 = ?",
+   "zh": "21 + 20 = ?"
+  },
+  "answer": "41",
+  "explanation": {
+   "de": "Zehner plus Zehner: 20 + 20 = 40, dazu 1 Einer: 41.",
+   "en": "Tens plus tens: 20 + 20 = 40, plus 1 ones: 41.",
+   "zh": "整十加整十：20 + 20 = 40，再加 1：41。"
+  }
+ },
+ {
+  "id": "lsm_m07_q102",
+  "topic": "lsm_m07",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "56 + 20 = ?",
+   "en": "56 + 20 = ?",
+   "zh": "56 + 20 = ?"
+  },
+  "answer": "76",
+  "explanation": {
+   "de": "Zehner plus Zehner: 50 + 20 = 70, dazu 6 Einer: 76.",
+   "en": "Tens plus tens: 50 + 20 = 70, plus 6 ones: 76.",
+   "zh": "整十加整十：50 + 20 = 70，再加 6：76。"
+  }
+ },
+ {
+  "id": "lsm_m07_q103",
+  "topic": "lsm_m07",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "48 + 50 = ?",
+   "en": "48 + 50 = ?",
+   "zh": "48 + 50 = ?"
+  },
+  "answer": "98",
+  "explanation": {
+   "de": "Zehner plus Zehner: 40 + 50 = 90, dazu 8 Einer: 98.",
+   "en": "Tens plus tens: 40 + 50 = 90, plus 8 ones: 98.",
+   "zh": "整十加整十：40 + 50 = 90，再加 8：98。"
+  }
+ },
+ {
+  "id": "lsm_m07_q104",
+  "topic": "lsm_m07",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "24 + 1 = ?",
+   "en": "24 + 1 = ?",
+   "zh": "24 + 1 = ?"
+  },
+  "answer": "25",
+  "explanation": {
+   "de": "Nur die Einer ändern sich: 4 + 1 = 5, also 25.",
+   "en": "Only the ones change: 4 + 1 = 5, so 25.",
+   "zh": "只有个位变化：4 + 1 = 5，所以是 25。"
+  }
+ },
+ {
+  "id": "lsm_m07_q105",
+  "topic": "lsm_m07",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "75 + 1 = ?",
+   "en": "75 + 1 = ?",
+   "zh": "75 + 1 = ?"
+  },
+  "answer": "76",
+  "explanation": {
+   "de": "Nur die Einer ändern sich: 5 + 1 = 6, also 76.",
+   "en": "Only the ones change: 5 + 1 = 6, so 76.",
+   "zh": "只有个位变化：5 + 1 = 6，所以是 76。"
+  }
+ },
+ {
+  "id": "lsm_m07_q106",
+  "topic": "lsm_m07",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "83 - 40 = ?",
+   "en": "83 - 40 = ?",
+   "zh": "83 - 40 = ?"
+  },
+  "answer": "43",
+  "explanation": {
+   "de": "Nur die Zehner ändern sich: 83 - 40 = 43.",
+   "en": "Only the tens change: 83 - 40 = 43.",
+   "zh": "只有十位变化：83 - 40 = 43。"
+  }
+ },
+ {
+  "id": "lsm_m07_q107",
+  "topic": "lsm_m07",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "74 - 50 = ?",
+   "en": "74 - 50 = ?",
+   "zh": "74 - 50 = ?"
+  },
+  "answer": "24",
+  "explanation": {
+   "de": "Nur die Zehner ändern sich: 74 - 50 = 24.",
+   "en": "Only the tens change: 74 - 50 = 24.",
+   "zh": "只有十位变化：74 - 50 = 24。"
+  }
+ },
+ {
+  "id": "lsm_m07_q108",
+  "topic": "lsm_m07",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "46 - 2 = ?",
+   "en": "46 - 2 = ?",
+   "zh": "46 - 2 = ?"
+  },
+  "answer": "44",
+  "explanation": {
+   "de": "Nur die Einer ändern sich: 6 - 2 = 4, also 44.",
+   "en": "Only the ones change: 6 - 2 = 4, so 44.",
+   "zh": "只有个位变化：6 - 2 = 4，所以是 44。"
   }
  },
  {
@@ -652,6 +1649,142 @@
     "text": "34 + 18"
    }
   ]
+ },
+ {
+  "id": "lsm_m08_q101",
+  "topic": "lsm_m08",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "18 + 26 = ?",
+   "en": "18 + 26 = ?",
+   "zh": "18 + 26 = ?"
+  },
+  "answer": "44",
+  "explanation": {
+   "de": "Erst die Zehner: 18 + 20 = 38, dann die Einer: 38 + 6 = 44.",
+   "en": "Tens first: 18 + 20 = 38, then the ones: 38 + 6 = 44.",
+   "zh": "先加整十：18 + 20 = 38，再加个位：38 + 6 = 44。"
+  }
+ },
+ {
+  "id": "lsm_m08_q102",
+  "topic": "lsm_m08",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "16 + 17 = ?",
+   "en": "16 + 17 = ?",
+   "zh": "16 + 17 = ?"
+  },
+  "answer": "33",
+  "explanation": {
+   "de": "Erst die Zehner: 16 + 10 = 26, dann die Einer: 26 + 7 = 33.",
+   "en": "Tens first: 16 + 10 = 26, then the ones: 26 + 7 = 33.",
+   "zh": "先加整十：16 + 10 = 26，再加个位：26 + 7 = 33。"
+  }
+ },
+ {
+  "id": "lsm_m08_q103",
+  "topic": "lsm_m08",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "29 + 21 = ?",
+   "en": "29 + 21 = ?",
+   "zh": "29 + 21 = ?"
+  },
+  "answer": "50",
+  "explanation": {
+   "de": "Erst die Zehner: 29 + 20 = 49, dann die Einer: 49 + 1 = 50.",
+   "en": "Tens first: 29 + 20 = 49, then the ones: 49 + 1 = 50.",
+   "zh": "先加整十：29 + 20 = 49，再加个位：49 + 1 = 50。"
+  }
+ },
+ {
+  "id": "lsm_m08_q104",
+  "topic": "lsm_m08",
+  "level": 3,
+  "type": "numeric",
+  "prompt": {
+   "de": "Auf dem Dach sitzen 23 Vögel. 27 Vögel kommen dazu. Wie viele sind es jetzt?",
+   "en": "There are 23 birds on the roof. 27 more birds arrive. How many are there now?",
+   "zh": "房顶上有 23 只鸟，又飞来 27 只。现在一共有几只？"
+  },
+  "answer": "50",
+  "explanation": {
+   "de": "Erst die Zehner: 23 + 20 = 43, dann die Einer: 43 + 7 = 50.",
+   "en": "Tens first: 23 + 20 = 43, then the ones: 43 + 7 = 50.",
+   "zh": "先加整十：23 + 20 = 43，再加个位：43 + 7 = 50。"
+  }
+ },
+ {
+  "id": "lsm_m08_q105",
+  "topic": "lsm_m08",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "54 - 29 = ?",
+   "en": "54 - 29 = ?",
+   "zh": "54 - 29 = ?"
+  },
+  "answer": "25",
+  "explanation": {
+   "de": "Erst die Zehner: 54 - 20 = 34, dann die Einer: 34 - 9 = 25.",
+   "en": "Tens first: 54 - 20 = 34, then the ones: 34 - 9 = 25.",
+   "zh": "先减整十：54 - 20 = 34，再减个位：34 - 9 = 25。"
+  }
+ },
+ {
+  "id": "lsm_m08_q106",
+  "topic": "lsm_m08",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "53 - 28 = ?",
+   "en": "53 - 28 = ?",
+   "zh": "53 - 28 = ?"
+  },
+  "answer": "25",
+  "explanation": {
+   "de": "Erst die Zehner: 53 - 20 = 33, dann die Einer: 33 - 8 = 25.",
+   "en": "Tens first: 53 - 20 = 33, then the ones: 33 - 8 = 25.",
+   "zh": "先减整十：53 - 20 = 33，再减个位：33 - 8 = 25。"
+  }
+ },
+ {
+  "id": "lsm_m08_q107",
+  "topic": "lsm_m08",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "77 - 19 = ?",
+   "en": "77 - 19 = ?",
+   "zh": "77 - 19 = ?"
+  },
+  "answer": "58",
+  "explanation": {
+   "de": "Erst die Zehner: 77 - 10 = 67, dann die Einer: 67 - 9 = 58.",
+   "en": "Tens first: 77 - 10 = 67, then the ones: 67 - 9 = 58.",
+   "zh": "先减整十：77 - 10 = 67，再减个位：67 - 9 = 58。"
+  }
+ },
+ {
+  "id": "lsm_m08_q108",
+  "topic": "lsm_m08",
+  "level": 3,
+  "type": "numeric",
+  "prompt": {
+   "de": "Ein Buch hat 83 Seiten. Tim hat schon 65 Seiten gelesen. Wie viele Seiten fehlen noch?",
+   "en": "A book has 83 pages. Tim has already read 65 pages. How many pages are left?",
+   "zh": "一本书有 83 页，蒂姆已经读了 65 页。还剩多少页没读？"
+  },
+  "answer": "18",
+  "explanation": {
+   "de": "Erst die Zehner: 83 - 60 = 23, dann die Einer: 23 - 5 = 18.",
+   "en": "Tens first: 83 - 60 = 23, then the ones: 23 - 5 = 18.",
+   "zh": "先减整十：83 - 60 = 23，再减个位：23 - 5 = 18。"
+  }
  },
  {
   "id": "lsm_m09_q1",
@@ -774,6 +1907,142 @@
   }
  },
  {
+  "id": "lsm_m09_q101",
+  "topic": "lsm_m09",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "2 · 9 = ?",
+   "en": "2 × 9 = ?",
+   "zh": "2 × 9 = ?"
+  },
+  "answer": "18",
+  "explanation": {
+   "de": "2 · 9 heißt 2-mal die 9: 9 + 9 = 18.",
+   "en": "2 × 9 means 2 lots of 9: 9 + 9 = 18.",
+   "zh": "2 × 9 表示 2 个 9 相加：9 + 9 = 18。"
+  }
+ },
+ {
+  "id": "lsm_m09_q102",
+  "topic": "lsm_m09",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "5 · 6 = ?",
+   "en": "5 × 6 = ?",
+   "zh": "5 × 6 = ?"
+  },
+  "answer": "30",
+  "explanation": {
+   "de": "5 · 6 heißt 5-mal die 6: 6 + 6 + 6 + 6 + 6 = 30.",
+   "en": "5 × 6 means 5 lots of 6: 6 + 6 + 6 + 6 + 6 = 30.",
+   "zh": "5 × 6 表示 5 个 6 相加：6 + 6 + 6 + 6 + 6 = 30。"
+  }
+ },
+ {
+  "id": "lsm_m09_q103",
+  "topic": "lsm_m09",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "2 · 7 = ?",
+   "en": "2 × 7 = ?",
+   "zh": "2 × 7 = ?"
+  },
+  "answer": "14",
+  "explanation": {
+   "de": "2 · 7 heißt 2-mal die 7: 7 + 7 = 14.",
+   "en": "2 × 7 means 2 lots of 7: 7 + 7 = 14.",
+   "zh": "2 × 7 表示 2 个 7 相加：7 + 7 = 14。"
+  }
+ },
+ {
+  "id": "lsm_m09_q104",
+  "topic": "lsm_m09",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "3 · 9 = ?",
+   "en": "3 × 9 = ?",
+   "zh": "3 × 9 = ?"
+  },
+  "answer": "27",
+  "explanation": {
+   "de": "3 · 9 heißt 3-mal die 9: 9 + 9 + 9 = 27.",
+   "en": "3 × 9 means 3 lots of 9: 9 + 9 + 9 = 27.",
+   "zh": "3 × 9 表示 3 个 9 相加：9 + 9 + 9 = 27。"
+  }
+ },
+ {
+  "id": "lsm_m09_q105",
+  "topic": "lsm_m09",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "7 + 7 + 7 = ? Rechne mit einer Malaufgabe.",
+   "en": "7 + 7 + 7 = ? Use a multiplication.",
+   "zh": "7 + 7 + 7 = ? 用乘法算。"
+  },
+  "answer": "21",
+  "explanation": {
+   "de": "3 · 7 heißt 3-mal die 7: 7 + 7 + 7 = 21.",
+   "en": "3 × 7 means 3 lots of 7: 7 + 7 + 7 = 21.",
+   "zh": "3 × 7 表示 3 个 7 相加：7 + 7 + 7 = 21。"
+  }
+ },
+ {
+  "id": "lsm_m09_q106",
+  "topic": "lsm_m09",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "5 + 5 + 5 + 5 = ? Rechne mit einer Malaufgabe.",
+   "en": "5 + 5 + 5 + 5 = ? Use a multiplication.",
+   "zh": "5 + 5 + 5 + 5 = ? 用乘法算。"
+  },
+  "answer": "20",
+  "explanation": {
+   "de": "4 · 5 heißt 4-mal die 5: 5 + 5 + 5 + 5 = 20.",
+   "en": "4 × 5 means 4 lots of 5: 5 + 5 + 5 + 5 = 20.",
+   "zh": "4 × 5 表示 4 个 5 相加：5 + 5 + 5 + 5 = 20。"
+  }
+ },
+ {
+  "id": "lsm_m09_q107",
+  "topic": "lsm_m09",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Wie viele Beine haben 3 Katzen?",
+   "en": "How many legs do 3 cats have?",
+   "zh": "3 只猫一共有几条腿？"
+  },
+  "answer": "12",
+  "explanation": {
+   "de": "3-mal 4: 3 · 4 = 12.",
+   "en": "3 lots of 4: 3 × 4 = 12.",
+   "zh": "3 个 4：3 × 4 = 12。"
+  }
+ },
+ {
+  "id": "lsm_m09_q108",
+  "topic": "lsm_m09",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Wie viele Räder haben 3 Dreiräder?",
+   "en": "How many wheels do 3 tricycles have?",
+   "zh": "3 辆三轮车一共有几个轮子？"
+  },
+  "answer": "9",
+  "explanation": {
+   "de": "3-mal 3: 3 · 3 = 9.",
+   "en": "3 lots of 3: 3 × 3 = 9.",
+   "zh": "3 个 3：3 × 3 = 9。"
+  }
+ },
+ {
   "id": "lsm_m10_q1",
   "topic": "lsm_m10",
   "level": 1,
@@ -866,6 +2135,159 @@
     }
    }
   ]
+ },
+ {
+  "id": "lsm_m10_q101",
+  "topic": "lsm_m10",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "10 · 3 = ?",
+   "en": "10 × 3 = ?",
+   "zh": "10 × 3 = ?"
+  },
+  "answer": "30",
+  "explanation": {
+   "de": "10 · 3 = 30. Tipp: 3 · 10 ergibt dasselbe.",
+   "en": "10 × 3 = 30. Tip: 3 × 10 gives the same.",
+   "zh": "10 × 3 = 30。提示：3 × 10 结果一样。"
+  }
+ },
+ {
+  "id": "lsm_m10_q102",
+  "topic": "lsm_m10",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "8 · 6 = ?",
+   "en": "8 × 6 = ?",
+   "zh": "8 × 6 = ?"
+  },
+  "answer": "48",
+  "explanation": {
+   "de": "8 · 6 = 48. Tipp: 6 · 8 ergibt dasselbe.",
+   "en": "8 × 6 = 48. Tip: 6 × 8 gives the same.",
+   "zh": "8 × 6 = 48。提示：6 × 8 结果一样。"
+  }
+ },
+ {
+  "id": "lsm_m10_q103",
+  "topic": "lsm_m10",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "4 · 9 = ?",
+   "en": "4 × 9 = ?",
+   "zh": "4 × 9 = ?"
+  },
+  "answer": "36",
+  "explanation": {
+   "de": "4 · 9 = 36. Tipp: 9 · 4 ergibt dasselbe.",
+   "en": "4 × 9 = 36. Tip: 9 × 4 gives the same.",
+   "zh": "4 × 9 = 36。提示：9 × 4 结果一样。"
+  }
+ },
+ {
+  "id": "lsm_m10_q104",
+  "topic": "lsm_m10",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "3 · 5 = ?",
+   "en": "3 × 5 = ?",
+   "zh": "3 × 5 = ?"
+  },
+  "answer": "15",
+  "explanation": {
+   "de": "3 · 5 = 15. Tipp: 5 · 3 ergibt dasselbe.",
+   "en": "3 × 5 = 15. Tip: 5 × 3 gives the same.",
+   "zh": "3 × 5 = 15。提示：5 × 3 结果一样。"
+  }
+ },
+ {
+  "id": "lsm_m10_q105",
+  "topic": "lsm_m10",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "6 · 8 = ?",
+   "en": "6 × 8 = ?",
+   "zh": "6 × 8 = ?"
+  },
+  "answer": "48",
+  "explanation": {
+   "de": "6 · 8 = 48. Tipp: 8 · 6 ergibt dasselbe.",
+   "en": "6 × 8 = 48. Tip: 8 × 6 gives the same.",
+   "zh": "6 × 8 = 48。提示：8 × 6 结果一样。"
+  }
+ },
+ {
+  "id": "lsm_m10_q106",
+  "topic": "lsm_m10",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "4 · 2 = ?",
+   "en": "4 × 2 = ?",
+   "zh": "4 × 2 = ?"
+  },
+  "answer": "8",
+  "explanation": {
+   "de": "4 · 2 = 8. Tipp: 2 · 4 ergibt dasselbe.",
+   "en": "4 × 2 = 8. Tip: 2 × 4 gives the same.",
+   "zh": "4 × 2 = 8。提示：2 × 4 结果一样。"
+  }
+ },
+ {
+  "id": "lsm_m10_q107",
+  "topic": "lsm_m10",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "2 · 2 = ?",
+   "en": "2 × 2 = ?",
+   "zh": "2 × 2 = ?"
+  },
+  "answer": "4",
+  "explanation": {
+   "de": "2-mal die 2: 2 · 2 = 4.",
+   "en": "2 lots of 2: 2 × 2 = 4.",
+   "zh": "2 个 2：2 × 2 = 4。"
+  }
+ },
+ {
+  "id": "lsm_m10_q108",
+  "topic": "lsm_m10",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Mia kauft 5 Packungen mit je 6 Stiften. Wie viele Stifte sind das?",
+   "en": "Mia buys 5 packs with 6 pencils in each. How many pencils is that?",
+   "zh": "米娅买了 5 盒铅笔，每盒 6 支。一共有几支？"
+  },
+  "answer": "30",
+  "explanation": {
+   "de": "5 Packungen zu je 6: 5 · 6 = 30.",
+   "en": "5 packs of 6: 5 × 6 = 30.",
+   "zh": "5 盒，每盒 6 支：5 × 6 = 30。"
+  }
+ },
+ {
+  "id": "lsm_m10_q109",
+  "topic": "lsm_m10",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Tim kauft 9 Packungen mit je 9 Stiften. Wie viele Stifte sind das?",
+   "en": "Tim buys 9 packs with 9 pencils in each. How many pencils is that?",
+   "zh": "蒂姆买了 9 盒铅笔，每盒 9 支。一共有几支？"
+  },
+  "answer": "81",
+  "explanation": {
+   "de": "9 Packungen zu je 9: 9 · 9 = 81.",
+   "en": "9 packs of 9: 9 × 9 = 81.",
+   "zh": "9 盒，每盒 9 支：9 × 9 = 81。"
+  }
  },
  {
   "id": "lsm_m11_q1",
@@ -988,6 +2410,142 @@
   ]
  },
  {
+  "id": "lsm_m11_q101",
+  "topic": "lsm_m11",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "4 Bonbons werden gerecht an 2 Kinder verteilt. Wie viele bekommt jedes Kind?",
+   "en": "4 sweets are shared fairly between 2 children. How many does each child get?",
+   "zh": "4 颗糖平均分给 2 个小朋友，每人分到几颗？"
+  },
+  "answer": "2",
+  "explanation": {
+   "de": "Gerecht verteilen heißt teilen: 4 : 2 = 2, weil 2 · 2 = 4.",
+   "en": "Sharing fairly means dividing: 4 ÷ 2 = 2, because 2 × 2 = 4.",
+   "zh": "平均分用除法：4 ÷ 2 = 2，因为 2 × 2 = 4。"
+  }
+ },
+ {
+  "id": "lsm_m11_q102",
+  "topic": "lsm_m11",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "12 Bonbons werden gerecht an 2 Kinder verteilt. Wie viele bekommt jedes Kind?",
+   "en": "12 sweets are shared fairly between 2 children. How many does each child get?",
+   "zh": "12 颗糖平均分给 2 个小朋友，每人分到几颗？"
+  },
+  "answer": "6",
+  "explanation": {
+   "de": "Gerecht verteilen heißt teilen: 12 : 2 = 6, weil 6 · 2 = 12.",
+   "en": "Sharing fairly means dividing: 12 ÷ 2 = 6, because 6 × 2 = 12.",
+   "zh": "平均分用除法：12 ÷ 2 = 6，因为 6 × 2 = 12。"
+  }
+ },
+ {
+  "id": "lsm_m11_q103",
+  "topic": "lsm_m11",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "20 Bonbons werden gerecht an 4 Kinder verteilt. Wie viele bekommt jedes Kind?",
+   "en": "20 sweets are shared fairly between 4 children. How many does each child get?",
+   "zh": "20 颗糖平均分给 4 个小朋友，每人分到几颗？"
+  },
+  "answer": "5",
+  "explanation": {
+   "de": "Gerecht verteilen heißt teilen: 20 : 4 = 5, weil 5 · 4 = 20.",
+   "en": "Sharing fairly means dividing: 20 ÷ 4 = 5, because 5 × 4 = 20.",
+   "zh": "平均分用除法：20 ÷ 4 = 5，因为 5 × 4 = 20。"
+  }
+ },
+ {
+  "id": "lsm_m11_q104",
+  "topic": "lsm_m11",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "4 Kinder bilden Gruppen zu je 2. Wie viele Gruppen gibt es?",
+   "en": "4 children make groups of 2. How many groups are there?",
+   "zh": "4 个小朋友，每 2 人一组，可以分成几组？"
+  },
+  "answer": "2",
+  "explanation": {
+   "de": "Wie oft passt 2 in 4? 4 : 2 = 2.",
+   "en": "How many times does 2 go into 4? 4 ÷ 2 = 2.",
+   "zh": "4 里面有几个 2？4 ÷ 2 = 2。"
+  }
+ },
+ {
+  "id": "lsm_m11_q105",
+  "topic": "lsm_m11",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "6 Kinder bilden Gruppen zu je 3. Wie viele Gruppen gibt es?",
+   "en": "6 children make groups of 3. How many groups are there?",
+   "zh": "6 个小朋友，每 3 人一组，可以分成几组？"
+  },
+  "answer": "2",
+  "explanation": {
+   "de": "Wie oft passt 3 in 6? 6 : 3 = 2.",
+   "en": "How many times does 3 go into 6? 6 ÷ 3 = 2.",
+   "zh": "6 里面有几个 3？6 ÷ 3 = 2。"
+  }
+ },
+ {
+  "id": "lsm_m11_q106",
+  "topic": "lsm_m11",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "9 Kinder bilden Gruppen zu je 3. Wie viele Gruppen gibt es?",
+   "en": "9 children make groups of 3. How many groups are there?",
+   "zh": "9 个小朋友，每 3 人一组，可以分成几组？"
+  },
+  "answer": "3",
+  "explanation": {
+   "de": "Wie oft passt 3 in 9? 9 : 3 = 3.",
+   "en": "How many times does 3 go into 9? 9 ÷ 3 = 3.",
+   "zh": "9 里面有几个 3？9 ÷ 3 = 3。"
+  }
+ },
+ {
+  "id": "lsm_m11_q107",
+  "topic": "lsm_m11",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "12 : 3 = ?",
+   "en": "12 ÷ 3 = ?",
+   "zh": "12 ÷ 3 = ?"
+  },
+  "answer": "4",
+  "explanation": {
+   "de": "4 · 3 = 12, also 12 : 3 = 4.",
+   "en": "4 × 3 = 12, so 12 ÷ 3 = 4.",
+   "zh": "4 × 3 = 12，所以 12 ÷ 3 = 4。"
+  }
+ },
+ {
+  "id": "lsm_m11_q108",
+  "topic": "lsm_m11",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "10 : 5 = ?",
+   "en": "10 ÷ 5 = ?",
+   "zh": "10 ÷ 5 = ?"
+  },
+  "answer": "2",
+  "explanation": {
+   "de": "2 · 5 = 10, also 10 : 5 = 2.",
+   "en": "2 × 5 = 10, so 10 ÷ 5 = 2.",
+   "zh": "2 × 5 = 10，所以 10 ÷ 5 = 2。"
+  }
+ },
+ {
   "id": "lsm_m12_q1",
   "topic": "lsm_m12",
   "level": 1,
@@ -1082,6 +2640,176 @@
   }
  },
  {
+  "id": "lsm_m12_q101",
+  "topic": "lsm_m12",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "8 : 4 = ?",
+   "en": "8 ÷ 4 = ?",
+   "zh": "8 ÷ 4 = ?"
+  },
+  "answer": "2",
+  "explanation": {
+   "de": "Denk an das Einmaleins: 2 · 4 = 8, also 8 : 4 = 2.",
+   "en": "Think of the times table: 2 × 4 = 8, so 8 ÷ 4 = 2.",
+   "zh": "想乘法口诀：2 × 4 = 8，所以 8 ÷ 4 = 2。"
+  }
+ },
+ {
+  "id": "lsm_m12_q102",
+  "topic": "lsm_m12",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "50 : 10 = ?",
+   "en": "50 ÷ 10 = ?",
+   "zh": "50 ÷ 10 = ?"
+  },
+  "answer": "5",
+  "explanation": {
+   "de": "Denk an das Einmaleins: 5 · 10 = 50, also 50 : 10 = 5.",
+   "en": "Think of the times table: 5 × 10 = 50, so 50 ÷ 10 = 5.",
+   "zh": "想乘法口诀：5 × 10 = 50，所以 50 ÷ 10 = 5。"
+  }
+ },
+ {
+  "id": "lsm_m12_q103",
+  "topic": "lsm_m12",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "60 : 6 = ?",
+   "en": "60 ÷ 6 = ?",
+   "zh": "60 ÷ 6 = ?"
+  },
+  "answer": "10",
+  "explanation": {
+   "de": "Denk an das Einmaleins: 10 · 6 = 60, also 60 : 6 = 10.",
+   "en": "Think of the times table: 10 × 6 = 60, so 60 ÷ 6 = 10.",
+   "zh": "想乘法口诀：10 × 6 = 60，所以 60 ÷ 6 = 10。"
+  }
+ },
+ {
+  "id": "lsm_m12_q104",
+  "topic": "lsm_m12",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "30 : 6 = ?",
+   "en": "30 ÷ 6 = ?",
+   "zh": "30 ÷ 6 = ?"
+  },
+  "answer": "5",
+  "explanation": {
+   "de": "Denk an das Einmaleins: 5 · 6 = 30, also 30 : 6 = 5.",
+   "en": "Think of the times table: 5 × 6 = 30, so 30 ÷ 6 = 5.",
+   "zh": "想乘法口诀：5 × 6 = 30，所以 30 ÷ 6 = 5。"
+  }
+ },
+ {
+  "id": "lsm_m12_q105",
+  "topic": "lsm_m12",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "40 : 5 = ?",
+   "en": "40 ÷ 5 = ?",
+   "zh": "40 ÷ 5 = ?"
+  },
+  "answer": "8",
+  "explanation": {
+   "de": "Denk an das Einmaleins: 8 · 5 = 40, also 40 : 5 = 8.",
+   "en": "Think of the times table: 8 × 5 = 40, so 40 ÷ 5 = 8.",
+   "zh": "想乘法口诀：8 × 5 = 40，所以 40 ÷ 5 = 8。"
+  }
+ },
+ {
+  "id": "lsm_m12_q106",
+  "topic": "lsm_m12",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "14 : 2 = ?",
+   "en": "14 ÷ 2 = ?",
+   "zh": "14 ÷ 2 = ?"
+  },
+  "answer": "7",
+  "explanation": {
+   "de": "Denk an das Einmaleins: 7 · 2 = 14, also 14 : 2 = 7.",
+   "en": "Think of the times table: 7 × 2 = 14, so 14 ÷ 2 = 7.",
+   "zh": "想乘法口诀：7 × 2 = 14，所以 14 ÷ 2 = 7。"
+  }
+ },
+ {
+  "id": "lsm_m12_q107",
+  "topic": "lsm_m12",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "90 : 10 = ?",
+   "en": "90 ÷ 10 = ?",
+   "zh": "90 ÷ 10 = ?"
+  },
+  "answer": "9",
+  "explanation": {
+   "de": "Denk an das Einmaleins: 9 · 10 = 90, also 90 : 10 = 9.",
+   "en": "Think of the times table: 9 × 10 = 90, so 90 ÷ 10 = 9.",
+   "zh": "想乘法口诀：9 × 10 = 90，所以 90 ÷ 10 = 9。"
+  }
+ },
+ {
+  "id": "lsm_m12_q108",
+  "topic": "lsm_m12",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "28 : 4 = ?",
+   "en": "28 ÷ 4 = ?",
+   "zh": "28 ÷ 4 = ?"
+  },
+  "answer": "7",
+  "explanation": {
+   "de": "Denk an das Einmaleins: 7 · 4 = 28, also 28 : 4 = 7.",
+   "en": "Think of the times table: 7 × 4 = 28, so 28 ÷ 4 = 7.",
+   "zh": "想乘法口诀：7 × 4 = 28，所以 28 ÷ 4 = 7。"
+  }
+ },
+ {
+  "id": "lsm_m12_q109",
+  "topic": "lsm_m12",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "36 : 6 = ?",
+   "en": "36 ÷ 6 = ?",
+   "zh": "36 ÷ 6 = ?"
+  },
+  "answer": "6",
+  "explanation": {
+   "de": "Denk an das Einmaleins: 6 · 6 = 36, also 36 : 6 = 6.",
+   "en": "Think of the times table: 6 × 6 = 36, so 36 ÷ 6 = 6.",
+   "zh": "想乘法口诀：6 × 6 = 36，所以 36 ÷ 6 = 6。"
+  }
+ },
+ {
+  "id": "lsm_m12_q110",
+  "topic": "lsm_m12",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "12 : 2 = ?",
+   "en": "12 ÷ 2 = ?",
+   "zh": "12 ÷ 2 = ?"
+  },
+  "answer": "6",
+  "explanation": {
+   "de": "Denk an das Einmaleins: 6 · 2 = 12, also 12 : 2 = 6.",
+   "en": "Think of the times table: 6 × 2 = 12, so 12 ÷ 2 = 6.",
+   "zh": "想乘法口诀：6 × 2 = 12，所以 12 ÷ 2 = 6。"
+  }
+ },
+ {
   "id": "lsm_m15_q1",
   "topic": "lsm_m15",
   "level": 1,
@@ -1161,6 +2889,142 @@
    "de": "599 + 1 = 600. Einer und Zehner werden voll.",
    "en": "599 + 1 = 600. The ones and the tens both fill up.",
    "zh": "599 再加 1，个位、十位都满十，就是 600。"
+  }
+ },
+ {
+  "id": "lsm_m15_q101",
+  "topic": "lsm_m15",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "Welche Ziffer steht in 631 an der Einerstelle?",
+   "en": "Which digit is in the ones place of 631?",
+   "zh": "631 的个位上是几？"
+  },
+  "answer": "1",
+  "explanation": {
+   "de": "631: 6 Hunderter, 3 Zehner, 1 Einer.",
+   "en": "631: 6 hundreds, 3 tens, 1 ones.",
+   "zh": "631：6 个百、3 个十、1 个一。"
+  }
+ },
+ {
+  "id": "lsm_m15_q102",
+  "topic": "lsm_m15",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "Welche Ziffer steht in 496 an der Einerstelle?",
+   "en": "Which digit is in the ones place of 496?",
+   "zh": "496 的个位上是几？"
+  },
+  "answer": "6",
+  "explanation": {
+   "de": "496: 4 Hunderter, 9 Zehner, 6 Einer.",
+   "en": "496: 4 hundreds, 9 tens, 6 ones.",
+   "zh": "496：4 个百、9 个十、6 个一。"
+  }
+ },
+ {
+  "id": "lsm_m15_q103",
+  "topic": "lsm_m15",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "Welche Ziffer steht in 258 an der Einerstelle?",
+   "en": "Which digit is in the ones place of 258?",
+   "zh": "258 的个位上是几？"
+  },
+  "answer": "8",
+  "explanation": {
+   "de": "258: 2 Hunderter, 5 Zehner, 8 Einer.",
+   "en": "258: 2 hundreds, 5 tens, 8 ones.",
+   "zh": "258：2 个百、5 个十、8 个一。"
+  }
+ },
+ {
+  "id": "lsm_m15_q104",
+  "topic": "lsm_m15",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "9 Hunderter, 9 Zehner und 3 Einer. Welche Zahl ist das?",
+   "en": "9 hundreds, 9 tens and 3 ones. Which number is that?",
+   "zh": "9 个百、9 个十和 3 个一组成的数是多少？"
+  },
+  "answer": "993",
+  "explanation": {
+   "de": "900 + 90 + 3 = 993.",
+   "en": "900 + 90 + 3 = 993.",
+   "zh": "900 + 90 + 3 = 993。"
+  }
+ },
+ {
+  "id": "lsm_m15_q105",
+  "topic": "lsm_m15",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "7 Hunderter, 0 Zehner und 7 Einer. Welche Zahl ist das?",
+   "en": "7 hundreds, 0 tens and 7 ones. Which number is that?",
+   "zh": "7 个百、0 个十和 7 个一组成的数是多少？"
+  },
+  "answer": "707",
+  "explanation": {
+   "de": "700 + 0 + 7 = 707.",
+   "en": "700 + 0 + 7 = 707.",
+   "zh": "700 + 0 + 7 = 707。"
+  }
+ },
+ {
+  "id": "lsm_m15_q106",
+  "topic": "lsm_m15",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Welche Zahl kommt nach 209?",
+   "en": "Which number comes after 209?",
+   "zh": "209 后面的一个数是几？"
+  },
+  "answer": "210",
+  "explanation": {
+   "de": "209 + 1 = 210.",
+   "en": "209 + 1 = 210.",
+   "zh": "209 + 1 = 210。"
+  }
+ },
+ {
+  "id": "lsm_m15_q107",
+  "topic": "lsm_m15",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Welche Zahl kommt nach 299?",
+   "en": "Which number comes after 299?",
+   "zh": "299 后面的一个数是几？"
+  },
+  "answer": "300",
+  "explanation": {
+   "de": "299 + 1 = 300.",
+   "en": "299 + 1 = 300.",
+   "zh": "299 + 1 = 300。"
+  }
+ },
+ {
+  "id": "lsm_m15_q108",
+  "topic": "lsm_m15",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Welche Zahl ist 100 mehr als 148?",
+   "en": "Which number is 100 more than 148?",
+   "zh": "比 148 多 100 的数是多少？"
+  },
+  "answer": "248",
+  "explanation": {
+   "de": "Ein Hunderter mehr: 148 + 100 = 248.",
+   "en": "One more hundred: 148 + 100 = 248.",
+   "zh": "多一个百：148 + 100 = 248。"
   }
  },
  {
@@ -1258,6 +3122,142 @@
   ]
  },
  {
+  "id": "lsm_m16_q101",
+  "topic": "lsm_m16",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "358 + 506 = ?",
+   "en": "358 + 506 = ?",
+   "zh": "358 + 506 = ?"
+  },
+  "answer": "864",
+  "explanation": {
+   "de": "Stellenweise von rechts rechnen, Überträge nicht vergessen. Probe: 864 - 506 = 358.",
+   "en": "Work column by column from the right and remember to carry. Check: 864 - 506 = 358.",
+   "zh": "从个位算起，满十进一。验算：864 - 506 = 358。"
+  }
+ },
+ {
+  "id": "lsm_m16_q102",
+  "topic": "lsm_m16",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "645 + 275 = ?",
+   "en": "645 + 275 = ?",
+   "zh": "645 + 275 = ?"
+  },
+  "answer": "920",
+  "explanation": {
+   "de": "Stellenweise von rechts rechnen, Überträge nicht vergessen. Probe: 920 - 275 = 645.",
+   "en": "Work column by column from the right and remember to carry. Check: 920 - 275 = 645.",
+   "zh": "从个位算起，满十进一。验算：920 - 275 = 645。"
+  }
+ },
+ {
+  "id": "lsm_m16_q103",
+  "topic": "lsm_m16",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "190 + 594 = ?",
+   "en": "190 + 594 = ?",
+   "zh": "190 + 594 = ?"
+  },
+  "answer": "784",
+  "explanation": {
+   "de": "Stellenweise von rechts rechnen, Überträge nicht vergessen. Probe: 784 - 594 = 190.",
+   "en": "Work column by column from the right and remember to carry. Check: 784 - 594 = 190.",
+   "zh": "从个位算起，满十进一。验算：784 - 594 = 190。"
+  }
+ },
+ {
+  "id": "lsm_m16_q104",
+  "topic": "lsm_m16",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "372 + 165 = ?",
+   "en": "372 + 165 = ?",
+   "zh": "372 + 165 = ?"
+  },
+  "answer": "537",
+  "explanation": {
+   "de": "Stellenweise von rechts rechnen, Überträge nicht vergessen. Probe: 537 - 165 = 372.",
+   "en": "Work column by column from the right and remember to carry. Check: 537 - 165 = 372.",
+   "zh": "从个位算起，满十进一。验算：537 - 165 = 372。"
+  }
+ },
+ {
+  "id": "lsm_m16_q105",
+  "topic": "lsm_m16",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "176 + 187 = ?",
+   "en": "176 + 187 = ?",
+   "zh": "176 + 187 = ?"
+  },
+  "answer": "363",
+  "explanation": {
+   "de": "Stellenweise von rechts rechnen, Überträge nicht vergessen. Probe: 363 - 187 = 176.",
+   "en": "Work column by column from the right and remember to carry. Check: 363 - 187 = 176.",
+   "zh": "从个位算起，满十进一。验算：363 - 187 = 176。"
+  }
+ },
+ {
+  "id": "lsm_m16_q106",
+  "topic": "lsm_m16",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "435 + 517 = ?",
+   "en": "435 + 517 = ?",
+   "zh": "435 + 517 = ?"
+  },
+  "answer": "952",
+  "explanation": {
+   "de": "Stellenweise von rechts rechnen, Überträge nicht vergessen. Probe: 952 - 517 = 435.",
+   "en": "Work column by column from the right and remember to carry. Check: 952 - 517 = 435.",
+   "zh": "从个位算起，满十进一。验算：952 - 517 = 435。"
+  }
+ },
+ {
+  "id": "lsm_m16_q107",
+  "topic": "lsm_m16",
+  "level": 3,
+  "type": "numeric",
+  "prompt": {
+   "de": "Im Zoo waren am Vormittag 645 Besucher und am Nachmittag 187. Wie viele Besucher waren es an diesem Tag?",
+   "en": "The zoo had 645 visitors in the morning and 187 in the afternoon. How many visitors were there that day?",
+   "zh": "动物园上午来了 645 位游客，下午来了 187 位。这一天一共来了多少位游客？"
+  },
+  "answer": "832",
+  "explanation": {
+   "de": "Stellenweise von rechts rechnen, Überträge nicht vergessen. Probe: 832 - 187 = 645.",
+   "en": "Work column by column from the right and remember to carry. Check: 832 - 187 = 645.",
+   "zh": "从个位算起，满十进一。验算：832 - 187 = 645。"
+  }
+ },
+ {
+  "id": "lsm_m16_q108",
+  "topic": "lsm_m16",
+  "level": 3,
+  "type": "numeric",
+  "prompt": {
+   "de": "Im Zoo waren am Vormittag 456 Besucher und am Nachmittag 297. Wie viele Besucher waren es an diesem Tag?",
+   "en": "The zoo had 456 visitors in the morning and 297 in the afternoon. How many visitors were there that day?",
+   "zh": "动物园上午来了 456 位游客，下午来了 297 位。这一天一共来了多少位游客？"
+  },
+  "answer": "753",
+  "explanation": {
+   "de": "Stellenweise von rechts rechnen, Überträge nicht vergessen. Probe: 753 - 297 = 456.",
+   "en": "Work column by column from the right and remember to carry. Check: 753 - 297 = 456.",
+   "zh": "从个位算起，满十进一。验算：753 - 297 = 456。"
+  }
+ },
+ {
   "id": "lsm_m17_q1",
   "topic": "lsm_m17",
   "level": 1,
@@ -1340,6 +3340,142 @@
   ]
  },
  {
+  "id": "lsm_m17_q101",
+  "topic": "lsm_m17",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "534 - 416 = ?",
+   "en": "534 - 416 = ?",
+   "zh": "534 - 416 = ?"
+  },
+  "answer": "118",
+  "explanation": {
+   "de": "Stellenweise von rechts rechnen; reicht eine Stelle nicht, einen Zehner oder Hunderter entbündeln. Probe: 118 + 416 = 534.",
+   "en": "Work column by column from the right; if a digit is too small, exchange a ten or a hundred. Check: 118 + 416 = 534.",
+   "zh": "从个位算起，不够减就向前一位借一。验算：118 + 416 = 534。"
+  }
+ },
+ {
+  "id": "lsm_m17_q102",
+  "topic": "lsm_m17",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "755 - 484 = ?",
+   "en": "755 - 484 = ?",
+   "zh": "755 - 484 = ?"
+  },
+  "answer": "271",
+  "explanation": {
+   "de": "Stellenweise von rechts rechnen; reicht eine Stelle nicht, einen Zehner oder Hunderter entbündeln. Probe: 271 + 484 = 755.",
+   "en": "Work column by column from the right; if a digit is too small, exchange a ten or a hundred. Check: 271 + 484 = 755.",
+   "zh": "从个位算起，不够减就向前一位借一。验算：271 + 484 = 755。"
+  }
+ },
+ {
+  "id": "lsm_m17_q103",
+  "topic": "lsm_m17",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "612 - 399 = ?",
+   "en": "612 - 399 = ?",
+   "zh": "612 - 399 = ?"
+  },
+  "answer": "213",
+  "explanation": {
+   "de": "Stellenweise von rechts rechnen; reicht eine Stelle nicht, einen Zehner oder Hunderter entbündeln. Probe: 213 + 399 = 612.",
+   "en": "Work column by column from the right; if a digit is too small, exchange a ten or a hundred. Check: 213 + 399 = 612.",
+   "zh": "从个位算起，不够减就向前一位借一。验算：213 + 399 = 612。"
+  }
+ },
+ {
+  "id": "lsm_m17_q104",
+  "topic": "lsm_m17",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "924 - 263 = ?",
+   "en": "924 - 263 = ?",
+   "zh": "924 - 263 = ?"
+  },
+  "answer": "661",
+  "explanation": {
+   "de": "Stellenweise von rechts rechnen; reicht eine Stelle nicht, einen Zehner oder Hunderter entbündeln. Probe: 661 + 263 = 924.",
+   "en": "Work column by column from the right; if a digit is too small, exchange a ten or a hundred. Check: 661 + 263 = 924.",
+   "zh": "从个位算起，不够减就向前一位借一。验算：661 + 263 = 924。"
+  }
+ },
+ {
+  "id": "lsm_m17_q105",
+  "topic": "lsm_m17",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "924 - 246 = ?",
+   "en": "924 - 246 = ?",
+   "zh": "924 - 246 = ?"
+  },
+  "answer": "678",
+  "explanation": {
+   "de": "Stellenweise von rechts rechnen; reicht eine Stelle nicht, einen Zehner oder Hunderter entbündeln. Probe: 678 + 246 = 924.",
+   "en": "Work column by column from the right; if a digit is too small, exchange a ten or a hundred. Check: 678 + 246 = 924.",
+   "zh": "从个位算起，不够减就向前一位借一。验算：678 + 246 = 924。"
+  }
+ },
+ {
+  "id": "lsm_m17_q106",
+  "topic": "lsm_m17",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "612 - 297 = ?",
+   "en": "612 - 297 = ?",
+   "zh": "612 - 297 = ?"
+  },
+  "answer": "315",
+  "explanation": {
+   "de": "Stellenweise von rechts rechnen; reicht eine Stelle nicht, einen Zehner oder Hunderter entbündeln. Probe: 315 + 297 = 612.",
+   "en": "Work column by column from the right; if a digit is too small, exchange a ten or a hundred. Check: 315 + 297 = 612.",
+   "zh": "从个位算起，不够减就向前一位借一。验算：315 + 297 = 612。"
+  }
+ },
+ {
+  "id": "lsm_m17_q107",
+  "topic": "lsm_m17",
+  "level": 3,
+  "type": "numeric",
+  "prompt": {
+   "de": "Ein Buch hat 937 Seiten. Emma hat schon 688 Seiten gelesen. Wie viele Seiten fehlen noch?",
+   "en": "A book has 937 pages. Emma has already read 688 pages. How many pages are left?",
+   "zh": "一本书有 937 页，艾玛已经读了 688 页。还剩多少页没读？"
+  },
+  "answer": "249",
+  "explanation": {
+   "de": "Stellenweise von rechts rechnen; reicht eine Stelle nicht, einen Zehner oder Hunderter entbündeln. Probe: 249 + 688 = 937.",
+   "en": "Work column by column from the right; if a digit is too small, exchange a ten or a hundred. Check: 249 + 688 = 937.",
+   "zh": "从个位算起，不够减就向前一位借一。验算：249 + 688 = 937。"
+  }
+ },
+ {
+  "id": "lsm_m17_q108",
+  "topic": "lsm_m17",
+  "level": 3,
+  "type": "numeric",
+  "prompt": {
+   "de": "Ein Buch hat 885 Seiten. Emma hat schon 399 Seiten gelesen. Wie viele Seiten fehlen noch?",
+   "en": "A book has 885 pages. Emma has already read 399 pages. How many pages are left?",
+   "zh": "一本书有 885 页，艾玛已经读了 399 页。还剩多少页没读？"
+  },
+  "answer": "486",
+  "explanation": {
+   "de": "Stellenweise von rechts rechnen; reicht eine Stelle nicht, einen Zehner oder Hunderter entbündeln. Probe: 486 + 399 = 885.",
+   "en": "Work column by column from the right; if a digit is too small, exchange a ten or a hundred. Check: 486 + 399 = 885.",
+   "zh": "从个位算起，不够减就向前一位借一。验算：486 + 399 = 885。"
+  }
+ },
+ {
   "id": "lsm_m18_q1",
   "topic": "lsm_m18",
   "level": 1,
@@ -1420,6 +3556,142 @@
     "text": "6"
    }
   ]
+ },
+ {
+  "id": "lsm_m18_q101",
+  "topic": "lsm_m18",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "17 : 3 = 5 Rest ?",
+   "en": "17 ÷ 3 = 5 remainder ?",
+   "zh": "17 ÷ 3 = 5……?"
+  },
+  "answer": "2",
+  "explanation": {
+   "de": "5 · 3 = 15, 17 - 15 = 2.",
+   "en": "5 × 3 = 15, 17 - 15 = 2.",
+   "zh": "5 × 3 = 15，17 - 15 = 2。"
+  }
+ },
+ {
+  "id": "lsm_m18_q102",
+  "topic": "lsm_m18",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "74 : 9 = 8 Rest ?",
+   "en": "74 ÷ 9 = 8 remainder ?",
+   "zh": "74 ÷ 9 = 8……?"
+  },
+  "answer": "2",
+  "explanation": {
+   "de": "8 · 9 = 72, 74 - 72 = 2.",
+   "en": "8 × 9 = 72, 74 - 72 = 2.",
+   "zh": "8 × 9 = 72，74 - 72 = 2。"
+  }
+ },
+ {
+  "id": "lsm_m18_q103",
+  "topic": "lsm_m18",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "20 : 8 = 2 Rest ?",
+   "en": "20 ÷ 8 = 2 remainder ?",
+   "zh": "20 ÷ 8 = 2……?"
+  },
+  "answer": "4",
+  "explanation": {
+   "de": "2 · 8 = 16, 20 - 16 = 4.",
+   "en": "2 × 8 = 16, 20 - 16 = 4.",
+   "zh": "2 × 8 = 16，20 - 16 = 4。"
+  }
+ },
+ {
+  "id": "lsm_m18_q104",
+  "topic": "lsm_m18",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "16 : 7 = 2 Rest ?",
+   "en": "16 ÷ 7 = 2 remainder ?",
+   "zh": "16 ÷ 7 = 2……?"
+  },
+  "answer": "2",
+  "explanation": {
+   "de": "2 · 7 = 14, 16 - 14 = 2.",
+   "en": "2 × 7 = 14, 16 - 14 = 2.",
+   "zh": "2 × 7 = 14，16 - 14 = 2。"
+  }
+ },
+ {
+  "id": "lsm_m18_q105",
+  "topic": "lsm_m18",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "28 : 9 = ? Rest ? (Ergebnis und Rest mit ; trennen)",
+   "en": "28 ÷ 9 = ? remainder ? (separate them with ;)",
+   "zh": "28 ÷ 9 = ?……?（商和余数之间用分号隔开）"
+  },
+  "answer": "3,1",
+  "explanation": {
+   "de": "3 · 9 = 27, 28 - 27 = 1. Also 3 Rest 1.",
+   "en": "3 × 9 = 27, 28 - 27 = 1. So 3 remainder 1.",
+   "zh": "3 × 9 = 27，28 - 27 = 1，所以商 3 余 1。"
+  }
+ },
+ {
+  "id": "lsm_m18_q106",
+  "topic": "lsm_m18",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "35 : 4 = ? Rest ? (Ergebnis und Rest mit ; trennen)",
+   "en": "35 ÷ 4 = ? remainder ? (separate them with ;)",
+   "zh": "35 ÷ 4 = ?……?（商和余数之间用分号隔开）"
+  },
+  "answer": "8,3",
+  "explanation": {
+   "de": "8 · 4 = 32, 35 - 32 = 3. Also 8 Rest 3.",
+   "en": "8 × 4 = 32, 35 - 32 = 3. So 8 remainder 3.",
+   "zh": "8 × 4 = 32，35 - 32 = 3，所以商 8 余 3。"
+  }
+ },
+ {
+  "id": "lsm_m18_q107",
+  "topic": "lsm_m18",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "67 : 9 = ? Rest ? (Ergebnis und Rest mit ; trennen)",
+   "en": "67 ÷ 9 = ? remainder ? (separate them with ;)",
+   "zh": "67 ÷ 9 = ?……?（商和余数之间用分号隔开）"
+  },
+  "answer": "7,4",
+  "explanation": {
+   "de": "7 · 9 = 63, 67 - 63 = 4. Also 7 Rest 4.",
+   "en": "7 × 9 = 63, 67 - 63 = 4. So 7 remainder 4.",
+   "zh": "7 × 9 = 63，67 - 63 = 4，所以商 7 余 4。"
+  }
+ },
+ {
+  "id": "lsm_m18_q108",
+  "topic": "lsm_m18",
+  "level": 3,
+  "type": "numeric",
+  "prompt": {
+   "de": "47 Kinder fahren mit Autos zum Ausflug. In jedes Auto passen 6 Kinder. Wie viele Autos braucht man mindestens?",
+   "en": "47 children go on a trip by car. Each car takes 6 children. How many cars are needed at least?",
+   "zh": "47 个小朋友坐车去郊游，每辆车坐 6 人，至少需要几辆车？"
+  },
+  "answer": "8",
+  "explanation": {
+   "de": "47 : 6 = 7 Rest 5. Für die 5 übrigen Kinder braucht man noch ein Auto: 8.",
+   "en": "47 ÷ 6 = 7 remainder 5. The 5 children left over need one more car: 8.",
+   "zh": "47 ÷ 6 = 7……5，剩下的 5 人还要一辆车，所以要 8 辆。"
+  }
  },
  {
   "id": "lsm_m19_q1",
@@ -1513,6 +3785,142 @@
    "de": "18 · 24 = 18 · 20 + 18 · 4 = 360 + 72 = 432.",
    "en": "18 × 24 = 18 × 20 + 18 × 4 = 360 + 72 = 432.",
    "zh": "18 × 24 = 18 × 20 + 18 × 4 = 360 + 72 = 432。"
+  }
+ },
+ {
+  "id": "lsm_m19_q101",
+  "topic": "lsm_m19",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "355 · 3 = ?",
+   "en": "355 × 3 = ?",
+   "zh": "355 × 3 = ?"
+  },
+  "answer": "1065",
+  "explanation": {
+   "de": "Zerlegen: 300 · 3 = 900, 50 · 3 = 150, 5 · 3 = 15; zusammen 1 065.",
+   "en": "Split it up: 300 × 3 = 900, 50 × 3 = 150, 5 × 3 = 15; together 1,065.",
+   "zh": "拆开算：300 × 3 = 900，50 × 3 = 150，5 × 3 = 15，合起来是 1065。"
+  }
+ },
+ {
+  "id": "lsm_m19_q102",
+  "topic": "lsm_m19",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "391 · 7 = ?",
+   "en": "391 × 7 = ?",
+   "zh": "391 × 7 = ?"
+  },
+  "answer": "2737",
+  "explanation": {
+   "de": "Zerlegen: 300 · 7 = 2 100, 90 · 7 = 630, 1 · 7 = 7; zusammen 2 737.",
+   "en": "Split it up: 300 × 7 = 2,100, 90 × 7 = 630, 1 × 7 = 7; together 2,737.",
+   "zh": "拆开算：300 × 7 = 2100，90 × 7 = 630，1 × 7 = 7，合起来是 2737。"
+  }
+ },
+ {
+  "id": "lsm_m19_q103",
+  "topic": "lsm_m19",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "150 · 5 = ?",
+   "en": "150 × 5 = ?",
+   "zh": "150 × 5 = ?"
+  },
+  "answer": "750",
+  "explanation": {
+   "de": "Zerlegen: 100 · 5 = 500, 50 · 5 = 250, 0 · 5 = 0; zusammen 750.",
+   "en": "Split it up: 100 × 5 = 500, 50 × 5 = 250, 0 × 5 = 0; together 750.",
+   "zh": "拆开算：100 × 5 = 500，50 × 5 = 250，0 × 5 = 0，合起来是 750。"
+  }
+ },
+ {
+  "id": "lsm_m19_q104",
+  "topic": "lsm_m19",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "114 · 4 = ?",
+   "en": "114 × 4 = ?",
+   "zh": "114 × 4 = ?"
+  },
+  "answer": "456",
+  "explanation": {
+   "de": "Zerlegen: 100 · 4 = 400, 10 · 4 = 40, 4 · 4 = 16; zusammen 456.",
+   "en": "Split it up: 100 × 4 = 400, 10 × 4 = 40, 4 × 4 = 16; together 456.",
+   "zh": "拆开算：100 × 4 = 400，10 × 4 = 40，4 × 4 = 16，合起来是 456。"
+  }
+ },
+ {
+  "id": "lsm_m19_q105",
+  "topic": "lsm_m19",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "236 · 7 = ?",
+   "en": "236 × 7 = ?",
+   "zh": "236 × 7 = ?"
+  },
+  "answer": "1652",
+  "explanation": {
+   "de": "Zerlegen: 200 · 7 = 1 400, 30 · 7 = 210, 6 · 7 = 42; zusammen 1 652.",
+   "en": "Split it up: 200 × 7 = 1,400, 30 × 7 = 210, 6 × 7 = 42; together 1,652.",
+   "zh": "拆开算：200 × 7 = 1400，30 × 7 = 210，6 × 7 = 42，合起来是 1652。"
+  }
+ },
+ {
+  "id": "lsm_m19_q106",
+  "topic": "lsm_m19",
+  "level": 3,
+  "type": "numeric",
+  "prompt": {
+   "de": "40 · 20 = ?",
+   "en": "40 × 20 = ?",
+   "zh": "40 × 20 = ?"
+  },
+  "answer": "800",
+  "explanation": {
+   "de": "40 · 20 = 800 und 40 · 0 = 0; zusammen 800.",
+   "en": "40 × 20 = 800 and 40 × 0 = 0; together 800.",
+   "zh": "40 × 20 = 800，40 × 0 = 0，合起来是 800。"
+  }
+ },
+ {
+  "id": "lsm_m19_q107",
+  "topic": "lsm_m19",
+  "level": 3,
+  "type": "numeric",
+  "prompt": {
+   "de": "32 · 26 = ?",
+   "en": "32 × 26 = ?",
+   "zh": "32 × 26 = ?"
+  },
+  "answer": "832",
+  "explanation": {
+   "de": "32 · 20 = 640 und 32 · 6 = 192; zusammen 832.",
+   "en": "32 × 20 = 640 and 32 × 6 = 192; together 832.",
+   "zh": "32 × 20 = 640，32 × 6 = 192，合起来是 832。"
+  }
+ },
+ {
+  "id": "lsm_m19_q108",
+  "topic": "lsm_m19",
+  "level": 3,
+  "type": "numeric",
+  "prompt": {
+   "de": "16 · 24 = ?",
+   "en": "16 × 24 = ?",
+   "zh": "16 × 24 = ?"
+  },
+  "answer": "384",
+  "explanation": {
+   "de": "16 · 20 = 320 und 16 · 4 = 64; zusammen 384.",
+   "en": "16 × 20 = 320 and 16 × 4 = 64; together 384.",
+   "zh": "16 × 20 = 320，16 × 4 = 64，合起来是 384。"
   }
  },
  {
@@ -1610,6 +4018,142 @@
   ]
  },
  {
+  "id": "lsm_m20_q101",
+  "topic": "lsm_m20",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "915 : 3 = ?",
+   "en": "915 ÷ 3 = ?",
+   "zh": "915 ÷ 3 = ?"
+  },
+  "answer": "305",
+  "explanation": {
+   "de": "Stellenweise von links teilen. Probe: 305 · 3 = 915.",
+   "en": "Divide digit by digit from the left. Check: 305 × 3 = 915.",
+   "zh": "从最高位除起。验算：305 × 3 = 915。"
+  }
+ },
+ {
+  "id": "lsm_m20_q102",
+  "topic": "lsm_m20",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "999 : 9 = ?",
+   "en": "999 ÷ 9 = ?",
+   "zh": "999 ÷ 9 = ?"
+  },
+  "answer": "111",
+  "explanation": {
+   "de": "Stellenweise von links teilen. Probe: 111 · 9 = 999.",
+   "en": "Divide digit by digit from the left. Check: 111 × 9 = 999.",
+   "zh": "从最高位除起。验算：111 × 9 = 999。"
+  }
+ },
+ {
+  "id": "lsm_m20_q103",
+  "topic": "lsm_m20",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "357 : 3 = ?",
+   "en": "357 ÷ 3 = ?",
+   "zh": "357 ÷ 3 = ?"
+  },
+  "answer": "119",
+  "explanation": {
+   "de": "Stellenweise von links teilen. Probe: 119 · 3 = 357.",
+   "en": "Divide digit by digit from the left. Check: 119 × 3 = 357.",
+   "zh": "从最高位除起。验算：119 × 3 = 357。"
+  }
+ },
+ {
+  "id": "lsm_m20_q104",
+  "topic": "lsm_m20",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "848 : 8 = ?",
+   "en": "848 ÷ 8 = ?",
+   "zh": "848 ÷ 8 = ?"
+  },
+  "answer": "106",
+  "explanation": {
+   "de": "Stellenweise von links teilen. Probe: 106 · 8 = 848.",
+   "en": "Divide digit by digit from the left. Check: 106 × 8 = 848.",
+   "zh": "从最高位除起。验算：106 × 8 = 848。"
+  }
+ },
+ {
+  "id": "lsm_m20_q105",
+  "topic": "lsm_m20",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "846 : 6 = ?",
+   "en": "846 ÷ 6 = ?",
+   "zh": "846 ÷ 6 = ?"
+  },
+  "answer": "141",
+  "explanation": {
+   "de": "Stellenweise von links teilen. Probe: 141 · 6 = 846.",
+   "en": "Divide digit by digit from the left. Check: 141 × 6 = 846.",
+   "zh": "从最高位除起。验算：141 × 6 = 846。"
+  }
+ },
+ {
+  "id": "lsm_m20_q106",
+  "topic": "lsm_m20",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "927 : 9 = ?",
+   "en": "927 ÷ 9 = ?",
+   "zh": "927 ÷ 9 = ?"
+  },
+  "answer": "103",
+  "explanation": {
+   "de": "Stellenweise von links teilen. Probe: 103 · 9 = 927.",
+   "en": "Divide digit by digit from the left. Check: 103 × 9 = 927.",
+   "zh": "从最高位除起。验算：103 × 9 = 927。"
+  }
+ },
+ {
+  "id": "lsm_m20_q107",
+  "topic": "lsm_m20",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Emma teilt 72 Sammelkarten gerecht auf 4 Freunde auf. Wie viele bekommt jeder?",
+   "en": "Emma shares 72 trading cards fairly between 4 friends. How many does each friend get?",
+   "zh": "艾玛把 72 张卡片平均分给 4 个朋友，每人分到几张？"
+  },
+  "answer": "18",
+  "explanation": {
+   "de": "72 : 4 = 18. Probe: 18 · 4 = 72.",
+   "en": "72 ÷ 4 = 18. Check: 18 × 4 = 72.",
+   "zh": "72 ÷ 4 = 18。验算：18 × 4 = 72。"
+  }
+ },
+ {
+  "id": "lsm_m20_q108",
+  "topic": "lsm_m20",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Tim teilt 84 Sammelkarten gerecht auf 3 Freunde auf. Wie viele bekommt jeder?",
+   "en": "Tim shares 84 trading cards fairly between 3 friends. How many does each friend get?",
+   "zh": "蒂姆把 84 张卡片平均分给 3 个朋友，每人分到几张？"
+  },
+  "answer": "28",
+  "explanation": {
+   "de": "84 : 3 = 28. Probe: 28 · 3 = 84.",
+   "en": "84 ÷ 3 = 28. Check: 28 × 3 = 84.",
+   "zh": "84 ÷ 3 = 28。验算：28 × 3 = 84。"
+  }
+ },
+ {
   "id": "lsm_m25_q1",
   "topic": "lsm_m25",
   "level": 1,
@@ -1692,6 +4236,142 @@
   ]
  },
  {
+  "id": "lsm_m25_q101",
+  "topic": "lsm_m25",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "Runde 439 auf Zehner.",
+   "en": "Round 439 to the nearest ten.",
+   "zh": "把 439 四舍五入到十位，约是多少？"
+  },
+  "answer": "440",
+  "explanation": {
+   "de": "Die Ziffer rechts daneben ist 9, also aufrunden: 440.",
+   "en": "The digit to the right is 9, so round up: 440.",
+   "zh": "看下一位是 9，五入，结果是 440。"
+  }
+ },
+ {
+  "id": "lsm_m25_q102",
+  "topic": "lsm_m25",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Runde 1 802 auf Hunderter.",
+   "en": "Round 1,802 to the nearest hundred.",
+   "zh": "把 1802 四舍五入到百位，约是多少？"
+  },
+  "answer": "1800",
+  "explanation": {
+   "de": "Die Ziffer rechts daneben ist 0, also abrunden: 1 800.",
+   "en": "The digit to the right is 0, so round down: 1,800.",
+   "zh": "看下一位是 0，四舍，结果是 1800。"
+  }
+ },
+ {
+  "id": "lsm_m25_q103",
+  "topic": "lsm_m25",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Runde 60 500 auf Tausender.",
+   "en": "Round 60,500 to the nearest thousand.",
+   "zh": "把 60500 四舍五入到千位，约是多少？"
+  },
+  "answer": "61000",
+  "explanation": {
+   "de": "Die Ziffer rechts daneben ist 5, also aufrunden: 61 000.",
+   "en": "The digit to the right is 5, so round up: 61,000.",
+   "zh": "看下一位是 5，五入，结果是 61000。"
+  }
+ },
+ {
+  "id": "lsm_m25_q104",
+  "topic": "lsm_m25",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "Runde 672 auf Zehner.",
+   "en": "Round 672 to the nearest ten.",
+   "zh": "把 672 四舍五入到十位，约是多少？"
+  },
+  "answer": "670",
+  "explanation": {
+   "de": "Die Ziffer rechts daneben ist 2, also abrunden: 670.",
+   "en": "The digit to the right is 2, so round down: 670.",
+   "zh": "看下一位是 2，四舍，结果是 670。"
+  }
+ },
+ {
+  "id": "lsm_m25_q105",
+  "topic": "lsm_m25",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Runde 2 071 auf Hunderter.",
+   "en": "Round 2,071 to the nearest hundred.",
+   "zh": "把 2071 四舍五入到百位，约是多少？"
+  },
+  "answer": "2100",
+  "explanation": {
+   "de": "Die Ziffer rechts daneben ist 7, also aufrunden: 2 100.",
+   "en": "The digit to the right is 7, so round up: 2,100.",
+   "zh": "看下一位是 7，五入，结果是 2100。"
+  }
+ },
+ {
+  "id": "lsm_m25_q106",
+  "topic": "lsm_m25",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Runde 41 563 auf Tausender.",
+   "en": "Round 41,563 to the nearest thousand.",
+   "zh": "把 41563 四舍五入到千位，约是多少？"
+  },
+  "answer": "42000",
+  "explanation": {
+   "de": "Die Ziffer rechts daneben ist 5, also aufrunden: 42 000.",
+   "en": "The digit to the right is 5, so round up: 42,000.",
+   "zh": "看下一位是 5，五入，结果是 42000。"
+  }
+ },
+ {
+  "id": "lsm_m25_q107",
+  "topic": "lsm_m25",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "Runde 357 auf Zehner.",
+   "en": "Round 357 to the nearest ten.",
+   "zh": "把 357 四舍五入到十位，约是多少？"
+  },
+  "answer": "360",
+  "explanation": {
+   "de": "Die Ziffer rechts daneben ist 7, also aufrunden: 360.",
+   "en": "The digit to the right is 7, so round up: 360.",
+   "zh": "看下一位是 7，五入，结果是 360。"
+  }
+ },
+ {
+  "id": "lsm_m25_q108",
+  "topic": "lsm_m25",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Runde 9 412 auf Hunderter.",
+   "en": "Round 9,412 to the nearest hundred.",
+   "zh": "把 9412 四舍五入到百位，约是多少？"
+  },
+  "answer": "9400",
+  "explanation": {
+   "de": "Die Ziffer rechts daneben ist 1, also abrunden: 9 400.",
+   "en": "The digit to the right is 1, so round down: 9,400.",
+   "zh": "看下一位是 1，四舍，结果是 9400。"
+  }
+ },
+ {
   "id": "lsm_m26_q1",
   "topic": "lsm_m26",
   "level": 1,
@@ -1772,6 +4452,187 @@
    "en": "Multiples of 4: 4, 8, 12 … multiples of 6: 6, 12 … The first common one is 12.",
    "zh": "4 的倍数：4、8、12……；6 的倍数：6、12……；最小公倍数是 12。"
   }
+ },
+ {
+  "id": "lsm_m26_q101",
+  "topic": "lsm_m26",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Was ist das kleinste gemeinsame Vielfache von 6 und 8?",
+   "en": "What is the lowest common multiple of 6 and 8?",
+   "zh": "6 和 8 的最小公倍数是多少？"
+  },
+  "answer": "24",
+  "explanation": {
+   "de": "Vielfache von 6: 6, 12, 18, 24. Vielfache von 8: 8, 16, 24. Das erste gemeinsame ist 24.",
+   "en": "Multiples of 6: 6, 12, 18, 24. Multiples of 8: 8, 16, 24. The first one they share is 24.",
+   "zh": "6 的倍数：6, 12, 18, 24；8 的倍数：8, 16, 24。第一个相同的是 24。"
+  }
+ },
+ {
+  "id": "lsm_m26_q102",
+  "topic": "lsm_m26",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Was ist das kleinste gemeinsame Vielfache von 5 und 6?",
+   "en": "What is the lowest common multiple of 5 and 6?",
+   "zh": "5 和 6 的最小公倍数是多少？"
+  },
+  "answer": "30",
+  "explanation": {
+   "de": "Vielfache von 5: 5, 10, 15, 20, 25, 30. Vielfache von 6: 6, 12, 18, 24, 30. Das erste gemeinsame ist 30.",
+   "en": "Multiples of 5: 5, 10, 15, 20, 25, 30. Multiples of 6: 6, 12, 18, 24, 30. The first one they share is 30.",
+   "zh": "5 的倍数：5, 10, 15, 20, 25, 30；6 的倍数：6, 12, 18, 24, 30。第一个相同的是 30。"
+  }
+ },
+ {
+  "id": "lsm_m26_q103",
+  "topic": "lsm_m26",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Was ist das kleinste gemeinsame Vielfache von 2 und 8?",
+   "en": "What is the lowest common multiple of 2 and 8?",
+   "zh": "2 和 8 的最小公倍数是多少？"
+  },
+  "answer": "8",
+  "explanation": {
+   "de": "Vielfache von 2: 2, 4, 6, 8. Vielfache von 8: 8. Das erste gemeinsame ist 8.",
+   "en": "Multiples of 2: 2, 4, 6, 8. Multiples of 8: 8. The first one they share is 8.",
+   "zh": "2 的倍数：2, 4, 6, 8；8 的倍数：8。第一个相同的是 8。"
+  }
+ },
+ {
+  "id": "lsm_m26_q104",
+  "topic": "lsm_m26",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Wie viele Teiler hat die Zahl 18?",
+   "en": "How many factors does 18 have?",
+   "zh": "18 有几个因数？"
+  },
+  "answer": "6",
+  "explanation": {
+   "de": "Die Teiler von 18 sind 1, 2, 3, 6, 9, 18. Das sind 6.",
+   "en": "The factors of 18 are 1, 2, 3, 6, 9, 18. That is 6.",
+   "zh": "18 的因数有 1、2、3、6、9、18，一共 6 个。"
+  }
+ },
+ {
+  "id": "lsm_m26_q105",
+  "topic": "lsm_m26",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Wie viele Teiler hat die Zahl 8?",
+   "en": "How many factors does 8 have?",
+   "zh": "8 有几个因数？"
+  },
+  "answer": "4",
+  "explanation": {
+   "de": "Die Teiler von 8 sind 1, 2, 4, 8. Das sind 4.",
+   "en": "The factors of 8 are 1, 2, 4, 8. That is 4.",
+   "zh": "8 的因数有 1、2、4、8，一共 4 个。"
+  }
+ },
+ {
+  "id": "lsm_m26_q106",
+  "topic": "lsm_m26",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "Wie heißt das 5. Vielfache von 7? (7 ist das erste)",
+   "en": "What is the 5th multiple of 7? (7 is the first)",
+   "zh": "7 的第 5 个倍数是多少？（7 是第 1 个）"
+  },
+  "answer": "35",
+  "explanation": {
+   "de": "5 · 7 = 35.",
+   "en": "5 × 7 = 35.",
+   "zh": "5 × 7 = 35。"
+  }
+ },
+ {
+  "id": "lsm_m26_q107",
+  "topic": "lsm_m26",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "Wie heißt das 4. Vielfache von 6? (6 ist das erste)",
+   "en": "What is the 4th multiple of 6? (6 is the first)",
+   "zh": "6 的第 4 个倍数是多少？（6 是第 1 个）"
+  },
+  "answer": "24",
+  "explanation": {
+   "de": "4 · 6 = 24.",
+   "en": "4 × 6 = 24.",
+   "zh": "4 × 6 = 24。"
+  }
+ },
+ {
+  "id": "lsm_m26_q108",
+  "topic": "lsm_m26",
+  "level": 1,
+  "type": "choice",
+  "prompt": {
+   "de": "Welche Zahl ist ein Teiler von 30?",
+   "en": "Which number is a factor of 30?",
+   "zh": "哪个数是 30 的因数？"
+  },
+  "answer": "A",
+  "explanation": {
+   "de": "30 : 3 = 10 ohne Rest.",
+   "en": "30 ÷ 3 = 10 with no remainder.",
+   "zh": "30 ÷ 3 = 10，没有余数。"
+  },
+  "choices": [
+   {
+    "key": "A",
+    "text": "3"
+   },
+   {
+    "key": "B",
+    "text": "29"
+   },
+   {
+    "key": "C",
+    "text": "4"
+   }
+  ]
+ },
+ {
+  "id": "lsm_m26_q109",
+  "topic": "lsm_m26",
+  "level": 1,
+  "type": "choice",
+  "prompt": {
+   "de": "Welche Zahl ist ein Teiler von 24?",
+   "en": "Which number is a factor of 24?",
+   "zh": "哪个数是 24 的因数？"
+  },
+  "answer": "C",
+  "explanation": {
+   "de": "24 : 3 = 8 ohne Rest.",
+   "en": "24 ÷ 3 = 8 with no remainder.",
+   "zh": "24 ÷ 3 = 8，没有余数。"
+  },
+  "choices": [
+   {
+    "key": "A",
+    "text": "7"
+   },
+   {
+    "key": "B",
+    "text": "23"
+   },
+   {
+    "key": "C",
+    "text": "3"
+   }
+  ]
  },
  {
   "id": "lsm_m13_q1",
@@ -1876,6 +4737,172 @@
   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 70\"><rect x=\"10.0\" y=\"10\" width=\"27.5\" height=\"50\" fill=\"currentColor\" fill-opacity=\"0.35\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"37.5\" y=\"10\" width=\"27.5\" height=\"50\" fill=\"currentColor\" fill-opacity=\"0.35\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"65.0\" y=\"10\" width=\"27.5\" height=\"50\" fill=\"currentColor\" fill-opacity=\"0.35\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"92.5\" y=\"10\" width=\"27.5\" height=\"50\" fill=\"currentColor\" fill-opacity=\"0\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"120.0\" y=\"10\" width=\"27.5\" height=\"50\" fill=\"currentColor\" fill-opacity=\"0\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"147.5\" y=\"10\" width=\"27.5\" height=\"50\" fill=\"currentColor\" fill-opacity=\"0\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"175.0\" y=\"10\" width=\"27.5\" height=\"50\" fill=\"currentColor\" fill-opacity=\"0\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"202.5\" y=\"10\" width=\"27.5\" height=\"50\" fill=\"currentColor\" fill-opacity=\"0\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>"
  },
  {
+  "id": "lsm_m13_q101",
+  "topic": "lsm_m13",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "Ein Kuchen wird in 10 gleich große Stücke geteilt. 6 Stücke werden gegessen. Welcher Bruchteil wurde gegessen?",
+   "en": "A cake is cut into 10 equal pieces. 6 pieces are eaten. What fraction was eaten?",
+   "zh": "一块蛋糕平均分成 10 份，吃掉了 6 份。吃掉的是几分之几？"
+  },
+  "answer": "6/10",
+  "explanation": {
+   "de": "6 von 10 gleichen Teilen: 6/10.",
+   "en": "6 out of 10 equal parts: 6/10.",
+   "zh": "10 份里的 6 份是 6/10。"
+  }
+ },
+ {
+  "id": "lsm_m13_q102",
+  "topic": "lsm_m13",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "Eine Schokoladentafel wird in 9 gleich große Stücke geteilt. 7 Stücke werden gegessen. Welcher Bruchteil wurde gegessen?",
+   "en": "A chocolate bar is cut into 9 equal pieces. 7 pieces are eaten. What fraction was eaten?",
+   "zh": "一块巧克力平均分成 9 份，吃掉了 7 份。吃掉的是几分之几？"
+  },
+  "answer": "7/9",
+  "explanation": {
+   "de": "7 von 9 gleichen Teilen: 7/9.",
+   "en": "7 out of 9 equal parts: 7/9.",
+   "zh": "9 份里的 7 份是 7/9。"
+  }
+ },
+ {
+  "id": "lsm_m13_q103",
+  "topic": "lsm_m13",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "Eine Schokoladentafel wird in 10 gleich große Stücke geteilt. 3 Stücke werden gegessen. Welcher Bruchteil wurde gegessen?",
+   "en": "A chocolate bar is cut into 10 equal pieces. 3 pieces are eaten. What fraction was eaten?",
+   "zh": "一块巧克力平均分成 10 份，吃掉了 3 份。吃掉的是几分之几？"
+  },
+  "answer": "3/10",
+  "explanation": {
+   "de": "3 von 10 gleichen Teilen: 3/10.",
+   "en": "3 out of 10 equal parts: 3/10.",
+   "zh": "10 份里的 3 份是 3/10。"
+  }
+ },
+ {
+  "id": "lsm_m13_q104",
+  "topic": "lsm_m13",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "Wie heißt der Zähler von 7/10?",
+   "en": "What is the numerator of 7/10?",
+   "zh": "7/10 的分子是几？"
+  },
+  "answer": "7",
+  "explanation": {
+   "de": "Der Zähler steht oben (7), der Nenner unten (10).",
+   "en": "The numerator is on top (7), the denominator at the bottom (10).",
+   "zh": "分子在上面（7），分母在下面（10）。"
+  }
+ },
+ {
+  "id": "lsm_m13_q105",
+  "topic": "lsm_m13",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "Wie heißt der Zähler von 3/8?",
+   "en": "What is the numerator of 3/8?",
+   "zh": "3/8 的分子是几？"
+  },
+  "answer": "3",
+  "explanation": {
+   "de": "Der Zähler steht oben (3), der Nenner unten (8).",
+   "en": "The numerator is on top (3), the denominator at the bottom (8).",
+   "zh": "分子在上面（3），分母在下面（8）。"
+  }
+ },
+ {
+  "id": "lsm_m13_q106",
+  "topic": "lsm_m13",
+  "level": 2,
+  "type": "choice",
+  "prompt": {
+   "de": "Was ist größer: 1/2 oder 1/5?",
+   "en": "Which is larger: 1/2 or 1/5?",
+   "zh": "1/2 和 1/5 哪个大？"
+  },
+  "answer": "A",
+  "explanation": {
+   "de": "Bei weniger Teilen ist jedes Teil größer: 1/2 ist größer als 1/5.",
+   "en": "Fewer parts means each part is bigger: 1/2 is larger than 1/5.",
+   "zh": "分的份数越少，每份越大：1/2 比 1/5 大。"
+  },
+  "choices": [
+   {
+    "key": "A",
+    "text": "1/2"
+   },
+   {
+    "key": "B",
+    "text": "1/5"
+   }
+  ]
+ },
+ {
+  "id": "lsm_m13_q107",
+  "topic": "lsm_m13",
+  "level": 2,
+  "type": "choice",
+  "prompt": {
+   "de": "Was ist größer: 1/3 oder 1/8?",
+   "en": "Which is larger: 1/3 or 1/8?",
+   "zh": "1/3 和 1/8 哪个大？"
+  },
+  "answer": "A",
+  "explanation": {
+   "de": "Bei weniger Teilen ist jedes Teil größer: 1/3 ist größer als 1/8.",
+   "en": "Fewer parts means each part is bigger: 1/3 is larger than 1/8.",
+   "zh": "分的份数越少，每份越大：1/3 比 1/8 大。"
+  },
+  "choices": [
+   {
+    "key": "A",
+    "text": "1/3"
+   },
+   {
+    "key": "B",
+    "text": "1/8"
+   }
+  ]
+ },
+ {
+  "id": "lsm_m13_q108",
+  "topic": "lsm_m13",
+  "level": 2,
+  "type": "choice",
+  "prompt": {
+   "de": "Was ist größer: 1/7 oder 1/9?",
+   "en": "Which is larger: 1/7 or 1/9?",
+   "zh": "1/7 和 1/9 哪个大？"
+  },
+  "answer": "A",
+  "explanation": {
+   "de": "Bei weniger Teilen ist jedes Teil größer: 1/7 ist größer als 1/9.",
+   "en": "Fewer parts means each part is bigger: 1/7 is larger than 1/9.",
+   "zh": "分的份数越少，每份越大：1/7 比 1/9 大。"
+  },
+  "choices": [
+   {
+    "key": "A",
+    "text": "1/7"
+   },
+   {
+    "key": "B",
+    "text": "1/9"
+   }
+  ]
+ },
+ {
   "id": "lsm_m14_q1",
   "topic": "lsm_m14",
   "level": 1,
@@ -1941,6 +4968,142 @@
    "de": "1 ist so viel wie 5/5. 5/5 - 3/5 = 2/5.",
    "en": "1 is the same as 5/5. 5/5 - 3/5 = 2/5.",
    "zh": "把 1 看成 5/5，5/5 - 3/5 = 2/5。"
+  }
+ },
+ {
+  "id": "lsm_m14_q101",
+  "topic": "lsm_m14",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "8/12 + 2/12 = ?",
+   "en": "8/12 + 2/12 = ?",
+   "zh": "8/12 + 2/12 = ?"
+  },
+  "answer": "10/12",
+  "explanation": {
+   "de": "Gleicher Nenner: nur die Zähler addieren, 8 + 2 = 10. Ergebnis 10/12.",
+   "en": "Same denominator: just add the numerators, 8 + 2 = 10. Result 10/12.",
+   "zh": "分母相同，分子相加：8 + 2 = 10，结果是 10/12。"
+  }
+ },
+ {
+  "id": "lsm_m14_q102",
+  "topic": "lsm_m14",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "2/7 + 2/7 = ?",
+   "en": "2/7 + 2/7 = ?",
+   "zh": "2/7 + 2/7 = ?"
+  },
+  "answer": "4/7",
+  "explanation": {
+   "de": "Gleicher Nenner: nur die Zähler addieren, 2 + 2 = 4. Ergebnis 4/7.",
+   "en": "Same denominator: just add the numerators, 2 + 2 = 4. Result 4/7.",
+   "zh": "分母相同，分子相加：2 + 2 = 4，结果是 4/7。"
+  }
+ },
+ {
+  "id": "lsm_m14_q103",
+  "topic": "lsm_m14",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "2/11 + 6/11 = ?",
+   "en": "2/11 + 6/11 = ?",
+   "zh": "2/11 + 6/11 = ?"
+  },
+  "answer": "8/11",
+  "explanation": {
+   "de": "Gleicher Nenner: nur die Zähler addieren, 2 + 6 = 8. Ergebnis 8/11.",
+   "en": "Same denominator: just add the numerators, 2 + 6 = 8. Result 8/11.",
+   "zh": "分母相同，分子相加：2 + 6 = 8，结果是 8/11。"
+  }
+ },
+ {
+  "id": "lsm_m14_q104",
+  "topic": "lsm_m14",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "8/12 + 3/12 = ?",
+   "en": "8/12 + 3/12 = ?",
+   "zh": "8/12 + 3/12 = ?"
+  },
+  "answer": "11/12",
+  "explanation": {
+   "de": "Gleicher Nenner: nur die Zähler addieren, 8 + 3 = 11. Ergebnis 11/12.",
+   "en": "Same denominator: just add the numerators, 8 + 3 = 11. Result 11/12.",
+   "zh": "分母相同，分子相加：8 + 3 = 11，结果是 11/12。"
+  }
+ },
+ {
+  "id": "lsm_m14_q105",
+  "topic": "lsm_m14",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "4/6 + 1/6 = ?",
+   "en": "4/6 + 1/6 = ?",
+   "zh": "4/6 + 1/6 = ?"
+  },
+  "answer": "5/6",
+  "explanation": {
+   "de": "Gleicher Nenner: nur die Zähler addieren, 4 + 1 = 5. Ergebnis 5/6.",
+   "en": "Same denominator: just add the numerators, 4 + 1 = 5. Result 5/6.",
+   "zh": "分母相同，分子相加：4 + 1 = 5，结果是 5/6。"
+  }
+ },
+ {
+  "id": "lsm_m14_q106",
+  "topic": "lsm_m14",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "8/8 - 2/8 = ?",
+   "en": "8/8 - 2/8 = ?",
+   "zh": "8/8 - 2/8 = ?"
+  },
+  "answer": "6/8",
+  "explanation": {
+   "de": "Gleicher Nenner: nur die Zähler subtrahieren, 8 - 2 = 6. Ergebnis 6/8.",
+   "en": "Same denominator: just subtract the numerators, 8 - 2 = 6. Result 6/8.",
+   "zh": "分母相同，分子相减：8 - 2 = 6，结果是 6/8。"
+  }
+ },
+ {
+  "id": "lsm_m14_q107",
+  "topic": "lsm_m14",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "6/8 - 2/8 = ?",
+   "en": "6/8 - 2/8 = ?",
+   "zh": "6/8 - 2/8 = ?"
+  },
+  "answer": "4/8",
+  "explanation": {
+   "de": "Gleicher Nenner: nur die Zähler subtrahieren, 6 - 2 = 4. Ergebnis 4/8.",
+   "en": "Same denominator: just subtract the numerators, 6 - 2 = 4. Result 4/8.",
+   "zh": "分母相同，分子相减：6 - 2 = 4，结果是 4/8。"
+  }
+ },
+ {
+  "id": "lsm_m14_q108",
+  "topic": "lsm_m14",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "4/6 - 3/6 = ?",
+   "en": "4/6 - 3/6 = ?",
+   "zh": "4/6 - 3/6 = ?"
+  },
+  "answer": "1/6",
+  "explanation": {
+   "de": "Gleicher Nenner: nur die Zähler subtrahieren, 4 - 3 = 1. Ergebnis 1/6.",
+   "en": "Same denominator: just subtract the numerators, 4 - 3 = 1. Result 1/6.",
+   "zh": "分母相同，分子相减：4 - 3 = 1，结果是 1/6。"
   }
  },
  {
@@ -2026,6 +5189,156 @@
   }
  },
  {
+  "id": "lsm_m21_q101",
+  "topic": "lsm_m21",
+  "level": 2,
+  "type": "short",
+  "prompt": {
+   "de": "Kürze 35/40 vollständig.",
+   "en": "Simplify 35/40 as far as possible.",
+   "zh": "把 35/40 约成最简分数。"
+  },
+  "answer": "7/8",
+  "explanation": {
+   "de": "Zähler und Nenner durch 5 teilen: 7/8.",
+   "en": "Divide top and bottom by 5: 7/8.",
+   "zh": "分子分母同时除以 5：7/8。"
+  }
+ },
+ {
+  "id": "lsm_m21_q102",
+  "topic": "lsm_m21",
+  "level": 2,
+  "type": "short",
+  "prompt": {
+   "de": "Kürze 12/16 vollständig.",
+   "en": "Simplify 12/16 as far as possible.",
+   "zh": "把 12/16 约成最简分数。"
+  },
+  "answer": "3/4",
+  "explanation": {
+   "de": "Zähler und Nenner durch 4 teilen: 3/4.",
+   "en": "Divide top and bottom by 4: 3/4.",
+   "zh": "分子分母同时除以 4：3/4。"
+  }
+ },
+ {
+  "id": "lsm_m21_q103",
+  "topic": "lsm_m21",
+  "level": 2,
+  "type": "short",
+  "prompt": {
+   "de": "Kürze 2/18 vollständig.",
+   "en": "Simplify 2/18 as far as possible.",
+   "zh": "把 2/18 约成最简分数。"
+  },
+  "answer": "1/9",
+  "explanation": {
+   "de": "Zähler und Nenner durch 2 teilen: 1/9.",
+   "en": "Divide top and bottom by 2: 1/9.",
+   "zh": "分子分母同时除以 2：1/9。"
+  }
+ },
+ {
+  "id": "lsm_m21_q104",
+  "topic": "lsm_m21",
+  "level": 2,
+  "type": "short",
+  "prompt": {
+   "de": "Kürze 25/40 vollständig.",
+   "en": "Simplify 25/40 as far as possible.",
+   "zh": "把 25/40 约成最简分数。"
+  },
+  "answer": "5/8",
+  "explanation": {
+   "de": "Zähler und Nenner durch 5 teilen: 5/8.",
+   "en": "Divide top and bottom by 5: 5/8.",
+   "zh": "分子分母同时除以 5：5/8。"
+  }
+ },
+ {
+  "id": "lsm_m21_q105",
+  "topic": "lsm_m21",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "Erweitere 1/9 auf den Nenner 45. Wie heißt der Zähler?",
+   "en": "Expand 1/9 to the denominator 45. What is the numerator?",
+   "zh": "把 1/9 扩分成分母是 45 的分数，分子是几？"
+  },
+  "answer": "5",
+  "explanation": {
+   "de": "9 · 5 = 45, also auch den Zähler mal 5: 1 · 5 = 5.",
+   "en": "9 × 5 = 45, so multiply the numerator by 5 too: 1 × 5 = 5.",
+   "zh": "9 × 5 = 45，分子也乘 5：1 × 5 = 5。"
+  }
+ },
+ {
+  "id": "lsm_m21_q106",
+  "topic": "lsm_m21",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "Erweitere 3/4 auf den Nenner 20. Wie heißt der Zähler?",
+   "en": "Expand 3/4 to the denominator 20. What is the numerator?",
+   "zh": "把 3/4 扩分成分母是 20 的分数，分子是几？"
+  },
+  "answer": "15",
+  "explanation": {
+   "de": "4 · 5 = 20, also auch den Zähler mal 5: 3 · 5 = 15.",
+   "en": "4 × 5 = 20, so multiply the numerator by 5 too: 3 × 5 = 15.",
+   "zh": "4 × 5 = 20，分子也乘 5：3 × 5 = 15。"
+  }
+ },
+ {
+  "id": "lsm_m21_q107",
+  "topic": "lsm_m21",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "Erweitere 8/9 auf den Nenner 36. Wie heißt der Zähler?",
+   "en": "Expand 8/9 to the denominator 36. What is the numerator?",
+   "zh": "把 8/9 扩分成分母是 36 的分数，分子是几？"
+  },
+  "answer": "32",
+  "explanation": {
+   "de": "9 · 4 = 36, also auch den Zähler mal 4: 8 · 4 = 32.",
+   "en": "9 × 4 = 36, so multiply the numerator by 4 too: 8 × 4 = 32.",
+   "zh": "9 × 4 = 36，分子也乘 4：8 × 4 = 32。"
+  }
+ },
+ {
+  "id": "lsm_m21_q108",
+  "topic": "lsm_m21",
+  "level": 2,
+  "type": "choice",
+  "prompt": {
+   "de": "Welcher Bruch ist genauso groß wie 3/7?",
+   "en": "Which fraction is equal to 3/7?",
+   "zh": "哪个分数和 3/7 相等？"
+  },
+  "answer": "B",
+  "explanation": {
+   "de": "Zähler und Nenner mit 3 malnehmen: 9/21.",
+   "en": "Multiply top and bottom by 3: 9/21.",
+   "zh": "分子分母同时乘 3：9/21。"
+  },
+  "choices": [
+   {
+    "key": "A",
+    "text": "16/35"
+   },
+   {
+    "key": "B",
+    "text": "9/21"
+   },
+   {
+    "key": "C",
+    "text": "7/11"
+   }
+  ]
+ },
+ {
   "id": "lsm_m24_q1",
   "topic": "lsm_m24",
   "level": 1,
@@ -2106,6 +5419,227 @@
     "text": "48"
    }
   ]
+ },
+ {
+  "id": "lsm_m24_q101",
+  "topic": "lsm_m24",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "1/4 + 1/5 = ?",
+   "en": "1/4 + 1/5 = ?",
+   "zh": "1/4 + 1/5 = ?"
+  },
+  "answer": "9/20",
+  "explanation": {
+   "de": "Hauptnenner 20: 5/20 + 4/20 = 9/20.",
+   "en": "Common denominator 20: 5/20 + 4/20 = 9/20.",
+   "zh": "通分成 20：5/20 + 4/20 = 9/20。"
+  }
+ },
+ {
+  "id": "lsm_m24_q102",
+  "topic": "lsm_m24",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "2/5 + 3/10 = ?",
+   "en": "2/5 + 3/10 = ?",
+   "zh": "2/5 + 3/10 = ?"
+  },
+  "answer": "7/10",
+  "explanation": {
+   "de": "Hauptnenner 10: 4/10 + 3/10 = 7/10.",
+   "en": "Common denominator 10: 4/10 + 3/10 = 7/10.",
+   "zh": "通分成 10：4/10 + 3/10 = 7/10。"
+  }
+ },
+ {
+  "id": "lsm_m24_q103",
+  "topic": "lsm_m24",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "1/5 + 1/10 = ?",
+   "en": "1/5 + 1/10 = ?",
+   "zh": "1/5 + 1/10 = ?"
+  },
+  "answer": "3/10",
+  "explanation": {
+   "de": "Hauptnenner 10: 2/10 + 1/10 = 3/10.",
+   "en": "Common denominator 10: 2/10 + 1/10 = 3/10.",
+   "zh": "通分成 10：2/10 + 1/10 = 3/10。"
+  }
+ },
+ {
+  "id": "lsm_m24_q104",
+  "topic": "lsm_m24",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "3/5 + 1/10 = ?",
+   "en": "3/5 + 1/10 = ?",
+   "zh": "3/5 + 1/10 = ?"
+  },
+  "answer": "7/10",
+  "explanation": {
+   "de": "Hauptnenner 10: 6/10 + 1/10 = 7/10.",
+   "en": "Common denominator 10: 6/10 + 1/10 = 7/10.",
+   "zh": "通分成 10：6/10 + 1/10 = 7/10。"
+  }
+ },
+ {
+  "id": "lsm_m24_q105",
+  "topic": "lsm_m24",
+  "level": 3,
+  "type": "numeric",
+  "prompt": {
+   "de": "4/5 - 2/3 = ?",
+   "en": "4/5 - 2/3 = ?",
+   "zh": "4/5 - 2/3 = ?"
+  },
+  "answer": "2/15",
+  "explanation": {
+   "de": "Hauptnenner 15: 12/15 - 10/15 = 2/15.",
+   "en": "Common denominator 15: 12/15 - 10/15 = 2/15.",
+   "zh": "通分成 15：12/15 - 10/15 = 2/15。"
+  }
+ },
+ {
+  "id": "lsm_m24_q106",
+  "topic": "lsm_m24",
+  "level": 3,
+  "type": "numeric",
+  "prompt": {
+   "de": "7/8 - 2/3 = ?",
+   "en": "7/8 - 2/3 = ?",
+   "zh": "7/8 - 2/3 = ?"
+  },
+  "answer": "5/24",
+  "explanation": {
+   "de": "Hauptnenner 24: 21/24 - 16/24 = 5/24.",
+   "en": "Common denominator 24: 21/24 - 16/24 = 5/24.",
+   "zh": "通分成 24：21/24 - 16/24 = 5/24。"
+  }
+ },
+ {
+  "id": "lsm_m24_q107",
+  "topic": "lsm_m24",
+  "level": 3,
+  "type": "numeric",
+  "prompt": {
+   "de": "3/4 - 1/12 = ?",
+   "en": "3/4 - 1/12 = ?",
+   "zh": "3/4 - 1/12 = ?"
+  },
+  "answer": "2/3",
+  "explanation": {
+   "de": "Hauptnenner 12: 9/12 - 1/12 = 8/12 = 2/3 (gekürzt).",
+   "en": "Common denominator 12: 9/12 - 1/12 = 8/12 = 2/3 (simplified).",
+   "zh": "通分成 12：9/12 - 1/12 = 8/12 = 2/3（约分）。"
+  }
+ },
+ {
+  "id": "lsm_m24_q108",
+  "topic": "lsm_m24",
+  "level": 3,
+  "type": "numeric",
+  "prompt": {
+   "de": "1/3 - 1/5 = ?",
+   "en": "1/3 - 1/5 = ?",
+   "zh": "1/3 - 1/5 = ?"
+  },
+  "answer": "2/15",
+  "explanation": {
+   "de": "Hauptnenner 15: 5/15 - 3/15 = 2/15.",
+   "en": "Common denominator 15: 5/15 - 3/15 = 2/15.",
+   "zh": "通分成 15：5/15 - 3/15 = 2/15。"
+  }
+ },
+ {
+  "id": "lsm_m24_q109",
+  "topic": "lsm_m24",
+  "level": 3,
+  "type": "numeric",
+  "prompt": {
+   "de": "1/2 - 1/4 = ?",
+   "en": "1/2 - 1/4 = ?",
+   "zh": "1/2 - 1/4 = ?"
+  },
+  "answer": "1/4",
+  "explanation": {
+   "de": "Hauptnenner 4: 2/4 - 1/4 = 1/4.",
+   "en": "Common denominator 4: 2/4 - 1/4 = 1/4.",
+   "zh": "通分成 4：2/4 - 1/4 = 1/4。"
+  }
+ },
+ {
+  "id": "lsm_m24_q110",
+  "topic": "lsm_m24",
+  "level": 3,
+  "type": "numeric",
+  "prompt": {
+   "de": "3/4 - 1/6 = ?",
+   "en": "3/4 - 1/6 = ?",
+   "zh": "3/4 - 1/6 = ?"
+  },
+  "answer": "7/12",
+  "explanation": {
+   "de": "Hauptnenner 12: 9/12 - 2/12 = 7/12.",
+   "en": "Common denominator 12: 9/12 - 2/12 = 7/12.",
+   "zh": "通分成 12：9/12 - 2/12 = 7/12。"
+  }
+ },
+ {
+  "id": "lsm_m24_q111",
+  "topic": "lsm_m24",
+  "level": 3,
+  "type": "numeric",
+  "prompt": {
+   "de": "3/4 - 1/5 = ?",
+   "en": "3/4 - 1/5 = ?",
+   "zh": "3/4 - 1/5 = ?"
+  },
+  "answer": "11/20",
+  "explanation": {
+   "de": "Hauptnenner 20: 15/20 - 4/20 = 11/20.",
+   "en": "Common denominator 20: 15/20 - 4/20 = 11/20.",
+   "zh": "通分成 20：15/20 - 4/20 = 11/20。"
+  }
+ },
+ {
+  "id": "lsm_m24_q112",
+  "topic": "lsm_m24",
+  "level": 3,
+  "type": "numeric",
+  "prompt": {
+   "de": "5/6 - 3/4 = ?",
+   "en": "5/6 - 3/4 = ?",
+   "zh": "5/6 - 3/4 = ?"
+  },
+  "answer": "1/12",
+  "explanation": {
+   "de": "Hauptnenner 12: 10/12 - 9/12 = 1/12.",
+   "en": "Common denominator 12: 10/12 - 9/12 = 1/12.",
+   "zh": "通分成 12：10/12 - 9/12 = 1/12。"
+  }
+ },
+ {
+  "id": "lsm_m24_q113",
+  "topic": "lsm_m24",
+  "level": 3,
+  "type": "numeric",
+  "prompt": {
+   "de": "5/6 - 2/3 = ?",
+   "en": "5/6 - 2/3 = ?",
+   "zh": "5/6 - 2/3 = ?"
+  },
+  "answer": "1/6",
+  "explanation": {
+   "de": "Hauptnenner 6: 5/6 - 4/6 = 1/6.",
+   "en": "Common denominator 6: 5/6 - 4/6 = 1/6.",
+   "zh": "通分成 6：5/6 - 4/6 = 1/6。"
+  }
  },
  {
   "id": "lsm_m22_q1",
@@ -2202,6 +5736,108 @@
   }
  },
  {
+  "id": "lsm_m22_q101",
+  "topic": "lsm_m22",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "Schreibe 6 Zehntel als Dezimalzahl.",
+   "en": "Write 6 tenths as a decimal.",
+   "zh": "把 6 个十分之一写成小数。"
+  },
+  "answer": "0.6",
+  "explanation": {
+   "de": "6 Zehntel = 0,6.",
+   "en": "6 tenths = 0.6.",
+   "zh": "6 个十分之一是 0.6。"
+  }
+ },
+ {
+  "id": "lsm_m22_q102",
+  "topic": "lsm_m22",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "Schreibe 5 Zehntel als Dezimalzahl.",
+   "en": "Write 5 tenths as a decimal.",
+   "zh": "把 5 个十分之一写成小数。"
+  },
+  "answer": "0.5",
+  "explanation": {
+   "de": "5 Zehntel = 0,5.",
+   "en": "5 tenths = 0.5.",
+   "zh": "5 个十分之一是 0.5。"
+  }
+ },
+ {
+  "id": "lsm_m22_q103",
+  "topic": "lsm_m22",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Schreibe 14 Hundertstel als Dezimalzahl.",
+   "en": "Write 14 hundredths as a decimal.",
+   "zh": "把 14 个百分之一写成小数。"
+  },
+  "answer": "0.14",
+  "explanation": {
+   "de": "14 Hundertstel = 0,14.",
+   "en": "14 hundredths = 0.14.",
+   "zh": "14 个百分之一是 0.14。"
+  }
+ },
+ {
+  "id": "lsm_m22_q104",
+  "topic": "lsm_m22",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Schreibe 17 Hundertstel als Dezimalzahl.",
+   "en": "Write 17 hundredths as a decimal.",
+   "zh": "把 17 个百分之一写成小数。"
+  },
+  "answer": "0.17",
+  "explanation": {
+   "de": "17 Hundertstel = 0,17.",
+   "en": "17 hundredths = 0.17.",
+   "zh": "17 个百分之一是 0.17。"
+  }
+ },
+ {
+  "id": "lsm_m22_q105",
+  "topic": "lsm_m22",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Schreibe 3/4 als Dezimalzahl.",
+   "en": "Write 3/4 as a decimal.",
+   "zh": "把 3/4 写成小数。"
+  },
+  "answer": "0.75",
+  "explanation": {
+   "de": "3/4 = 75/100 = 0,75.",
+   "en": "3/4 = 75/100 = 0.75.",
+   "zh": "3/4 = 75/100 = 0.75。"
+  }
+ },
+ {
+  "id": "lsm_m22_q106",
+  "topic": "lsm_m22",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Schreibe 4/5 als Dezimalzahl.",
+   "en": "Write 4/5 as a decimal.",
+   "zh": "把 4/5 写成小数。"
+  },
+  "answer": "0.8",
+  "explanation": {
+   "de": "4/5 = 80/100 = 0,8.",
+   "en": "4/5 = 80/100 = 0.8.",
+   "zh": "4/5 = 80/100 = 0.8。"
+  }
+ },
+ {
   "id": "lsm_m23_q1",
   "topic": "lsm_m23",
   "level": 1,
@@ -2294,5 +5930,158 @@
     }
    }
   ]
+ },
+ {
+  "id": "lsm_m23_q101",
+  "topic": "lsm_m23",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "5,4 + 0,8 = ?",
+   "en": "5.4 + 0.8 = ?",
+   "zh": "5.4 + 0.8 = ?"
+  },
+  "answer": "6.2",
+  "explanation": {
+   "de": "Komma unter Komma schreiben, dann stellenweise rechnen: 5,4 + 0,8 = 6,2.",
+   "en": "Line up the decimal points, then calculate column by column: 5.4 + 0.8 = 6.2.",
+   "zh": "小数点对齐，再逐位计算：5.4 + 0.8 = 6.2。"
+  }
+ },
+ {
+  "id": "lsm_m23_q102",
+  "topic": "lsm_m23",
+  "level": 1,
+  "type": "numeric",
+  "prompt": {
+   "de": "3,5 + 8,9 = ?",
+   "en": "3.5 + 8.9 = ?",
+   "zh": "3.5 + 8.9 = ?"
+  },
+  "answer": "12.4",
+  "explanation": {
+   "de": "Komma unter Komma schreiben, dann stellenweise rechnen: 3,5 + 8,9 = 12,4.",
+   "en": "Line up the decimal points, then calculate column by column: 3.5 + 8.9 = 12.4.",
+   "zh": "小数点对齐，再逐位计算：3.5 + 8.9 = 12.4。"
+  }
+ },
+ {
+  "id": "lsm_m23_q103",
+  "topic": "lsm_m23",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "7,2 - 0,58 = ?",
+   "en": "7.2 - 0.58 = ?",
+   "zh": "7.2 - 0.58 = ?"
+  },
+  "answer": "6.62",
+  "explanation": {
+   "de": "Komma unter Komma schreiben, dann stellenweise rechnen: 7,2 - 0,58 = 6,62.",
+   "en": "Line up the decimal points, then calculate column by column: 7.2 - 0.58 = 6.62.",
+   "zh": "小数点对齐，再逐位计算：7.2 - 0.58 = 6.62。"
+  }
+ },
+ {
+  "id": "lsm_m23_q104",
+  "topic": "lsm_m23",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "6,35 + 2,4 = ?",
+   "en": "6.35 + 2.4 = ?",
+   "zh": "6.35 + 2.4 = ?"
+  },
+  "answer": "8.75",
+  "explanation": {
+   "de": "Komma unter Komma schreiben, dann stellenweise rechnen: 6,35 + 2,4 = 8,75.",
+   "en": "Line up the decimal points, then calculate column by column: 6.35 + 2.4 = 8.75.",
+   "zh": "小数点对齐，再逐位计算：6.35 + 2.4 = 8.75。"
+  }
+ },
+ {
+  "id": "lsm_m23_q105",
+  "topic": "lsm_m23",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "7,92 - 0,76 = ?",
+   "en": "7.92 - 0.76 = ?",
+   "zh": "7.92 - 0.76 = ?"
+  },
+  "answer": "7.16",
+  "explanation": {
+   "de": "Komma unter Komma schreiben, dann stellenweise rechnen: 7,92 - 0,76 = 7,16.",
+   "en": "Line up the decimal points, then calculate column by column: 7.92 - 0.76 = 7.16.",
+   "zh": "小数点对齐，再逐位计算：7.92 - 0.76 = 7.16。"
+  }
+ },
+ {
+  "id": "lsm_m23_q106",
+  "topic": "lsm_m23",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "1,8 - 1,5 = ?",
+   "en": "1.8 - 1.5 = ?",
+   "zh": "1.8 - 1.5 = ?"
+  },
+  "answer": "0.3",
+  "explanation": {
+   "de": "Komma unter Komma schreiben, dann stellenweise rechnen: 1,8 - 1,5 = 0,3.",
+   "en": "Line up the decimal points, then calculate column by column: 1.8 - 1.5 = 0.3.",
+   "zh": "小数点对齐，再逐位计算：1.8 - 1.5 = 0.3。"
+  }
+ },
+ {
+  "id": "lsm_m23_q107",
+  "topic": "lsm_m23",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Ein Eis kostet 3,22 €, ein Saft kostet 1,81 €. Wie viel kostet beides zusammen (in €)?",
+   "en": "An ice cream costs €3.22 and a juice costs €1.81. How much do they cost together (in €)?",
+   "zh": "一个冰淇淋 3.22 欧元，一瓶果汁 1.81 欧元，一共多少欧元？"
+  },
+  "answer": "5.03",
+  "explanation": {
+   "de": "3,22 + 1,81 = 5,03.",
+   "en": "3.22 + 1.81 = 5.03.",
+   "zh": "3.22 + 1.81 = 5.03。"
+  }
+ },
+ {
+  "id": "lsm_m23_q108",
+  "topic": "lsm_m23",
+  "level": 2,
+  "type": "numeric",
+  "prompt": {
+   "de": "Ein Brötchen kostet 3,25 €, ein Kakao kostet 0,90 €. Wie viel kostet beides zusammen (in €)?",
+   "en": "A bread roll costs €3.25 and a hot chocolate costs €0.90. How much do they cost together (in €)?",
+   "zh": "一个面包 3.25 欧元，一杯可可 0.90 欧元，一共多少欧元？"
+  },
+  "answer": "4.15",
+  "explanation": {
+   "de": "3,25 + 0,90 = 4,15.",
+   "en": "3.25 + 0.90 = 4.15.",
+   "zh": "3.25 + 0.90 = 4.15。"
+  }
+ },
+ {
+  "id": "lsm_m23_q109",
+  "topic": "lsm_m23",
+  "level": 3,
+  "type": "numeric",
+  "prompt": {
+   "de": "Sofia bezahlt 4,30 € mit einem 5-Euro-Schein. Wie viel Rückgeld bekommt Sofia (in €)?",
+   "en": "Sofia pays €4.30 with a 5 euro note. How much change does Sofia get (in €)?",
+   "zh": "索菲亚买东西花了 4.30 欧元，付了一张 5 欧元的纸币，应找回多少欧元？"
+  },
+  "answer": "0.7",
+  "explanation": {
+   "de": "5,00 - 4,30 = 0,70.",
+   "en": "5.00 - 4.30 = 0.70.",
+   "zh": "5.00 - 4.30 = 0.70。"
+  }
  }
 ]
