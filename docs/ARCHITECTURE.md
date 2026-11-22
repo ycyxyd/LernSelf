@@ -86,3 +86,12 @@ LernSelf 把它们接成一个面向孩子自学的产品：知识图谱决定**
 - **中文版。** 中国课程的内容（cn-taxonomy、中文示例包、ECDICT 中考高考词书）移到了 `editions/cn/`。同一套代码这样启动就是中文版：
   `LERNSELF_LANGS=zh LERNSELF_SCHOOL=cn LERNSELF_PACKS_DIR=editions/cn/packs LERNSELF_VOCAB_DIR=editions/cn/vocab`。
   cn-taxonomy 仍是 CC BY-NC，中文版商用前要先拿到作者授权。
+
+## 上架准备（2026-11-22）
+
+- **Claude API。** 新后端 `anthropic`（`server/lernself/anthropic_api.py`，直接调 Messages API，不依赖 SDK）。助教默认 claude-haiku-5-5，学习路径默认 claude-sonnet-5-5，用 `ANTHROPIC_*` 环境变量配置。Claude 订阅不能给 App 用，要单独的 API 密钥。
+- **内容反馈。** 每条 AI 回答和每道题下面都有「反馈问题」，存进 `reports` 表，运营方用 `python -m lernself reports` 查看。这是 Google Play AI 内容政策的要求。
+- **账号删除。** App 内可删；公开页面 `/delete-account` 给 Google Play 填。
+- **商店版。** 打包时设置 `VITE_API_BASE`，App 就固定连这个服务器，不再显示服务器设置。
+- **会员和支付。** 第一版免费上架。以后用 Open SaaS 做官网和网页收费，App 里接苹果和谷歌的应用内购买。
+- 打包、签名和上架步骤见 `docs/RELEASE.md`（项目文档「LernSelf-发布清单」），商店文字和问卷答案见 `docs/STORE.md`。
