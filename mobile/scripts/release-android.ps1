@@ -19,7 +19,8 @@ param(
   [string]$AppId = "",
   [switch]$AllowNoServer
 )
-$ErrorActionPreference = "Stop"
+# Nicht "Stop": Java, Gradle und npm schreiben Hinweise nach stderr. Fehler werden über $LASTEXITCODE geprüft.
+$ErrorActionPreference = "Continue"
 . "$PSScriptRoot\common.ps1"
 $root = (Resolve-Path "$PSScriptRoot\..\..").Path
 
@@ -56,10 +57,10 @@ try {
 } finally { Pop-Location }
 
 $out = "$root\release\android"
-New-Item -ItemType Directory -Force $out | Out-Null
+New-Item -ItemType Directory -Force $out -ErrorAction Stop | Out-Null
 $name = "lernself-$VersionName-$VersionCode"
 if (-not $ApiBase) { $name += "-noserver" }
-Copy-Item "$root\mobile\android\app\build\outputs\bundle\release\app-release.aab" "$out\$name.aab" -Force
-Copy-Item "$root\mobile\android\app\build\outputs\apk\release\app-release.apk" "$out\$name.apk" -Force
+Copy-Item "$root\mobile\android\app\build\outputs\bundle\release\app-release.aab" "$out\$name.aab" -Force -ErrorAction Stop
+Copy-Item "$root\mobile\android\app\build\outputs\apk\release\app-release.apk" "$out\$name.apk" -Force -ErrorAction Stop
 Get-FileHash "$out\$name.aab", "$out\$name.apk" -Algorithm SHA256 | Format-Table -AutoSize
 Write-Host "Fertig: $out"

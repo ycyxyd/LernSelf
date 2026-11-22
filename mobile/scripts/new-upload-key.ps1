@@ -13,12 +13,13 @@ param(
   [string]$Country = "DE",
   [string]$OutDir = ""
 )
-$ErrorActionPreference = "Stop"
+# Nicht "Stop": Java, Gradle und npm schreiben Hinweise nach stderr. Fehler werden über $LASTEXITCODE geprüft.
+$ErrorActionPreference = "Continue"
 . "$PSScriptRoot\common.ps1"
 Use-AndroidToolchain
 $root = Resolve-Path "$PSScriptRoot\..\.."
 if (-not $OutDir) { $OutDir = Join-Path (Split-Path $root -Parent) "lernself-signing" }
-New-Item -ItemType Directory -Force $OutDir | Out-Null
+New-Item -ItemType Directory -Force $OutDir -ErrorAction Stop | Out-Null
 $jks = Join-Path $OutDir "lernself-upload.jks"
 if (Test-Path $jks) { throw "Es gibt schon einen Schlüssel: $jks. Nicht überschreiben." }
 
