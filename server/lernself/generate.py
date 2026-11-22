@@ -131,6 +131,8 @@ class DeepTutorCompleter:
 
 def build_completer(cfg) -> Optional[Completer]:
     kind = (cfg.paths_backend or cfg.tutor_backend or "").lower()
+    if kind == "anthropic" and not cfg.anthropic_api_key:
+        log.warning("PATHS_BACKEND/TUTOR_BACKEND=anthropic, aber ANTHROPIC_API_KEY ist leer: Lernpfade ohne KI")
     if kind == "anthropic" and cfg.anthropic_api_key:
         from .anthropic_api import AnthropicClient
 

@@ -1,6 +1,6 @@
 [project]
 name = "lernself-server"
-version = "0.2.0"
+version = "1.0.0"
 description = "LernSelf：知识图谱驱动的儿童自学平台（后端）"
 requires-python = ">=3.11"
 license = {text = "Proprietary"}

@@ -22,6 +22,8 @@ __all__ = ["TutorService", "TutorRequest", "TutorError"]
 
 def build_backend(cfg: Settings) -> TutorBackend:
     kind = cfg.tutor_backend.lower()
+    if kind == "anthropic" and not cfg.anthropic_api_key:
+        log.warning("TUTOR_BACKEND=anthropic, aber ANTHROPIC_API_KEY ist leer: Tutor ohne KI")
     if kind == "anthropic" and cfg.anthropic_api_key:
         return AnthropicTutor(AnthropicClient(cfg.anthropic_api_key, cfg.anthropic_model, cfg.anthropic_base_url,
                                               cfg.anthropic_version))
