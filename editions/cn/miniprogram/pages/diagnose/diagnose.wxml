@@ -1,0 +1,49 @@
+<view class="page">
+  <view wx:if="{{stage === 'intro'}}" class="card">
+    <view class="h1">{{title}}摸底</view>
+    <view class="muted">大约 {{budget}} 到 30 道题。题目会根据你的回答变化：答对会跳过简单的，答错会往前找原因。</view>
+    <view class="tips">
+      <view>· 不会的题可以随便填，不用猜得太久</view>
+      <view>· 摸底时不讲解，做完给出结果和学习路线</view>
+      <view>· 中途会提醒你休息一下</view>
+    </view>
+    <button class="btn mt" bindtap="start">开始</button>
+  </view>
+
+  <block wx:elif="{{stage === 'test'}}">
+    <view class="row between"><text class="small muted">{{subjectName}}摸底</text><text class="small muted">已答 {{asked}} 题</text></view>
+    <view class="card mt"><ls-question q="{{q}}" result="{{result}}" bind:answer="onAnswer"></ls-question></view>
+  </block>
+
+  <block wx:else>
+    <view class="card">
+      <view class="h1">摸底完成</view>
+      <view class="muted">共 {{summary.asked}} 题，答对 {{summary.correct}} 题</view>
+      <view class="row gap wrap mt">
+        <text class="chip ok">已掌握 {{summary.counts.mastered}}</text>
+        <text class="chip warn">不太稳 {{summary.counts.shaky}}</text>
+        <text class="chip bad">没掌握 {{summary.counts.weak}}</text>
+      </view>
+    </view>
+    <view wx:if="{{summary.roots.length}}" class="card">
+      <view class="h2">要先补的地方</view>
+      <view class="small muted">这些知识点没掌握，而且它们的先修都没问题，从这里开始补最有效。</view>
+      <view wx:for="{{summary.roots}}" wx:key="id" class="list-item" data-id="{{item.id}}" bindtap="open">
+        <view class="grow"><view>{{item.name}}</view><view class="xsmall muted">{{item.gradeLabel}}</view></view>
+        <text class="chip bad">{{item.statusText}}</text>
+      </view>
+    </view>
+    <view wx:if="{{summary.path.length}}" class="card">
+      <view class="h2">学习路线</view>
+      <view wx:for="{{summary.path}}" wx:key="id" class="list-item" data-id="{{item.id}}" bindtap="open">
+        <text class="step">{{index + 1}}</text>
+        <view class="grow"><view>{{item.name}}</view><view class="xsmall muted">{{item.gradeLabel}}</view></view>
+        <text class="chip {{item.status === 'weak' ? 'bad' : 'warn'}}">{{item.statusText}}</text>
+      </view>
+      <view wx:if="{{summary.more}}" class="xsmall muted">还有 {{summary.more}} 个知识点，会在每日计划里陆续出现</view>
+    </view>
+    <view wx:if="{{!summary.path.length}}" class="card empty">这一册掌握得很好，可以学新内容了。</view>
+    <button class="btn" bindtap="accept">按这个结果安排每日计划</button>
+  </block>
+  <ls-rest show="{{rest}}" seconds="{{restSeconds}}" bind:done="restDone"></ls-rest>
+</view>

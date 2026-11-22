@@ -1,0 +1,7 @@
+.welcome { padding: 40rpx 32rpx; }
+.head { margin: 8rpx 0 24rpx; }
+.hello { margin-bottom: 0; }
+.stats { justify-content: space-around; text-align: center; }
+.stat .num { font-size: 44rpx; font-weight: 700; }
+.tname { font-size: 32rpx; font-weight: 500; margin-top: 6rpx; }
+.nomb { margin-bottom: 4rpx; }

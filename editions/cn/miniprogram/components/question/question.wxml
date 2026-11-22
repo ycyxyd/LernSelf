@@ -1,0 +1,49 @@
+<view class="q" wx:if="{{q}}">
+  <view class="prompt">{{q.prompt}}</view>
+  <image wx:if="{{q.figure}}" class="figure" src="{{q.figure}}" mode="aspectFit"></image>
+
+  <view wx:if="{{q.type === 'choice'}}" class="choices">
+    <view wx:for="{{q.choices}}" wx:key="key" class="choice {{result && item.key === q.answer ? 'right' : ''}} {{result && !result.correct && item.key === result.chosen ? 'wrong' : ''}}"
+      data-key="{{item.key}}" bindtap="choose">
+      <text class="ckey">{{item.key}}</text><text class="ctext">{{item.text}}</text>
+    </view>
+  </view>
+
+  <view wx:elif="{{q.type === 'numeric'}}">
+    <view class="answer-box {{result ? (result.correct ? 'right' : 'wrong') : ''}}">
+      <text wx:if="{{input}}">{{input}}</text><text wx:else class="placeholder">在下面输入答案</text>
+    </view>
+    <view wx:if="{{!result}}" class="keypad">
+      <view wx:for="{{keys}}" wx:for-item="row" wx:key="index" class="krow">
+        <view wx:for="{{row}}" wx:for-item="k" wx:key="*this" class="key {{k === 'del' ? 'fn' : ''}}" data-k="{{k}}" bindtap="key">
+          <text wx:if="{{k === 'del'}}">删除</text><text wx:else>{{k}}</text>
+        </view>
+      </view>
+      <button class="btn submit" bindtap="submit">提交</button>
+      <view class="xsmall muted hint">分数写成 3/8，多个答案用“；”隔开</view>
+    </view>
+  </view>
+
+  <view wx:elif="{{q.type === 'short'}}">
+    <input class="text-input" value="{{input}}" disabled="{{!!result}}" placeholder="写下你的答案" bindinput="typed" confirm-type="done" bindconfirm="submit" />
+    <button wx:if="{{!result}}" class="btn submit" bindtap="submit">提交</button>
+  </view>
+
+  <view wx:else>
+    <button wx:if="{{!revealed}}" class="btn secondary" bindtap="reveal">先想一想，再看参考答案</button>
+    <view wx:else>
+      <view class="ref">参考答案：{{q.answer}}</view>
+      <view wx:if="{{!result}}" class="row gap mt">
+        <button class="btn grow" data-ok="1" bindtap="selfJudge">我做对了</button>
+        <button class="btn secondary grow" data-ok="0" bindtap="selfJudge">还没做对</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{result}}" class="feedback {{result.correct === false ? 'bad' : 'ok'}}">
+    <view class="fb-title">{{result.correct === false ? '再看看' : '答对了'}}</view>
+    <view wx:if="{{result.correct === false && q.type !== 'choice'}}" class="small">参考答案：{{result.answer}}</view>
+    <view wx:if="{{result.reason}}" class="small">{{result.reason}}</view>
+    <view wx:if="{{result.explanation}}" class="small expl">{{result.explanation}}</view>
+  </view>
+</view>

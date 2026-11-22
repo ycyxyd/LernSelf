@@ -1,0 +1,46 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/courses/courses",
+    "pages/words/words",
+    "pages/me/me",
+    "pages/topic/topic",
+    "pages/practice/practice",
+    "pages/diagnose/diagnose",
+    "pages/profile/profile",
+    "pages/about/about"
+  ],
+  "subpackages": [
+    { "root": "pkg_math", "pages": ["pages/info/info"] },
+    { "root": "pkg_chinese", "pages": ["pages/info/info"] },
+    { "root": "pkg_english", "pages": ["pages/info/info"] },
+    { "root": "pkg_physics", "pages": ["pages/info/info"] },
+    { "root": "pkg_vocab", "pages": ["pages/info/info"] }
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "LernSelf 自学",
+    "backgroundColor": "#f4f6fa",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#6b7488",
+    "selectedColor": "#1e44b8",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "今日", "iconPath": "images/tab-today.png", "selectedIconPath": "images/tab-today-on.png" },
+      { "pagePath": "pages/courses/courses", "text": "课程", "iconPath": "images/tab-courses.png", "selectedIconPath": "images/tab-courses-on.png" },
+      { "pagePath": "pages/words/words", "text": "单词", "iconPath": "images/tab-words.png", "selectedIconPath": "images/tab-words-on.png" },
+      { "pagePath": "pages/me/me", "text": "我的", "iconPath": "images/tab-me.png", "selectedIconPath": "images/tab-me-on.png" }
+    ]
+  },
+  "usingComponents": {
+    "ls-question": "/components/question/question",
+    "ls-rest": "/components/rest/rest"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,20 @@
+<view class="page">
+  <view class="seg">
+    <view wx:for="{{subjects}}" wx:key="id" class="seg-item {{subject === item.id ? 'on' : ''}}" data-id="{{item.id}}" bindtap="tapSubject">{{item.name}}</view>
+  </view>
+  <view class="row between mt bar">
+    <picker mode="selector" range="{{gradeNames}}" value="{{gradeIndex}}" bindchange="pickGrade">
+      <view class="chip">{{gradeNames[gradeIndex]}} ▾</view>
+    </picker>
+    <button class="btn ghost small" bindtap="diagnose">本册摸底</button>
+  </view>
+  <view wx:if="{{!units.length}}" class="empty">这个年级还没有内容</view>
+  <view wx:for="{{units}}" wx:for-item="u" wx:key="name" class="card">
+    <view class="unit">{{u.name}}</view>
+    <view wx:for="{{u.topics}}" wx:key="id" class="list-item" data-id="{{item.id}}" bindtap="openTopic">
+      <view class="grow tname">{{item.name}}</view>
+      <text class="stars">{{item.stars}}</text>
+    </view>
+  </view>
+  <view class="xsmall muted foot">内容按人教版课本顺序排列，来自 cn-math-taxonomy（CC BY-NC 4.0），详见“我的 > 关于”。</view>
+</view>

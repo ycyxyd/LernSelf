@@ -1,0 +1,8 @@
+.label { font-size: 26rpx; color: var(--muted); margin: 24rpx 0 12rpx; }
+.label:first-child { margin-top: 0; }
+.field { height: 88rpx; line-height: 88rpx; border: 2rpx solid var(--line); border-radius: 14rpx; padding: 0 24rpx; }
+.picked { box-shadow: 0 0 0 6rpx #fff, 0 0 0 10rpx var(--accent); }
+.avatar { width: 72rpx; height: 72rpx; font-size: 30rpx; }
+.pill { padding: 14rpx 30rpx; border-radius: 999rpx; border: 2rpx solid var(--line); color: var(--muted); }
+.pill.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.note { text-align: center; margin-top: 20rpx; }

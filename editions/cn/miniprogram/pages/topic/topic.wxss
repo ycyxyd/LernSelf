@@ -1,0 +1,4 @@
+.summary { margin-top: 20rpx; line-height: 1.7; }
+.goals { margin-top: 20rpx; padding: 20rpx 24rpx; background: var(--accent-soft); border-radius: 14rpx; }
+.goal { margin-top: 6rpx; }
+.center { text-align: center; }

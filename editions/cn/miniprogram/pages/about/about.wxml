@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="card">
+    <view class="h1">LernSelf 自学</view>
+    <view class="muted">按人教版课本顺序的自学练习：摸底找漏洞、每日计划、练习讲解、背单词。免费，没有广告。</view>
+  </view>
+
+  <view class="card">
+    <view class="h2">隐私</view>
+    <view class="small">本小程序不需要登录，不收集姓名、手机号、位置等个人信息。学习档案和做题记录只保存在这台手机的微信缓存里，不会上传到服务器。删除小程序或在“我的 > 家长设置”里清除数据后，记录就没有了。</view>
+  </view>
+
+  <view class="card">
+    <view class="h2">内容来源和许可</view>
+    <view class="small">{{lic.content}}</view>
+    <view class="small mt">许可：{{lic.contentLicense}}（署名-非商业性使用）。本小程序免费提供，不用于商业目的。我们把原始数据转换成了小程序格式，并按年级和科目重新分包。</view>
+    <view class="xsmall muted mt">原项目（长按可复制）：</view>
+    <text class="xsmall url" user-select="{{true}}">{{lic.contentSource}}</text>
+    <view class="xsmall muted mt">许可协议：</view>
+    <text class="xsmall url" user-select="{{true}}">{{lic.contentLicenseUrl}}</text>
+    <view class="small mt">英语单词、音标和中文释义来自 ECDICT（Copyright (c) Linwei，MIT 许可）。</view>
+    <view class="small mt warnbox">题目和讲解是 AI 生成的初稿，还没有经过老师逐题审核，可能有错误。发现问题请点下面的按钮告诉我们。</view>
+  </view>
+
+  <button class="btn" open-type="feedback">反馈问题</button>
+  <view class="xsmall muted center mt">内容版本 {{version}}</view>
+</view>

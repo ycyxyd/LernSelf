@@ -1,0 +1,4 @@
+.bar { margin-bottom: 20rpx; }
+.unit { font-size: 26rpx; color: var(--muted); margin-bottom: 4rpx; }
+.tname { font-size: 30rpx; }
+.foot { text-align: center; padding: 12rpx 20rpx; }

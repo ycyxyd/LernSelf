@@ -1,0 +1,13 @@
+.nomb { margin-bottom: 0; }
+.link { color: var(--accent); }
+.pl { padding-left: 20rpx; }
+.chart { align-items: flex-end; justify-content: space-between; height: 220rpx; margin-top: 12rpx; }
+.col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; }
+.barbox { flex: 1; width: 28rpx; display: flex; align-items: flex-end; background: #eef1f6; border-radius: 8rpx; margin: 6rpx 0; }
+.barv { width: 100%; background: var(--accent); border-radius: 8rpx; min-height: 4rpx; }
+.danger { color: var(--bad) !important; background: var(--bad-soft) !important; }
+.mask { position: fixed; left: 0; right: 0; top: 0; bottom: 0; background: rgba(15, 25, 50, 0.5); display: flex; align-items: center;
+  justify-content: center; z-index: 50; }
+.gate { width: 600rpx; }
+.q { font-size: 48rpx; font-weight: 700; margin: 16rpx 0; text-align: center; }
+.field { height: 88rpx; border: 2rpx solid var(--line); border-radius: 14rpx; padding: 0 24rpx; text-align: center; font-size: 36rpx; }

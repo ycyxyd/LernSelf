@@ -5,7 +5,7 @@
 - **AI 部分基于 [DeepTutor](https://github.com/HKUDS/DeepTutor)**（Apache-2.0）：AI 助教的讲解，以及按年级和学习目标生成学习路径。DeepTutor 作为独立服务运行，LernSelf 通过它的接口调用。也可以直接接任何 OpenAI 兼容的模型接口。
 - **自带内容都是原创**：1 至 6 年级数学（三语，26 个知识点，321 道题），德国学校英语词汇（1411 词，德语释义）。
 - **其他科目和年级由 AI 生成学习路径**：输入主题（比如下次考试的内容），AI 按年级、联邦州和学校类型安排知识点和练习。
-- 中国课程的内容（cn-math-taxonomy，CC BY-NC）不在这个版本里，放在 `editions/cn/`，以后用同一套代码做单独的中文版。
+- 中国课程的内容（cn-math-taxonomy，CC BY-NC）不在这个版本里，放在 `editions/cn/`。中文版做成了免费、无广告的微信小程序：`editions/cn/miniprogram`（见那里的 README）。
 
 > 三语版里的软件和自带内容都可以商用，条件见 [docs/LICENSE-REVIEW.md](docs/LICENSE-REVIEW.md)。自带内容和 AI 生成的内容没有经过教师审核，上线前建议请老师抽查。
 

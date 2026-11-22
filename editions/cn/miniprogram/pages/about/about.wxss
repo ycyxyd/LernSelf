@@ -1,0 +1,3 @@
+.warnbox { background: var(--warn-soft); border-radius: 12rpx; padding: 16rpx 20rpx; }
+.center { text-align: center; }
+.url { word-break: break-all; color: var(--accent); }

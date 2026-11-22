@@ -1,0 +1,25 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="empty">加载中…</view>
+  <block wx:elif="{{!finished}}">
+    <view class="row between progress">
+      <text class="small muted">第 {{index + 1}} / {{round}} 题</text>
+      <text class="small muted">答对 {{correct}}</text>
+    </view>
+    <view class="bar"><view class="fill" style="width: {{(index + (result ? 1 : 0)) * 100 / round}}%"></view></view>
+    <view class="card mt">
+      <ls-question q="{{q}}" result="{{result}}" bind:answer="onAnswer"></ls-question>
+    </view>
+    <button wx:if="{{result}}" class="btn" bindtap="next">{{index + 1 >= round ? '看结果' : '下一题'}}</button>
+  </block>
+  <view wx:else class="card done">
+    <view class="h1">这组练完了</view>
+    <view class="big">{{correct}} / {{round}}</view>
+    <view class="muted">掌握程度 {{before}} → <text class="stars">{{after}}</text></view>
+    <view class="row gap mt">
+      <button class="btn grow" bindtap="again">再练一组</button>
+      <button class="btn secondary grow" bindtap="back">返回</button>
+    </view>
+  </view>
+  <view class="xsmall muted foot">题目如有错误，请在“我的 > 关于”里点“反馈问题”告诉我们。</view>
+  <ls-rest show="{{rest}}" seconds="{{restSeconds}}" bind:done="restDone"></ls-rest>
+</view>

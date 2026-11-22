@@ -1,0 +1,58 @@
+<view class="page">
+  <view class="card">
+    <view class="row between"><view class="h2 nomb">学习档案</view><text class="link small" bindtap="add">+ 添加</text></view>
+    <view wx:if="{{!profiles.length}}" class="empty">还没有档案</view>
+    <view wx:for="{{profiles}}" wx:key="id" class="list-item" data-id="{{item.id}}" bindtap="use">
+      <view class="avatar av{{item.avatar}}">{{item.initial}}</view>
+      <view class="grow pl"><view>{{item.name}} <text wx:if="{{item.id === currentId}}" class="chip">当前</text></view>
+        <view class="xsmall muted">{{item.gradeName}} · {{item.subjectNames}}</view></view>
+      <text class="link small" data-id="{{item.id}}" catchtap="edit">修改</text>
+    </view>
+  </view>
+
+  <view wx:if="{{week.length}}" class="card">
+    <view class="h2">最近 7 天做题</view>
+    <view class="chart row">
+      <view wx:for="{{week}}" wx:key="index" class="col">
+        <view class="xsmall muted">{{item.q}}</view>
+        <view class="barbox"><view class="barv" style="height: {{item.h}}%"></view></view>
+        <view class="xsmall muted">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row between"><view class="h2 nomb">家长设置</view>
+      <text wx:if="{{!unlocked}}" class="link small" bindtap="openGate">解锁</text></view>
+    <view wx:if="{{!unlocked}}" class="small muted">休息提醒、每日学习时长和数据删除需要家长验证。</view>
+    <block wx:else>
+      <picker range="{{breakEveryNames}}" value="{{s.breakEveryIndex}}" bindchange="setBreakEvery">
+        <view class="list-item"><view class="grow">休息一下提醒</view><text class="muted">{{breakEveryNames[s.breakEveryIndex]}} ›</text></view></picker>
+      <picker range="{{breakSecondsNames}}" value="{{s.breakSecondsIndex}}" bindchange="setBreakSeconds">
+        <view class="list-item"><view class="grow">每次休息</view><text class="muted">{{breakSecondsNames[s.breakSecondsIndex]}} ›</text></view></picker>
+      <picker range="{{dailyMinNames}}" value="{{s.dailyMinIndex}}" bindchange="setDailyMin">
+        <view class="list-item"><view class="grow">每天最多学习</view><text class="muted">{{dailyMinNames[s.dailyMinIndex]}} ›</text></view></picker>
+      <picker range="{{dailyNewNames}}" value="{{s.dailyNewIndex}}" bindchange="setDailyNew">
+        <view class="list-item"><view class="grow">每天新单词（当前档案）</view><text class="muted">{{dailyNewNames[s.dailyNewIndex]}} ›</text></view></picker>
+      <view class="row gap mt">
+        <button class="btn secondary small grow" bindtap="removeCurrent">删除当前档案</button>
+        <button class="btn secondary small grow danger" bindtap="clearAll">清除全部数据</button>
+      </view>
+    </block>
+  </view>
+
+  <view class="card list-item" bindtap="about"><view class="grow">关于、内容来源和反馈</view><text class="muted">›</text></view>
+
+  <view wx:if="{{gate}}" class="mask">
+    <view class="gate card">
+      <view class="h2">家长验证</view>
+      <view class="muted small">请家长回答：</view>
+      <view class="q">{{gate}}</view>
+      <input class="field" type="number" value="{{gateInput}}" bindinput="gateTyped" focus="{{true}}" />
+      <view class="row gap mt">
+        <button class="btn secondary grow" bindtap="gateCancel">取消</button>
+        <button class="btn grow" bindtap="gateCheck">确定</button>
+      </view>
+    </view>
+  </view>
+</view>

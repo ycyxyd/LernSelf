@@ -1,0 +1,31 @@
+.prompt { font-size: 36rpx; line-height: 1.6; font-weight: 500; margin-bottom: 24rpx; white-space: pre-wrap; }
+.figure { width: 100%; height: 360rpx; margin-bottom: 20rpx; }
+.choices { display: flex; flex-direction: column; gap: 16rpx; }
+.choice { display: flex; align-items: center; padding: 24rpx; border: 2rpx solid var(--line); border-radius: 16rpx; background: #fff; }
+.choice.right { border-color: var(--ok); background: var(--ok-soft); }
+.choice.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.ckey { width: 52rpx; height: 52rpx; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: flex;
+  align-items: center; justify-content: center; font-weight: 700; margin-right: 20rpx; flex-shrink: 0; font-size: 26rpx; }
+.ctext { flex: 1; }
+.answer-box { min-height: 96rpx; border: 2rpx solid var(--line); border-radius: 16rpx; padding: 20rpx 24rpx; font-size: 40rpx;
+  box-sizing: border-box; background: #fff; }
+.answer-box.right { border-color: var(--ok); background: var(--ok-soft); }
+.answer-box.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.placeholder { color: #a6adbb; font-size: 30rpx; }
+.keypad { margin-top: 20rpx; }
+.krow { display: flex; gap: 14rpx; margin-bottom: 14rpx; }
+.key { flex: 1; height: 92rpx; border-radius: 14rpx; background: #fff; border: 1rpx solid var(--line); display: flex;
+  align-items: center; justify-content: center; font-size: 38rpx; font-weight: 500; }
+.key.fn { font-size: 28rpx; color: var(--muted); }
+.key:active { background: var(--accent-soft); }
+.submit { margin-top: 6rpx; }
+.hint { text-align: center; margin-top: 12rpx; }
+.text-input { height: 96rpx; border: 2rpx solid var(--line); border-radius: 16rpx; padding: 0 24rpx; background: #fff; margin-bottom: 20rpx; }
+.ref { padding: 24rpx; background: var(--accent-soft); border-radius: 16rpx; }
+.feedback { margin-top: 24rpx; padding: 24rpx; border-radius: 16rpx; }
+.feedback.ok { background: var(--ok-soft); }
+.feedback.bad { background: var(--bad-soft); }
+.fb-title { font-weight: 700; margin-bottom: 8rpx; }
+.feedback.ok .fb-title { color: var(--ok); }
+.feedback.bad .fb-title { color: var(--bad); }
+.expl { margin-top: 8rpx; }

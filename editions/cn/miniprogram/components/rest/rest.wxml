@@ -1,0 +1,9 @@
+<view wx:if="{{show}}" class="mask" catchtouchmove="noop">
+  <view class="panel">
+    <view class="title">休息一下</view>
+    <view class="sub">已经认真学了一会儿，让眼睛放松放松</view>
+    <view class="tip">{{tip}}</view>
+    <view class="count">{{left > 0 ? left : '好了'}}</view>
+    <button class="btn" disabled="{{left > 0}}" bindtap="done">{{left > 0 ? '休息中…' : '继续学习'}}</button>
+  </view>
+</view>

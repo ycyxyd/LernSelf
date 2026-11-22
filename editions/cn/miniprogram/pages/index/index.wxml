@@ -1,0 +1,50 @@
+<view class="page">
+  <view wx:if="{{!profile}}" class="card welcome">
+    <view class="h1">欢迎使用 LernSelf 自学</view>
+    <view class="muted">按人教版课本顺序学数学、语文、英语和物理。先做一次摸底，App 会找到要补的地方，每天给出学习计划。</view>
+    <view class="small muted mt">所有学习记录只保存在这台手机上，不需要注册。</view>
+    <button class="btn mt" bindtap="createProfile">创建学习档案</button>
+  </view>
+
+  <block wx:else>
+    <view class="row gap head" bindtap="switchProfile">
+      <view class="avatar av{{profile.avatar}}">{{profile.initial}}</view>
+      <view class="grow">
+        <view class="h2 hello">你好，{{profile.name}}</view>
+        <view class="small muted">{{profile.gradeName}} · 点这里切换</view>
+      </view>
+    </view>
+
+    <view class="card row stats">
+      <view class="stat"><view class="num">{{stats.q}}</view><view class="xsmall muted">今日做题</view></view>
+      <view class="stat"><view class="num">{{stats.rate}}%</view><view class="xsmall muted">正确率</view></view>
+      <view class="stat"><view class="num">{{stats.min}}</view><view class="xsmall muted">学习分钟</view></view>
+    </view>
+
+    <view wx:if="{{diagTodo.length}}" class="card">
+      <view class="h2">先做一次摸底</view>
+      <view class="small muted">大约 10 分钟，找出没掌握的知识点，之后的计划会从这里开始。</view>
+      <view class="row gap wrap mt">
+        <button wx:for="{{diagTodo}}" wx:key="id" class="btn secondary small" data-id="{{item.id}}" bindtap="startDiag">{{item.name}}摸底</button>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="h2">今天学这些</view>
+      <view wx:if="{{!plan.length}}" class="empty">今天的内容都学完了，可以去课程里自由练习。</view>
+      <view wx:for="{{plan}}" wx:key="topic" class="list-item" data-id="{{item.topic}}" data-kind="{{item.kind === 'review' ? 'review' : 'practice'}}" bindtap="openTopic">
+        <view class="grow">
+          <view class="row gap"><text class="chip {{item.kind === 'fix' ? 'warn' : (item.kind === 'review' ? 'ok' : '')}}">{{item.kindText}}</text>
+            <text class="xsmall muted">{{item.subjectName}} · {{item.gradeLabel}}</text></view>
+          <view class="tname">{{item.name}}</view>
+        </view>
+        <text class="stars">{{item.starText}}</text>
+      </view>
+    </view>
+
+    <view class="card row between" bindtap="openWords">
+      <view><view class="h2 nomb">背单词</view><view class="small muted">每天几分钟，按记忆规律复习</view></view>
+      <text class="chip">去背</text>
+    </view>
+  </block>
+</view>

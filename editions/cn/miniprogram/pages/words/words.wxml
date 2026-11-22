@@ -1,0 +1,66 @@
+<view class="page">
+  <view wx:if="{{!profile}}" class="card">
+    <view class="h2">还没有学习档案</view>
+    <button class="btn mt" bindtap="createProfile">创建学习档案</button>
+  </view>
+  <view wx:elif="{{!ready}}" class="empty">加载中…</view>
+
+  <block wx:elif="{{stage === 'home'}}">
+    <view class="seg">
+      <view wx:for="{{books}}" wx:key="id" class="seg-item {{book === item.id ? 'on' : ''}}" data-id="{{item.id}}" bindtap="pickBook">{{item.name}}</view>
+    </view>
+    <view class="card mt">
+      <view class="row stats">
+        <view class="stat"><view class="num">{{ov.learned}}</view><view class="xsmall muted">学过</view></view>
+        <view class="stat"><view class="num">{{ov.mastered}}</view><view class="xsmall muted">掌握</view></view>
+        <view class="stat"><view class="num">{{ov.total}}</view><view class="xsmall muted">词书总数</view></view>
+      </view>
+      <view class="small muted mt">今天要复习 {{ov.due}} 个，已学新词 {{ov.newToday}} 个</view>
+      <button class="btn mt" bindtap="start">开始今天的单词</button>
+    </view>
+    <view class="xsmall muted foot">单词、音标和释义来自 ECDICT（MIT 许可）。</view>
+  </block>
+
+  <block wx:else>
+    <view class="row between"><text class="small muted">{{pos + 1}} / {{total}} · {{item.kind === 'new' ? '新词' : '复习'}}</text>
+      <text class="small link" bindtap="quit">结束</text></view>
+
+    <view wx:if="{{task === 'card'}}" class="card wordcard mt">
+      <view class="word">{{item.word}}</view>
+      <view class="muted">/{{item.phonetic}}/ <text wx:if="{{tts}}" class="link" bindtap="say">发音</text></view>
+      <view class="senses"><view wx:for="{{item.senses}}" wx:for-item="sense" wx:key="*this">{{sense}}</view></view>
+      <view wx:if="{{item.forms.length}}" class="forms small muted">
+        <text wx:for="{{item.forms}}" wx:for-item="f" wx:key="k">{{f.k}} {{f.v}}　</text>
+      </view>
+      <button class="btn mt" bindtap="nextTask">记住了，下一步</button>
+    </view>
+
+    <view wx:elif="{{task === 'choice'}}" class="card mt">
+      <view class="word center">{{item.word}}</view>
+      <view class="muted center">/{{item.phonetic}}/</view>
+      <view class="opts">
+        <view wx:for="{{item.choices}}" wx:for-item="opt" wx:key="*this" data-g="{{opt}}" bindtap="pick"
+          class="opt {{ok !== null && opt === picked && !ok ? 'wrong' : ''}} {{ok !== null && opt === item.gloss ? 'right' : ''}}">{{opt}}</view>
+      </view>
+      <view wx:if="{{ok !== null}}" class="fb {{ok ? 'okc' : 'badc'}}">{{ok ? '答对了' : '正确答案：' + item.gloss}}</view>
+      <button wx:if="{{ok !== null}}" class="btn mt" bindtap="nextTask">继续</button>
+    </view>
+
+    <view wx:else class="card mt">
+      <view class="muted center">根据意思拼写单词</view>
+      <view class="gloss center">{{item.gloss}}</view>
+      <input class="spell" value="{{spellInput}}" placeholder="输入英文单词" bindinput="typed" confirm-type="done" bindconfirm="checkSpell"
+        disabled="{{ok !== null}}" adjust-position="{{true}}" />
+      <view wx:if="{{hint}}" class="small muted center">提示：{{hint}}</view>
+      <view wx:if="{{ok === null}}" class="row gap mt">
+        <button class="btn secondary grow" bindtap="showHint">提示</button>
+        <button class="btn grow" bindtap="checkSpell">检查</button>
+      </view>
+      <view wx:else>
+        <view class="fb {{ok ? 'okc' : 'badc'}}">{{ok ? '拼对了' : '正确拼写：' + item.word}}</view>
+        <button class="btn mt" bindtap="nextTask">继续</button>
+      </view>
+    </view>
+  </block>
+  <ls-rest show="{{rest}}" seconds="{{restSeconds}}" bind:done="restDone"></ls-rest>
+</view>

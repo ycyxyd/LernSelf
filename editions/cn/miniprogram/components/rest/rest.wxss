@@ -1,0 +1,7 @@
+.mask { position: fixed; left: 0; top: 0; right: 0; bottom: 0; background: rgba(15, 25, 50, 0.55); z-index: 100;
+  display: flex; align-items: center; justify-content: center; }
+.panel { width: 600rpx; background: #fff; border-radius: 28rpx; padding: 48rpx 40rpx 40rpx; text-align: center; }
+.title { font-size: 48rpx; font-weight: 800; color: var(--accent); }
+.sub { color: var(--muted); font-size: 26rpx; margin-top: 8rpx; }
+.tip { margin: 36rpx 0 20rpx; font-size: 32rpx; line-height: 1.6; padding: 24rpx; background: var(--accent-soft); border-radius: 18rpx; }
+.count { font-size: 88rpx; font-weight: 800; color: var(--text); margin: 12rpx 0 28rpx; }
