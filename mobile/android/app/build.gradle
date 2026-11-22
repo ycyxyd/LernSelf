@@ -9,7 +9,7 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         // CI 里用 LERNSELF_VERSION_CODE / LERNSELF_VERSION_NAME 覆盖，每次上架 versionCode 要递增
         versionCode((System.getenv("LERNSELF_VERSION_CODE") ?: "1") as Integer)
-        versionName(System.getenv("LERNSELF_VERSION_NAME") ?: "0.2.0")
+        versionName(System.getenv("LERNSELF_VERSION_NAME") ?: "1.0.0")
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -17,15 +17,22 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
-    // 发布签名：密钥库不放进仓库，从环境变量读取（见 docs/APP.md）
-    def ks = System.getenv("LERNSELF_KEYSTORE")
+    // 发布签名：密钥库不放进仓库。来源二选一（见 docs/RELEASE.md）：
+    //   1. mobile/android/keystore.properties（本机打包，已加入 .gitignore）
+    //   2. 环境变量 LERNSELF_KEYSTORE / LERNSELF_KEYSTORE_PASSWORD / LERNSELF_KEY_ALIAS / LERNSELF_KEY_PASSWORD（CI）
+    def ksProps = new Properties()
+    def ksFile = rootProject.file("keystore.properties")
+    if (ksFile.exists()) {
+        ksFile.withInputStream { ksProps.load(it) }
+    }
+    def ks = ksProps.getProperty("storeFile") ?: System.getenv("LERNSELF_KEYSTORE")
     signingConfigs {
         if (ks) {
             release {
                 storeFile file(ks)
-                storePassword System.getenv("LERNSELF_KEYSTORE_PASSWORD")
-                keyAlias System.getenv("LERNSELF_KEY_ALIAS")
-                keyPassword System.getenv("LERNSELF_KEY_PASSWORD")
+                storePassword ksProps.getProperty("storePassword") ?: System.getenv("LERNSELF_KEYSTORE_PASSWORD")
+                keyAlias ksProps.getProperty("keyAlias") ?: System.getenv("LERNSELF_KEY_ALIAS")
+                keyPassword ksProps.getProperty("keyPassword") ?: System.getenv("LERNSELF_KEY_PASSWORD")
             }
         }
     }

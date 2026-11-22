@@ -1,11 +1,15 @@
 # 打包 App。手动触发（Actions → App → Run workflow），或者推送 v* 标签时触发。
 #
-# 需要在仓库 Settings → Secrets and variables → Actions 里配置：
+# 需要在仓库 Settings → Secrets and variables → Actions 里配置（详细步骤见 docs/RELEASE.md）：
 #   Variables:  LERNSELF_API_BASE        学习服务器地址，例如 https://learn.example.de
-#               LERNSELF_APP_ID          可选，App 包名，例如 de.example.lernself
+#               LERNSELF_APP_ID          可选，App 包名，默认 com.lernself.app
+#               LERNSELF_VERSION_NAME    可选，版本号，默认 1.0.0
 #   Secrets（只有发布签名版才需要）:
-#               ANDROID_KEYSTORE_BASE64  base64 编码的 .jks 密钥库
+#     Android   ANDROID_KEYSTORE_BASE64  base64 编码的上传密钥库（new-upload-key.ps1 生成）
 #               ANDROID_KEYSTORE_PASSWORD / ANDROID_KEY_ALIAS / ANDROID_KEY_PASSWORD
+#     iOS       APPLE_TEAM_ID            Apple 开发者团队 ID（10 位）
+#               ASC_KEY_ID / ASC_ISSUER_ID / ASC_KEY_P8_BASE64
+#                                        App Store Connect API 密钥（角色 Admin），.p8 文件 base64 编码
 name: App
 
 on:
@@ -20,6 +24,7 @@ jobs:
       VITE_API_BASE: ${{ vars.LERNSELF_API_BASE }}
       LERNSELF_APP_ID: ${{ vars.LERNSELF_APP_ID }}
       LERNSELF_VERSION_CODE: ${{ github.run_number }}
+      LERNSELF_VERSION_NAME: ${{ vars.LERNSELF_VERSION_NAME || '1.0.0' }}
       HAS_KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
     steps:
       - uses: actions/checkout@v4
@@ -83,3 +88,54 @@ jobs:
           xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO build
+
+  ios-release:
+    # 签名、打包并上传到 App Store Connect（TestFlight）。没有配置 Apple 密钥时跳过
+    runs-on: macos-latest
+    needs: ios
+    env:
+      VITE_API_BASE: ${{ vars.LERNSELF_API_BASE }}
+      APP_ID: ${{ vars.LERNSELF_APP_ID || 'com.lernself.app' }}
+      VERSION_NAME: ${{ vars.LERNSELF_VERSION_NAME || '1.0.0' }}
+      HAS_APPLE: ${{ secrets.ASC_KEY_P8_BASE64 != '' && secrets.APPLE_TEAM_ID != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        if: ${{ env.HAS_APPLE == 'true' }}
+      - uses: actions/setup-node@v4
+        if: ${{ env.HAS_APPLE == 'true' }}
+        with:
+          node-version: 22
+      - name: Build web and sync
+        if: ${{ env.HAS_APPLE == 'true' }}
+        run: |
+          test -n "$VITE_API_BASE" || { echo "LERNSELF_API_BASE fehlt"; exit 1; }
+          npm ci --prefix web && npm run build --prefix web
+          cd mobile && npm ci && LERNSELF_APP_ID="$APP_ID" npx cap sync ios
+      - name: Archive, export and upload
+        if: ${{ env.HAS_APPLE == 'true' }}
+        working-directory: mobile/ios/App
+        env:
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          KEY_P8: ${{ secrets.ASC_KEY_P8_BASE64 }}
+        run: |
+          set -euo pipefail
+          KEY_PATH="$RUNNER_TEMP/AuthKey_$KEY_ID.p8"
+          echo "$KEY_P8" | base64 --decode > "$KEY_PATH"
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY_PATH" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID")
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/LernSelf.xcarchive" \
+            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic PRODUCT_BUNDLE_IDENTIFIER="$APP_ID" \
+            MARKETING_VERSION="$VERSION_NAME" CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
+            "${AUTH[@]}" archive
+          for DEST in export upload; do
+            sed -e "s/__TEAM_ID__/$TEAM_ID/" -e "s/__DEST__/$DEST/" ../ExportOptions.plist > "$RUNNER_TEMP/ExportOptions-$DEST.plist"
+            xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/LernSelf.xcarchive" \
+              -exportOptionsPlist "$RUNNER_TEMP/ExportOptions-$DEST.plist" -exportPath "$RUNNER_TEMP/export-$DEST" "${AUTH[@]}"
+          done
+      - uses: actions/upload-artifact@v4
+        if: ${{ env.HAS_APPLE == 'true' }}
+        with:
+          name: lernself-ios
+          path: ${{ runner.temp }}/export-export/*.ipa

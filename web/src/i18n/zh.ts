@@ -562,7 +562,7 @@ export const zh: Record<keyof typeof de, string> = {
   "delete.step1": "在 App 或网站上用家长账号的邮箱登录。",
   "delete.step2": "输入家长 PIN，进入家长中心。",
   "delete.step3": "在「账号」里点「删除账号」，再输入密码确认。",
-  "delete.what": "以下内容会立即永久删除：家长账号、所有孩子档案、学习数据、摸底测评、单词数据、AI 对话、AI 学习路径和反馈记录。我们不保留副本，加密备份最多 30 天后会被覆盖。",
+  "delete.what": "以下内容会立即永久删除：家长账号、所有孩子档案、学习数据、摸底测评、单词数据、AI 对话、AI 学习路径和反馈记录。我们不保留副本，备份副本最多 30 天后删除。",
   "delete.noAccess": "无法登录账号？请用账号邮箱写信到 {email}，我们会在 30 天内删除账号。",
   "delete.login": "去登录",
   "about.aiSafetyTitle": "孩子和 AI",

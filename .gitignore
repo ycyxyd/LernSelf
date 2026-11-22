@@ -17,3 +17,10 @@ server/build/
 *.egg-info/
 *.tsbuildinfo
 .pytest_cache/
+mobile/android/keystore.properties
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+release/

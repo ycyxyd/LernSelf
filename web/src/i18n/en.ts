@@ -562,7 +562,7 @@ export const en: Record<keyof typeof de, string> = {
   "delete.step1": "Sign in in the app or on the website with the email address of the parent account.",
   "delete.step2": "Open the parent area with the parent PIN.",
   "delete.step3": "Under “Account”, tap “Delete account” and confirm with your password.",
-  "delete.what": "The following is deleted immediately and permanently: the parent account, all child profiles, learning data, placement tests, vocabulary data, AI conversations, AI learning paths and reports. We keep no copy, except in encrypted backups that are overwritten after 30 days at most.",
+  "delete.what": "The following is deleted immediately and permanently: the parent account, all child profiles, learning data, placement tests, vocabulary data, AI conversations, AI learning paths and reports. We keep no copy, except in backup copies, which are deleted after 30 days at most.",
   "delete.noAccess": "Lost access to the account? Write to {email} from the account's email address. We will then delete the account within 30 days.",
   "delete.login": "Go to sign-in",
   "about.aiSafetyTitle": "Children and AI",
