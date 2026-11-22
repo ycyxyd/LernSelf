@@ -285,7 +285,7 @@ export function DeleteAccount() {
         <ol>
           <li>{t("delete.step1")}</li>
           <li>{t("delete.step2")}</li>
-          <li>{t("delete.step3")}</li>
+          <li>{t("delete.step3", { section: t("acc.title"), button: t("acc.del") })}</li>
         </ol>
         <p>{t("delete.what")}</p>
         <p>{t("delete.noAccess", { email })}</p>

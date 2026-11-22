@@ -578,7 +578,7 @@ export const de = {
   "delete.intro": "So löschen Sie Ihr LernSelf-Konto mit allen Profilen und Lerndaten:",
   "delete.step1": "In der App oder auf der Website mit der E-Mail-Adresse des Elternkontos anmelden.",
   "delete.step2": "Den Elternbereich mit der Eltern-PIN öffnen.",
-  "delete.step3": "Unter „Konto“ auf „Konto löschen“ tippen und mit dem Passwort bestätigen.",
+  "delete.step3": "Unter „{section}“ auf „{button}“ tippen und mit dem Passwort bestätigen.",
   "delete.what": "Gelöscht werden sofort und endgültig: das Elternkonto, alle Kinderprofile, Lerndaten, Einstufungstests, Vokabeldaten, KI-Gespräche, KI-Lernpfade und Meldungen. Wir behalten keine Kopie, außer in Sicherungskopien, die nach spätestens 30 Tagen gelöscht werden.",
   "delete.noAccess": "Kein Zugang mehr zum Konto? Schreiben Sie von der E-Mail-Adresse des Kontos an {email}. Wir löschen das Konto dann innerhalb von 30 Tagen.",
   "delete.login": "Zur Anmeldung",
