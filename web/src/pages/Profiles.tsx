@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { PinPad } from "../components/PinPad";
 import { Avatar, ErrorBox, Footer, LangSwitch, Loading, useLoad } from "../components/ui";
 import { rememberChildLang, t } from "../i18n";
+import { applyTheme, rememberChildTheme } from "../lib/theme";
 import { api, session } from "../lib/api";
 import { gradeLabel, useMeta } from "../lib/meta";
 
@@ -44,6 +45,8 @@ export function Profiles() {
                 onClick={() => {
                   session.childId = c.id;
                   rememberChildLang(c.id, c.lang);
+                  rememberChildTheme(c.id, c.theme);
+                  applyTheme(c.theme ?? null);
                   nav(`/learn/${c.id}`);
                 }}
               >

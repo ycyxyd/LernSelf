@@ -3,6 +3,7 @@ import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useParams } 
 import { Footer } from "./components/ui";
 import { childLangs, setOverride, t, useLang, type Key } from "./i18n";
 import { onSessionChange, session } from "./lib/api";
+import { applyTheme, childThemes } from "./lib/theme";
 import { MetaProvider } from "./lib/meta";
 import { About, DeleteAccount, Imprint, Privacy } from "./pages/Legal";
 import { DiagnoseRun, DiagnoseStart } from "./pages/Diagnose";
@@ -98,12 +99,23 @@ function NotFound() {
   );
 }
 
+/** Im Kinderbereich gelten Stufe und Stil des Kindes (zuletzt bekannte Werte, damit nichts aufblitzt); sonst neutral. */
+function ThemeScope() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const m = pathname.match(/^\/learn\/([^/]+)/);
+    applyTheme(m ? (childThemes()[m[1]] ?? null) : null);
+  }, [pathname]);
+  return null;
+}
+
 export function App() {
   return (
     <MetaProvider>
       <BrowserRouter>
         <ScrollTop />
         <LangScope />
+        <ThemeScope />
         <RouteTitle />
         <Routes>
           <Route path="/welcome" element={<Welcome />} />

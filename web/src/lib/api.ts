@@ -1,5 +1,6 @@
 import { currentLang, t } from "../i18n";
 import { load, save } from "./storage";
+import type { ThemeInfo } from "./theme";
 import type {
   AttemptResult,
   Child,
@@ -17,6 +18,7 @@ import type {
   ReportKind,
   ReportReason,
   Reveal,
+  Rewards,
   Subject,
   SubjectMap,
   TopicDetail,
@@ -183,6 +185,7 @@ async function request<T>(method: string, path: string, opts: { body?: unknown; 
 
 const get = <T>(path: string, auth?: Auth) => request<T>("GET", path, { auth });
 const post = <T>(path: string, body?: unknown, auth?: Auth) => request<T>("POST", path, { body: body ?? {}, auth });
+const put = <T>(path: string, body: unknown, auth?: Auth) => request<T>("PUT", path, { body, auth });
 const patch = <T>(path: string, body: unknown, auth?: Auth) => request<T>("PATCH", path, { body, auth });
 const del = <T>(path: string, body?: unknown, auth?: Auth) => request<T>("DELETE", path, { body, auth });
 
@@ -228,6 +231,8 @@ export const api = {
   exportFamily: () => get<unknown>("/api/family/export", "parent"),
 
   home: (cid: string) => get<Home>(`/api/children/${cid}/home`),
+  rewards: (cid: string) => get<Rewards>(`/api/children/${cid}/rewards`),
+  setStyle: (cid: string, style: string) => put<ThemeInfo>(`/api/children/${cid}/style`, { style }),
   map: (cid: string, subject: string, grade: number) =>
     get<SubjectMap>(`/api/children/${cid}/map/${enc(subject)}/${grade}`),
   topic: (cid: string, tid: string) => get<TopicDetail>(`/api/children/${cid}/topics/${enc(tid)}`),

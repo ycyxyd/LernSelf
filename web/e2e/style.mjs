@@ -1,0 +1,28 @@
+// Systemtest M2: Stil wählen, Attribut ändert sich, Neuladen behält ihn. Aufruf: BASE=http://127.0.0.1:8091 node e2e/style.mjs
+import { createRequire } from "node:module";
+const { chromium } = createRequire(import.meta.url)("playwright");
+const BASE = process.env.BASE || "http://127.0.0.1:8091";
+const j = (m, p, b, h = {}) => fetch(BASE + p, { method: m, headers: { "content-type": "application/json", ...h }, body: b ? JSON.stringify(b) : undefined }).then((r) => r.json());
+const email = `e2e${Date.now()}@example.de`;
+const fam = (await j("POST", "/api/auth/register", { email, password: "geheim-123", consent: true })).token;
+const par = (await j("POST", "/api/family/pin", { pin: "2468" }, { Authorization: `Bearer ${fam}` })).token;
+const child = await j("POST", "/api/family/children", { nickname: "Mia", avatar: 3, grade: 2, subjects: ["math"] }, { Authorization: `Bearer ${par}` });
+const b = await chromium.launch();
+const pg = await b.newPage();
+await pg.addInitScript((t) => localStorage.setItem("ls.family", t), fam);
+const attr = () => pg.evaluate(() => [document.documentElement.dataset.stage, document.documentElement.dataset.style]);
+let ok = true;
+const check = (n, c) => { console.log(c ? "ok  " : "FAIL", n); if (!c) ok = false; };
+await pg.goto(`${BASE}/learn/${child.id}/me`);
+await pg.waitForSelector('[role="radiogroup"]');
+check("Standard Stufe 1 / insel", (await attr()).join() === "1,insel");
+await pg.click("[role=radio]:nth-of-type(3)");
+await pg.waitForFunction(() => document.documentElement.dataset.style === "weltall");
+check("Wechsel auf weltall", (await attr()).join() === "1,weltall");
+await pg.reload();
+await pg.waitForSelector('[role="radiogroup"]');
+check("bleibt nach Neuladen", (await attr()).join() === "1,weltall");
+await pg.goto(`${BASE}/welcome`);
+check("Stil weg ausserhalb des Kinderbereichs", (await attr())[1] === undefined);
+await b.close();
+process.exit(ok ? 0 : 1);

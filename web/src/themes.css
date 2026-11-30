@@ -1,0 +1,125 @@
+/* Stile je Altersstufe. Stufe (data-stage) und Stil (data-style) setzt lib/theme.ts am Wurzelelement.
+   Stufe 1 = Klasse 1-3, Stufe 2 = Klasse 4-6, Stufe 3 = Klasse 7-13. Wird nach styles.css geladen und überschreibt dessen Variablen. */
+@import "@fontsource-variable/baloo-2/index.css";
+@import "@fontsource-variable/lexend/index.css";
+@import "@fontsource-variable/sora/index.css";
+
+/* ---------- gemeinsam: Überschriften in der Stufenschrift ---------- */
+:root[data-stage] h1,
+:root[data-stage] h2,
+:root[data-stage] h3,
+:root[data-stage] .brand,
+:root[data-stage] .topbar-title b {
+  font-family: var(--font-display, var(--font));
+}
+
+/* ---------- dunkle Stile: gemeinsame Zusatzwerte ---------- */
+:root[data-style="weltall"],
+:root[data-style="sterne"],
+:root[data-style="neon"],
+:root[data-style="synth"] {
+  --good: #47cd89; --good-text: #8ee4b7; --good-soft: #0f2a20; --good-line: #1f5a42;
+  --bad: #ff8a80; --bad-soft: #3a1714; --bad-line: #6a2a24;
+  --warn: #fdb022; --warn-text: #fed7a1; --warn-soft: #34240b; --warn-line: #6b4a12;
+  --shadow: none; --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+/* ================= Stufe 1: Klasse 1-3, rund und kräftig ================= */
+:root[data-stage="1"] {
+  --font-display: "Baloo 2 Variable", "Baloo 2", var(--font);
+  --radius: 22px; --radius-sm: 16px; --radius-xs: 10px;
+  --accent-ink: #ffffff;
+}
+:root[data-stage="1"] .card { border-width: 2px; box-shadow: 0 4px 0 var(--line); }
+:root[data-stage="1"] .btn { border-width: 2px; box-shadow: 0 3px 0 var(--line); min-height: 48px; font-size: 1rem; }
+:root[data-stage="1"] .btn.primary { box-shadow: 0 4px 0 var(--accent-hover); }
+:root[data-stage="1"] .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
+:root[data-stage="1"] h1 { font-weight: 800; }
+
+:root[data-style="insel"] {
+  --bg: #eaf4ff; --surface-2: #e1ecff; --line: #d6e4f7; --line-soft: #e4eefb;
+  --accent: #2463eb; --accent-hover: #163da8; --accent-soft: #e1ecff; --text: #14234a; --text-2: #24365f; --text-3: #3e4f73; --text-4: #546487;
+  color-scheme: light;
+}
+:root[data-style="meer"] {
+  --bg: #d9f3f8; --surface-2: #cfeff7; --line: #b9e1ec; --line-soft: #cdeaf2;
+  --accent: #14708f; --accent-hover: #0d546c; --accent-soft: #cfeff7; --text: #0e2c3d; --text-2: #1c4256; --text-3: #31596e; --text-4: #46697c;
+  color-scheme: light;
+}
+:root[data-style="weltall"] {
+  --bg: #1d1850; --surface: #2b2370; --surface-2: #352c85; --line: #4a3fa8; --line-soft: #3b3290;
+  --text: #ffffff; --text-2: #e6e2ff; --text-3: #cfc8f7; --text-4: #b2a9ea; --muted-icon: #8f84d8;
+  --accent: #ffc83d; --accent-hover: #ffd66b; --accent-soft: #4a3fa8; --accent-ink: #3a2600;
+  --ink-card: #120f35; --ink-card-text: #ffffff; --ink-card-sub: #cfc8f7; --chart-1: #4a3fa8;
+}
+
+/* ================= Stufe 2: Klasse 4-6, Reise und Entdecken ================= */
+:root[data-stage="2"] {
+  --font-display: "Lexend Variable", "Lexend", var(--font);
+  --radius: 18px; --radius-sm: 12px; --radius-xs: 8px;
+}
+:root[data-stage="2"] .btn { min-height: 46px; }
+:root[data-stage="2"] .btn.primary { box-shadow: 0 3px 0 var(--accent-hover); }
+:root[data-stage="2"] .btn:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+
+:root[data-style="inseln"] {
+  --bg: #f1f4fa; --surface-2: #e8edf6; --line: #dbe2ee; --line-soft: #e8edf6;
+  --accent: #137266; --accent-hover: #0d554c; --accent-soft: #dff3f0; --accent-ink: #ffffff;
+  color-scheme: light;
+}
+:root[data-style="sterne"] {
+  --bg: #0f0c33; --surface: #1a1550; --surface-2: #241d66; --line: #342c85; --line-soft: #2a2373;
+  --text: #f2f0ff; --text-2: #e0dcff; --text-3: #c4bef0; --text-4: #a9a2dc; --muted-icon: #7e76bd;
+  --accent: #7fe7ff; --accent-hover: #a9efff; --accent-soft: #1d3a5a; --accent-ink: #04212a;
+  --ink-card: #241d66; --ink-card-text: #ffffff; --ink-card-sub: #c4bef0; --chart-1: #342c85;
+}
+:root[data-style="eis"] {
+  --bg: #e6f1fc; --surface-2: #dcebfa; --line: #c9dcf0; --line-soft: #d9e7f6;
+  --accent: #2a5fb0; --accent-hover: #1d4688; --accent-soft: #dcebfa; --accent-ink: #ffffff;
+  --text: #0f2440; --text-2: #1f3a5c; --text-3: #3a5575; --text-4: #54708f;
+  color-scheme: light;
+}
+
+/* ================= Stufe 3: Klasse 7-13, ruhig und erwachsen ================= */
+:root[data-stage="3"] {
+  --font-display: "Sora Variable", "Sora", var(--font);
+  --radius: 14px; --radius-sm: 10px; --radius-xs: 6px;
+}
+:root[data-stage="3"] h1 { letter-spacing: -0.01em; }
+
+:root[data-style="neon"] {
+  --bg: #060914; --surface: #0e142a; --surface-2: #151c38; --line: #232c54; --line-soft: #1a2142;
+  --text: #e8ecff; --text-2: #d2d9f5; --text-3: #aeb8dc; --text-4: #98a3c7; --muted-icon: #6c789f;
+  --accent: #4de1ff; --accent-hover: #8aeeff; --accent-soft: #10243a; --accent-ink: #04121a;
+  --ink-card: #151c38; --ink-card-text: #ffffff; --ink-card-sub: #aeb8dc; --chart-1: #1c3a5c;
+}
+:root[data-style="neon"] .btn.primary { box-shadow: 0 0 18px rgba(77, 225, 255, 0.35); }
+:root[data-style="hell"] {
+  --bg: #f3f5fa; --surface-2: #eceff6; --line: #dde2ee; --line-soft: #e8ebf3;
+  --accent: #1f5fe0; --accent-hover: #1748b3; --accent-soft: #e8effd; --accent-ink: #ffffff;
+  --radius: 12px; --radius-sm: 8px; --radius-xs: 6px;
+  color-scheme: light;
+}
+:root[data-style="synth"] {
+  --bg: #12052b; --surface: #1e0a3f; --surface-2: #2a0f55; --line: #4a2a7a; --line-soft: #3a1c64;
+  --text: #fdebff; --text-2: #f1d6ff; --text-3: #d8b8f0; --text-4: #c7a6e8; --muted-icon: #9a74c4;
+  --accent: #ff2e97; --accent-hover: #ff63b3; --accent-soft: #3c1168; --accent-ink: #1a0536;
+  --ink-card: #2a0f55; --ink-card-text: #ffffff; --ink-card-sub: #d8b8f0; --chart-1: #5a1d8c;
+}
+:root[data-style="synth"] .btn.primary { box-shadow: 0 0 18px rgba(255, 46, 151, 0.45); }
+:root[data-style="tusche"] {
+  --font: "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "Iowan Old Style", Georgia, serif;
+  --font-display: var(--font);
+  --bg: #eee7da; --surface: #faf6ee; --surface-2: #f1eadd; --line: #d9cfbd; --line-soft: #e5dccb;
+  --text: #1f1b17; --text-2: #38322c; --text-3: #4f473e; --text-4: #6b6358; --muted-icon: #9a9184;
+  --accent: #b8321e; --accent-hover: #8f2615; --accent-soft: #f4ddd6; --accent-ink: #fff8ee;
+  --ink-card: #26221e; --ink-card-text: #fff8ee; --ink-card-sub: #d9cfbd; --chart-1: #d9cfbd;
+  --radius: 4px; --radius-sm: 3px; --radius-xs: 2px;
+  color-scheme: light;
+}
+
+/* ---------- weniger Bewegung ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-stage] .btn:active:not(:disabled) { transform: none; }
+}

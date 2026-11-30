@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { isNative, setupNative } from "./lib/native";
 import "./styles.css";
+import "./themes.css";
 
 setupNative();
 

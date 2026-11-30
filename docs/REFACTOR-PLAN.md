@@ -104,7 +104,7 @@ Vorgehen, Module und Teststufen: [V-MODELL.md](V-MODELL.md). Stand:
 | Modul | Stand |
 |---|---|
 | M1 Belohnungen (Server) | fertig: Regeln, Tabellen, API, 47 Tests |
-| M2 Themes und Figuren | offen |
+| M2 Themes und Figuren | fertig (Stile und Stilwahl; Figuren folgen mit M3) |
 | M3 3D-Szenen | offen |
 | M4 Seiten | offen |
 | M5 Konto und Sicherheit | offen |

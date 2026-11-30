@@ -1,10 +1,11 @@
-import { ChevronRight, ClipboardCheck, CreditCard, FileText, Languages, Lock, Scale, Server, Users } from "lucide-react";
-import { useState } from "react";
+import { ChevronRight, ClipboardCheck, CreditCard, FileText, Languages, Lock, Palette, Scale, Server, Users } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { PinPad } from "../components/PinPad";
 import { Avatar, ChildShell, ErrorBox, Footer, Loading, useLoad } from "../components/ui";
-import { LANG_NAMES, t, useLang, type Lang } from "../i18n";
+import { LANG_NAMES, t, useLang, type Key, type Lang } from "../i18n";
 import { api, session } from "../lib/api";
+import { applyTheme, rememberChildTheme } from "../lib/theme";
 
 export function Me() {
   const { cid = "" } = useParams();
@@ -40,6 +41,9 @@ export function Me() {
               </div>
             </div>
           </section>
+        )}
+        {home.data?.child.theme && (
+          <StylePicker cid={cid} theme={home.data.child.theme} onChanged={home.reload} />
         )}
         <div className="stack">
           {rows.map((r) => (
@@ -97,5 +101,49 @@ export function Me() {
         />
       )}
     </ChildShell>
+  );
+}
+
+function StylePicker({ cid, theme, onChanged }: { cid: string; theme: NonNullable<import("../lib/types").ChildBrief["theme"]>; onChanged: () => void }) {
+  useLang();
+  // Direktlink auf diese Seite: Stil des Kindes sofort anwenden
+  useEffect(() => {
+    rememberChildTheme(cid, theme);
+    applyTheme(theme);
+  }, [cid, theme.stage, theme.style]);
+  const [busy, setBusy] = useState("");
+  const [err, setErr] = useState<unknown>(null);
+  async function pick(style: string) {
+    if (style === theme.style || busy) return;
+    setBusy(style);
+    setErr(null);
+    try {
+      const next = await api.setStyle(cid, style);
+      rememberChildTheme(cid, next);
+      applyTheme(next);
+      onChanged();
+    } catch (e) {
+      setErr(e);
+    } finally {
+      setBusy("");
+    }
+  }
+  return (
+    <section className="card stack" aria-label={t("style.title")}>
+      <div className="row between">
+        <h2>{t("style.title")}</h2>
+        <Palette size={18} aria-hidden="true" />
+      </div>
+      <p className="small soft">{t("style.meta")}</p>
+      <div className="pills" role="radiogroup" aria-label={t("style.title")}>
+        {theme.styles.map((s) => (
+          <button key={s} role="radio" aria-checked={s === theme.style} aria-pressed={s === theme.style} disabled={!!busy}
+            onClick={() => pick(s)}>
+            {t(`style.${s}` as Key)}
+          </button>
+        ))}
+      </div>
+      {!!err && <ErrorBox error={err} />}
+    </section>
   );
 }

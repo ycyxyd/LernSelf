@@ -195,6 +195,18 @@ export const de = {
   "pathNew.notAllowed": "Neue Lernpfade legen deine Eltern im Elternbereich an.",
 
   // Ich
+  "style.title": "Mein Stil",
+  "style.meta": "Wähle, wie deine Lernwelt aussieht.",
+  "style.insel": "Insel",
+  "style.meer": "Meer",
+  "style.weltall": "Weltall",
+  "style.inseln": "Inselreich",
+  "style.sterne": "Sternenreise",
+  "style.eis": "Eiswelt",
+  "style.neon": "Neon",
+  "style.hell": "Hell",
+  "style.synth": "Synthwave",
+  "style.tusche": "Tusche",
   "me.title": "Ich",
   "me.sub": "{grade} · {days} am Stück",
   "me.switch": "Profil wechseln",

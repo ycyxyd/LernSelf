@@ -57,6 +57,8 @@ export interface Subject {
   grades: Grade[];
 }
 
+import type { ThemeInfo } from "./theme";
+
 export interface ChildBrief {
   id: string;
   nickname: string;
@@ -65,6 +67,7 @@ export interface ChildBrief {
   lang?: string;
   state?: string;
   school?: string;
+  theme?: ThemeInfo;
 }
 
 export interface ChildSettings {
@@ -420,3 +423,28 @@ export interface TutorEvent {
 
 export type ReportKind = "tutor" | "question" | "path";
 export type ReportReason = "wrong" | "inappropriate" | "unclear" | "other";
+
+export interface RewardSummary {
+  xp: number;
+  gained: number;
+  level: number;
+  levelProgress: { level: number; xp: number; floor: number; ceil: number; into: number; span: number };
+  levelUp: boolean;
+  flowers: number;
+  flowerEarned: boolean;
+  newMedals: string[];
+}
+
+export interface MedalInfo {
+  id: string;
+  tier: "bronze" | "silver" | "gold" | "sticker";
+  earned: boolean;
+  earnedAt: number | null;
+  progress: { have: number; need: number };
+}
+
+export interface Rewards extends Omit<RewardSummary, "gained" | "levelUp" | "flowerEarned" | "newMedals"> {
+  medals: MedalInfo[];
+  streak: number;
+  stage: number;
+}

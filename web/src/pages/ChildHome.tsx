@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Avatar, ChildShell, ErrorBox, Footer, Loading, SUBJECT_ICON, greeting, todayLabel, useLoad } from "../components/ui";
 import { rememberChildLang, setOverride, t, type Key, type Lang } from "../i18n";
+import { applyTheme, rememberChildTheme } from "../lib/theme";
 import { api } from "../lib/api";
 import type { Home, PathBrief, PlanItem } from "../lib/types";
 
@@ -30,6 +31,14 @@ export function ChildHome() {
       setOverride(data.child.lang as Lang);
     }
   }, [cid, data?.child.lang]);
+
+  // Stufe und Stil merken und anwenden (falls sich Klasse oder Stil geändert haben)
+  useEffect(() => {
+    if (data?.child.theme) {
+      rememberChildTheme(cid, data.child.theme);
+      applyTheme(data.child.theme);
+    }
+  }, [cid, data?.child.theme?.stage, data?.child.theme?.style]);
 
   // Lernpfade in Arbeit: regelmäßig nachsehen
   const pending = data?.paths.some((p) => p.status === "queued" || p.status === "generating");
