@@ -123,6 +123,17 @@ function CoursesBody({ cid, home, subject, grade }: { cid: string; home: Home; s
     <ChildShell cid={cid}>
       <main className="page">
         <h1>{t("courses.title")}</h1>
+        <section className="card soft stack" aria-label={t("courses.scopeTitle")}>
+          <h2>{t("courses.scopeTitle")}</h2>
+          <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>
+            <li>{t("courses.scopeMath")}</li>
+            <li>{t("courses.scopeWords")}</li>
+            <li>{t("courses.scopePaths")}</li>
+          </ul>
+          {home.canCreatePaths && (
+            <Link className="btn small" to={`/learn/${cid}/paths/new`}>{t("courses.otherSubject")}</Link>
+          )}
+        </section>
 
         {(home.paths.length > 0 || home.canCreatePaths) && (
           <section className="stack" aria-label={t("courses.paths")}>

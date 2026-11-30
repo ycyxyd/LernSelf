@@ -4,6 +4,7 @@ import {
   BookOpenText,
   Calculator,
   ChevronLeft,
+  ClipboardCheck,
   FlaskConical,
   Globe,
   House,
@@ -144,8 +145,9 @@ export function TopBar({
 
 const TABS = [
   { to: "", label: "nav.today", icon: House, end: true },
-  { to: "/words", label: "nav.words", icon: BookOpen, end: false },
   { to: "/courses", label: "nav.courses", icon: MapIcon, end: false },
+  { to: "/diagnose", label: "nav.test", icon: ClipboardCheck, end: true },
+  { to: "/words", label: "nav.words", icon: BookOpen, end: false },
   { to: "/me", label: "nav.me", icon: UserRound, end: false },
 ] as const;
 

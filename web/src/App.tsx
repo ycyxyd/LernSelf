@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
-import { childLangs, setOverride } from "./i18n";
+import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
+import { Footer } from "./components/ui";
+import { childLangs, setOverride, t, useLang, type Key } from "./i18n";
 import { onSessionChange, session } from "./lib/api";
 import { MetaProvider } from "./lib/meta";
 import { About, DeleteAccount, Imprint, Privacy } from "./pages/Legal";
@@ -55,12 +56,55 @@ function LangScope() {
   return null;
 }
 
+/** Seitentitel im Browser-Tab je Adresse; der Elternbereich setzt ihn selbst. */
+const TITLES: [RegExp, Key][] = [
+  [/^\/learn\/[^/]+\/?$/, "nav.today"],
+  [/^\/learn\/[^/]+\/(courses|map|topic|practice|paths)/, "nav.courses"],
+  [/^\/learn\/[^/]+\/diagnose/, "nav.test"],
+  [/^\/learn\/[^/]+\/words/, "nav.words"],
+  [/^\/learn\/[^/]+\/membership/, "membership.title"],
+  [/^\/learn\/[^/]+\/me/, "nav.me"],
+  [/^\/privacy/, "footer.privacy"],
+  [/^\/imprint/, "footer.imprint"],
+  [/^\/about/, "footer.about"],
+  [/^\/login/, "login.title"],
+  [/^\/parent/, "parent.center"],
+];
+
+function RouteTitle() {
+  const { pathname } = useLocation();
+  const lang = useLang();
+  useEffect(() => {
+    if (/^\/parent\/child\//.test(pathname)) return;
+    const hit = TITLES.find(([re]) => re.test(pathname));
+    document.title = hit ? `${t(hit[1])} · LernSelf` : "LernSelf";
+  }, [pathname, lang]);
+  return null;
+}
+
+function NotFound() {
+  useLang();
+  return (
+    <>
+      <main className="page narrow">
+        <section className="card pad-lg stack loose">
+          <h1>{t("notFound.title")}</h1>
+          <p className="soft">{t("notFound.text")}</p>
+          <Link className="btn primary" to="/">{t("notFound.home")}</Link>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+}
+
 export function App() {
   return (
     <MetaProvider>
       <BrowserRouter>
         <ScrollTop />
         <LangScope />
+        <RouteTitle />
         <Routes>
           <Route path="/welcome" element={<Welcome />} />
           <Route path="/login" element={<Login />} />
@@ -153,7 +197,8 @@ export function App() {
             }
           />
           <Route path="/parent/child/:cid/paths/new" element={<NeedFamily><ParentNewPath /></NeedFamily>} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="/parent/child/:cid/:section" element={<NeedFamily><ParentChild /></NeedFamily>} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
     </MetaProvider>

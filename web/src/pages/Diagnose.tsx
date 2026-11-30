@@ -2,7 +2,7 @@ import { Check, ChevronRight, Clock, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { QuestionView, type SubmitPayload } from "../components/QuestionView";
-import { ErrorBox, Loading, TopBar, useLoad } from "../components/ui";
+import { ChildShell, ErrorBox, Footer, Loading, TopBar, useLoad } from "../components/ui";
 import { fmtDate, t, type Key } from "../i18n";
 import { ApiError, api } from "../lib/api";
 import { useMeta } from "../lib/meta";
@@ -58,9 +58,8 @@ export function DiagnoseStart() {
   const readyPaths = home.data?.paths.filter((p) => p.status === "ready") ?? [];
 
   return (
-    <div className="no-tabs">
-      <TopBar title={t("diag.title")} back={`/learn/${cid}`} />
-      <main className="page narrow with-bar">
+    <ChildShell cid={cid}>
+      <main className="page narrow">
         <div className="page-head">
           <h1>{t("diag.head")}</h1>
           <p className="soft small">{t("diag.lead")}</p>
@@ -152,7 +151,8 @@ export function DiagnoseStart() {
           </section>
         )}
       </main>
-    </div>
+      <Footer />
+    </ChildShell>
   );
 }
 

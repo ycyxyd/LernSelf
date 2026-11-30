@@ -27,9 +27,13 @@ export const de = {
   "err.pinRequired": "Dafür ist die Eltern-PIN nötig.",
 
   // Navigation
+  "notFound.title": "Seite nicht gefunden",
+  "notFound.text": "Diese Adresse gibt es nicht oder nicht mehr.",
+  "notFound.home": "Zur Startseite",
   "nav.today": "Heute",
   "nav.words": "Vokabeln",
   "nav.courses": "Lernen",
+  "nav.test": "Test",
   "nav.me": "Ich",
   "nav.main": "Hauptnavigation",
   "footer.about": "Über und Lizenzen",
@@ -204,6 +208,11 @@ export const de = {
 
   // Lernen
   "courses.title": "Lernen",
+  "courses.scopeTitle": "Was es hier gibt",
+  "courses.scopeMath": "Mathematik Klasse 1 bis 6: eigene Aufgaben mit Erklärungen",
+  "courses.scopeWords": "Englisch-Vokabeln: unter „Vokabeln“",
+  "courses.scopePaths": "Alle anderen Fächer (Deutsch, Sachunterricht, Biologie …): als Lernpfad, den die KI zu deinem Thema erstellt",
+  "courses.otherSubject": "Lernpfad für ein anderes Fach",
   "courses.subject": "Fach",
   "courses.grade": "Klasse",
   "courses.search": "Thema suchen",

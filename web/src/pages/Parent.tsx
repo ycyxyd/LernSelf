@@ -1,9 +1,9 @@
 import { Plus, Sparkles, TriangleAlert } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
-import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { Link, NavLink, Navigate, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { PinPad } from "../components/PinPad";
 import { AVATAR_COLORS, Avatar, ErrorBox, Footer, LangSwitch, Loading, Modal, useLoad } from "../components/ui";
-import { LANG_NAMES, LANGS, fmtDate, fmtDateTime, locale, rememberChildLang, t, useLang, type Lang } from "../i18n";
+import { LANG_NAMES, LANGS, fmtDate, fmtDateTime, locale, rememberChildLang, t, useLang, type Key, type Lang } from "../i18n";
 import { api, onSessionChange, session } from "../lib/api";
 import { gradeLabel, useMeta } from "../lib/meta";
 import type { ChildBrief, ChildSettings, Family, Report, Subject } from "../lib/types";
@@ -58,7 +58,7 @@ export function ParentNewPath() {
   const nav = useNavigate();
   return (
     <ParentGate>
-      <PathNew asParent cid={cid} onCreated={() => nav(`/parent/child/${cid}#paths`, { replace: true })} />
+      <PathNew asParent cid={cid} onCreated={() => nav(`/parent/child/${cid}/paths`, { replace: true })} />
     </ParentGate>
   );
 }
@@ -98,7 +98,7 @@ function ParentEntry() {
   );
 }
 
-function ParentHeader({ family, cid, onAdd }: { family: Family; cid?: string; onAdd?: () => void }) {
+function ParentHeader({ family, cid, section, onAdd }: { family: Family; cid?: string; section?: string; onAdd?: () => void }) {
   const nav = useNavigate();
   const { meta } = useMeta();
   return (
@@ -116,7 +116,7 @@ function ParentHeader({ family, cid, onAdd }: { family: Family; cid?: string; on
               {t("parent.child")}
             </label>
             <select id="child-sel" className="input" style={{ width: "auto", minHeight: 40 }} value={cid}
-              onChange={(e) => nav(`/parent/child/${e.target.value}`)}>
+              onChange={(e) => nav(`/parent/child/${e.target.value}${section && section !== "overview" ? `/${section}` : ""}`)}>
               {family.children.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.nickname} · {gradeLabel(meta, c.grade)}
@@ -144,13 +144,17 @@ function ParentHeader({ family, cid, onAdd }: { family: Family; cid?: string; on
 const NAV = ["overview", "vocab", "paths", "weak", "diag", "ai", "rules", "profile", "account"] as const;
 
 function ParentDashboard() {
-  const { cid = "" } = useParams();
+  const { cid = "", section = "overview" } = useParams();
   const nav = useNavigate();
+  const loc = useLocation();
   const fam = useLoad(() => api.family(), []);
   const rep = useLoad(() => api.report(cid), [cid]);
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState(false);
-  const [active, setActive] = useState("overview");
+
+  // alte Adressen mit #abschnitt auf die eigene Seite umleiten
+  const hash = loc.hash.replace("#", "");
+  const legacy = (NAV as readonly string[]).includes(hash) ? hash : null;
 
   // Lernpfade in Arbeit: Bericht regelmäßig neu laden
   const pending = rep.data?.paths.some((p) => p.status === "queued" || p.status === "generating");
@@ -160,50 +164,60 @@ function ParentDashboard() {
     return () => clearInterval(id);
   }, [pending, cid, rep.setData]);
 
+  useEffect(() => {
+    document.title = `${t(`pnav.${section}` as Key)} · ${t("parent.center")} · LernSelf`;
+  }, [section]);
+
+  if (legacy) return <Navigate to={`/parent/child/${cid}/${legacy}`} replace />;
+  if (!(NAV as readonly string[]).includes(section)) return <Navigate to={`/parent/child/${cid}`} replace />;
   if ((rep.loading && !rep.data) || (fam.loading && !fam.data)) return <Loading />;
   if (rep.error && !rep.data) return <main className="page"><ErrorBox error={rep.error} onRetry={rep.reload} /></main>;
   const r = rep.data!;
   const f = fam.data!;
+  const base = `/parent/child/${cid}`;
 
   return (
     <>
-      <ParentHeader family={f} cid={cid} onAdd={() => setAdding(true)} />
+      <ParentHeader family={f} cid={cid} section={section} onAdd={() => setAdding(true)} />
       <main className="page wide">
         <div className="parent-layout">
           <nav className="parent-nav" aria-label={t("parent.nav")}>
             {NAV.map((id) => (
-              <a key={id} href={`#${id}`} className={active === id ? "active" : ""} onClick={() => setActive(id)}>
+              <NavLink key={id} to={id === "overview" ? base : `${base}/${id}`} end
+                className={({ isActive }) => (isActive ? "active" : "")}>
                 {t(`pnav.${id}`)}
-              </a>
+              </NavLink>
             ))}
           </nav>
           <div className="parent-content">
-            <Overview r={r} />
-            <VocabSection r={r} />
-            <PathsSection r={r} cid={cid} family={f} onChanged={rep.reload} />
-            <WeakSection r={r} />
-            <DiagSection r={r} />
-            <AiSection r={r} family={f} onFamily={fam.reload} />
-            <RulesSection r={r} cid={cid} onSaved={(s) => rep.setData({ ...r, settings: { ...r.settings, ...s } })} />
-            <section id="profile" className="card stack">
-              <h2>{t("prof.title")}</h2>
-              <div className="row between">
-                <div className="row nowrap">
-                  <Avatar i={r.child.avatar} name={r.child.nickname} />
-                  <div>
-                    <div style={{ fontWeight: 600 }}>{r.child.nickname}</div>
-                    <div className="small muted">
-                      {[r.gradeLabel, r.schoolText, LANG_NAMES[(r.child.lang as Lang) ?? "de"]].filter(Boolean).join(" · ")}
+            {section === "overview" && <Overview r={r} />}
+            {section === "vocab" && <VocabSection r={r} />}
+            {section === "paths" && <PathsSection r={r} cid={cid} family={f} onChanged={rep.reload} />}
+            {section === "weak" && <WeakSection r={r} />}
+            {section === "diag" && <DiagSection r={r} />}
+            {section === "ai" && <AiSection r={r} family={f} onFamily={fam.reload} />}
+            {section === "rules" && <RulesSection r={r} cid={cid} onSaved={(s) => rep.setData({ ...r, settings: { ...r.settings, ...s } })} />}
+            {section === "profile" && (
+              <section id="profile" className="card stack">
+                <h2>{t("prof.title")}</h2>
+                <div className="row between">
+                  <div className="row nowrap">
+                    <Avatar i={r.child.avatar} name={r.child.nickname} />
+                    <div>
+                      <div style={{ fontWeight: 600 }}>{r.child.nickname}</div>
+                      <div className="small muted">
+                        {[r.gradeLabel, r.schoolText, LANG_NAMES[(r.child.lang as Lang) ?? "de"]].filter(Boolean).join(" · ")}
+                      </div>
                     </div>
                   </div>
+                  <button className="btn" onClick={() => setEditing(true)}>
+                    {t("prof.edit")}
+                  </button>
                 </div>
-                <button className="btn" onClick={() => setEditing(true)}>
-                  {t("prof.edit")}
-                </button>
-              </div>
-              <DeleteChild cid={cid} name={r.child.nickname} onDeleted={() => nav("/parent")} />
-            </section>
-            <AccountSection family={f} />
+                <DeleteChild cid={cid} name={r.child.nickname} onDeleted={() => nav("/parent")} />
+              </section>
+            )}
+            {section === "account" && <AccountSection family={f} />}
           </div>
         </div>
       </main>
