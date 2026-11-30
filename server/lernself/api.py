@@ -22,6 +22,7 @@ from starlette.routing import Route
 from . import diagnosis as diag
 from . import mastery as M
 from . import rewards as RW
+from . import themes as TH
 from .auth import hash_secret, make_token, read_token, verify_secret
 from .config import Settings
 from .content import ContentStore
@@ -129,6 +130,10 @@ class ChildPatch(BaseModel):
     lang: Optional[str] = Field(default=None, pattern=LANG_PATTERN)
     state: Optional[str] = Field(default=None, max_length=4)
     school: Optional[str] = Field(default=None, max_length=24)
+
+
+class StyleBody(BaseModel):
+    style: str = Field(min_length=1, max_length=20)
 
 
 class FamilySettings(BaseModel):
@@ -306,7 +311,8 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
     def child_brief(child: dict[str, Any]) -> dict[str, Any]:
         s = child["settings"]
         return {"id": child["id"], "nickname": child["nickname"], "avatar": child["avatar"], "grade": child["grade"],
-                "lang": s.get("lang") or default_lang(), "state": s.get("state", ""), "school": s.get("school", "")}
+                "lang": s.get("lang") or default_lang(), "state": s.get("state", ""), "school": s.get("school", ""),
+                "theme": TH.theme_info(child["grade"], s.get("style"))}
 
     def school_text(child: dict[str, Any]) -> str:
         s = child["settings"]
@@ -1019,6 +1025,14 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
             pp = store.get_path(d["path"])
             d["pathTitle"] = pp["title"] if pp else ""
         return d
+
+    @app.put("/api/children/{cid}/style")
+    def set_style(cid: str, body: StyleBody, fid: str = Depends(family_auth)) -> dict[str, Any]:
+        child = own_child(cid, fid)
+        if not TH.is_valid(child["grade"], body.style):
+            raise fail(400, "style.invalid")
+        store.update_child(cid, settings={"style": body.style})
+        return TH.theme_info(child["grade"], body.style)
 
     @app.get("/api/children/{cid}/rewards")
     def rewards(cid: str, fid: str = Depends(family_auth)) -> dict[str, Any]:

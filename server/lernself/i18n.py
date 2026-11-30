@@ -223,6 +223,7 @@ MESSAGES: dict[str, dict[str, Any]] = {
                      "zh": "操作太频繁，请稍后再试"},
     "child.max": {"de": "Höchstens 6 Kinder pro Familie.", "en": "At most 6 children per family.",
                   "zh": "最多 6 个孩子"},
+    "style.invalid": {"de": "Diesen Stil gibt es für diese Klassenstufe nicht.", "en": "This style is not available for this school year.", "zh": "这个年级段没有这种风格"},
     "child.not_found": {"de": "Dieses Kind wurde nicht gefunden.", "en": "Child not found.", "zh": "找不到这个孩子"},
     "child.bad_value": {"de": "Ungültige Angabe: {field}.", "en": "Invalid value: {field}.", "zh": "填写的内容不对：{field}"},
     "vocab.no_book": {"de": "Diese Wortliste gibt es nicht.", "en": "This word list does not exist.",
