@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import { Footer } from "./components/ui";
-import { childLangs, setOverride, t, useLang, type Key } from "./i18n";
+import { childLangs, setOverride, t, useLang } from "./i18n";
 import { onSessionChange, session } from "./lib/api";
 import { applyTheme, childThemes, onChildThemesChange } from "./lib/theme";
+import { titleKeyFor } from "./lib/routes";
 import { SceneBackdrop } from "./components/SceneBackdrop";
 import { MetaProvider } from "./lib/meta";
 import { About, DeleteAccount, Imprint, Privacy } from "./pages/Legal";
@@ -58,28 +59,13 @@ function LangScope() {
   return null;
 }
 
-/** Seitentitel im Browser-Tab je Adresse; der Elternbereich setzt ihn selbst. */
-const TITLES: [RegExp, Key][] = [
-  [/^\/learn\/[^/]+\/?$/, "nav.today"],
-  [/^\/learn\/[^/]+\/(courses|map|topic|practice|paths)/, "nav.courses"],
-  [/^\/learn\/[^/]+\/diagnose/, "nav.test"],
-  [/^\/learn\/[^/]+\/words/, "nav.words"],
-  [/^\/learn\/[^/]+\/membership/, "membership.title"],
-  [/^\/learn\/[^/]+\/me/, "nav.me"],
-  [/^\/privacy/, "footer.privacy"],
-  [/^\/imprint/, "footer.imprint"],
-  [/^\/about/, "footer.about"],
-  [/^\/login/, "login.title"],
-  [/^\/parent/, "parent.center"],
-];
-
 function RouteTitle() {
   const { pathname } = useLocation();
   const lang = useLang();
   useEffect(() => {
     if (/^\/parent\/child\//.test(pathname)) return;
-    const hit = TITLES.find(([re]) => re.test(pathname));
-    document.title = hit ? `${t(hit[1])} · LernSelf` : "LernSelf";
+    const key = titleKeyFor(pathname);
+    document.title = key ? `${t(key)} · LernSelf` : "LernSelf";
   }, [pathname, lang]);
   return null;
 }

@@ -106,6 +106,6 @@ Vorgehen, Module und Teststufen: [V-MODELL.md](V-MODELL.md). Stand:
 | M1 Belohnungen (Server) | fertig: Regeln, Tabellen, API, 47 Tests |
 | M2 Themes | fertig |
 | M3 3D-Szenen, Figuren, Belohnungsanzeige | fertig (3D-Hintergrund lazy, Fallback, Reduced Motion; Figuren als SVG) |
-| M4 Seiten | offen |
+| M4 Seiten und Navigation | fertig (Routentabelle getestet, Direktlinks, Neuladen, Zurück, 404, öffentliche Seiten) |
 | M5 Konto und Sicherheit | offen |
 | M6 Abo | offen |
