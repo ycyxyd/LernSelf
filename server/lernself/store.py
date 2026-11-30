@@ -174,6 +174,12 @@ CREATE UNIQUE INDEX IF NOT EXISTS memberships_stripe_customer ON memberships(str
     WHERE stripe_customer_id <> '';
 CREATE UNIQUE INDEX IF NOT EXISTS memberships_stripe_subscription ON memberships(stripe_subscription_id)
     WHERE stripe_subscription_id <> '';
+CREATE TABLE IF NOT EXISTS payment_events (
+    source TEXT NOT NULL,
+    event_id TEXT NOT NULL,
+    received_at REAL NOT NULL,
+    PRIMARY KEY (source, event_id)
+);
 CREATE TABLE IF NOT EXISTS promo_codes (
     code TEXT PRIMARY KEY,
     expires_at REAL NOT NULL DEFAULT 0,
@@ -202,9 +208,28 @@ class Store:
         self.db = sqlite3.connect(str(self.path), check_same_thread=False)
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
+        self._ensure_column("memberships", "store_paid_until", "REAL NOT NULL DEFAULT 0")
+        self._ensure_column("memberships", "store_status", "TEXT NOT NULL DEFAULT ''")
 
     def close(self) -> None:
         self.db.close()
+
+    def _ensure_column(self, table: str, column: str, ddl: str) -> None:
+        cols = {r["name"] for r in self.db.execute(f"PRAGMA table_info({table})").fetchall()}
+        if column not in cols:
+            self.db.execute(f"ALTER TABLE {table} ADD COLUMN {column} {ddl}")
+            self.db.commit()
+
+    def first_time_event(self, source: str, event_id: str) -> bool:
+        """True genau beim ersten Mal. Wiederholte Zustellung desselben Ereignisses wird so erkannt."""
+        try:
+            self._exec("INSERT INTO payment_events (source, event_id, received_at) VALUES (?,?,?)", (source, event_id, _now()))
+            return True
+        except sqlite3.IntegrityError:
+            return False
+
+    def forget_event(self, source: str, event_id: str) -> None:
+        self._exec("DELETE FROM payment_events WHERE source=? AND event_id=?", (source, event_id))
 
     def _exec(self, sql: str, args: Iterable[Any] = ()) -> sqlite3.Cursor:
         with self._lock:
@@ -275,23 +300,26 @@ class Store:
         row = self._one("SELECT * FROM memberships WHERE family_id=?", (fid,))
         if not row:
             return {"familyId": fid, "promoCode": "", "promoUntil": 0.0, "paidUntil": 0.0,
-                    "stripeCustomerId": "", "stripeSubscriptionId": "", "stripeStatus": ""}
+                    "stripeCustomerId": "", "stripeSubscriptionId": "", "stripeStatus": "",
+                    "storePaidUntil": 0.0, "storeStatus": ""}
         return {"familyId": row["family_id"], "promoCode": row["promo_code"], "promoUntil": row["promo_until"],
                 "paidUntil": row["paid_until"], "stripeCustomerId": row["stripe_customer_id"],
-                "stripeSubscriptionId": row["stripe_subscription_id"], "stripeStatus": row["stripe_status"]}
+                "stripeSubscriptionId": row["stripe_subscription_id"], "stripeStatus": row["stripe_status"],
+                "storePaidUntil": row["store_paid_until"], "storeStatus": row["store_status"]}
 
     def upsert_membership(self, fid: str, **fields: Any) -> dict[str, Any]:
         current = self.membership(fid)
         current.update(fields)
         self._exec(
             "INSERT INTO memberships (family_id, promo_code, promo_until, paid_until, stripe_customer_id, "
-            "stripe_subscription_id, stripe_status, updated_at) VALUES (?,?,?,?,?,?,?,?) "
+            "stripe_subscription_id, stripe_status, store_paid_until, store_status, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?) "
             "ON CONFLICT(family_id) DO UPDATE SET promo_code=excluded.promo_code, promo_until=excluded.promo_until, "
             "paid_until=excluded.paid_until, stripe_customer_id=excluded.stripe_customer_id, "
             "stripe_subscription_id=excluded.stripe_subscription_id, stripe_status=excluded.stripe_status, "
+            "store_paid_until=excluded.store_paid_until, store_status=excluded.store_status, "
             "updated_at=excluded.updated_at",
             (fid, current["promoCode"], current["promoUntil"], current["paidUntil"], current["stripeCustomerId"],
-             current["stripeSubscriptionId"], current["stripeStatus"], _now()),
+             current["stripeSubscriptionId"], current["stripeStatus"], current["storePaidUntil"], current["storeStatus"], _now()),
         )
         return self.membership(fid)
 

@@ -13,7 +13,7 @@ export function Membership() {
   const [code, setCode] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
-  const [pin, setPin] = useState(false);
+  const [pin, setPin] = useState<"" | "checkout" | "manage">("");
 
   async function redeem() {
     if (!code.trim() || busy) return;
@@ -36,6 +36,19 @@ export function Membership() {
     setMessage("");
     try {
       const result = await api.checkoutMembership();
+      if (!result.url.startsWith("https://")) throw new Error(t("membership.paymentError"));
+      window.location.assign(result.url);
+    } catch (e) {
+      setMessage((e as Error).message || t("membership.paymentError"));
+      setBusy(false);
+    }
+  }
+
+  async function manage() {
+    setBusy(true);
+    setMessage("");
+    try {
+      const result = await api.portalMembership();
       if (!result.url.startsWith("https://")) throw new Error(t("membership.paymentError"));
       window.location.assign(result.url);
     } catch (e) {
@@ -69,11 +82,18 @@ export function Membership() {
                   {membership.data.stripeStatus && <p className="small muted">{t("membership.paid")}</p>}
                 </div>
               </div>
+              {membership.data.stripeStatus === "past_due" && <div className="notice warn" role="alert">{t("membership.pastDue")}</div>}
+              {membership.data.canManage && (
+                <button className="btn block" disabled={busy} onClick={() => (session.parent ? manage() : setPin("manage"))}>
+                  {t("membership.manage")}
+                </button>
+              )}
               {!membership.data.active && membership.data.stripeConfigured && (
-                <button className="btn primary block" disabled={busy} onClick={() => (session.parent ? checkout() : setPin(true))}>
+                <button className="btn primary block" disabled={busy} onClick={() => (session.parent ? checkout() : setPin("checkout"))}>
                   {t("membership.checkout")}
                 </button>
               )}
+              {!membership.data.active && membership.data.stripeConfigured && <p className="small muted">{t("membership.codeAtCheckout")}</p>}
               {!membership.data.stripeConfigured && <p className="small muted">{t("membership.paymentMissing")}</p>}
             </section>
             <section className="card stack">
@@ -93,7 +113,7 @@ export function Membership() {
           </>
         )}
       </main>
-      {pin && <PinPad onClose={() => setPin(false)} onOk={() => { setPin(false); checkout(); }} />}
+      {pin && <PinPad onClose={() => setPin("")} onOk={() => { const a = pin; setPin(""); if (a === "manage") manage(); else checkout(); }} />}
     </ChildShell>
   );
 }

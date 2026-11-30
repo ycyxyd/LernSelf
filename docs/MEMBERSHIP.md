@@ -48,3 +48,50 @@ https://learn.example.de/api/billing/webhook
 - `customer.subscription.deleted`
 
 支付密钥只放服务器 `deploy/.env`。未配置 Stripe 时，优惠码仍然可用，支付按钮显示明确的未配置提示，不会伪造成功订单。
+
+
+## Rabattcodes mit Stripe (empfohlen)
+
+Stripe prüft alle Regeln selbst (Anzahl Einlösungen, Ablauf, nur Erstkäufer, Dauer). Im Checkout ist das Feld für Rabattcodes eingeschaltet (`allow_promotion_codes`). Kunden geben den Code beim Bezahlen ein.
+
+Codes anlegen (auf dem Server, mit `STRIPE_SECRET_KEY`):
+
+```bash
+# 5 Codes, 20 % für die ersten 3 Monate, je Code 1 Einlösung, 30 Tage gültig, nur Erstkäufer
+docker compose exec lernself python -m lernself stripe-promo --percent 20 --months 3 --count 5 --max 1 --days 30 --first-time
+# 100 % einmalig (z. B. Presse), ein bestimmter Code
+docker compose exec lernself python -m lernself stripe-promo --percent 100 --code PRESSE2026 --max 10
+```
+
+Regeln und Grenzen laut Stripe: [Coupons und Promotion Codes](https://docs.stripe.com/billing/subscriptions/coupons).
+- Der Mindestbetrag gilt nur für die erste Zahlung.
+- Ein Code ist nach Ablauf oder letzter Einlösung dauerhaft inaktiv.
+- Bei `forever` behält der Kunde den Rabatt auch nach Ablauf des Codes.
+
+Der alte eigene Code (`promo-code`, Eingabefeld "Code einlösen") bleibt vorerst für Freitage ohne Zahlung. Er ist veraltet und wird nicht erweitert. Neue Aktionen laufen über Stripe.
+
+## Stripe einrichten
+
+1. Produkt mit wiederkehrendem Preis anlegen, `STRIPE_PRICE_ID` setzen.
+2. Webhook-Endpunkt `https://<PUBLIC_URL>/api/billing/webhook` mit diesen Ereignissen: `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.payment_failed`. Signaturgeheimnis in `STRIPE_WEBHOOK_SECRET`.
+3. Kundenportal (Einstellungen, Billing, Customer portal) aktivieren: Kündigen, Zahlungsart ändern, Rechnungen. Das Portal ist die Kündigungsmöglichkeit nach § 312k BGB (zusätzlich ein "Verträge hier kündigen"-Hinweis in der App, siehe Checkliste 10.3).
+4. Smart Retries und E-Mails bei fehlgeschlagener Zahlung in Stripe (Billing, Revenue recovery) einschalten.
+5. Stripe Tax und Rechnungen einschalten, Preise inklusive Steuer.
+
+## Zahlungsstatus (Regeln in `lernself/billing_rules.py`)
+
+- `active`, `trialing`: Zugang bis zum Periodenende.
+- `past_due`: Zugang noch 7 Tage nach Periodenende (Schonfrist, Stripe bucht erneut ab). In der App erscheint ein Hinweis.
+- `canceled`, `unpaid`, `incomplete*`, `paused`: kein Zugang.
+- Das Periodenende steht in der aktuellen Stripe-API an den Abo-Positionen (`items.data[].current_period_end`). Ältere Versionen liefern es am Abo. Beides wird gelesen. Frühere Versionen dieser Anwendung lasen nur das alte Feld, dann wäre kein Zugang freigeschaltet worden.
+- Jedes Ereignis wird nur einmal verarbeitet (Tabelle `payment_events`).
+
+## App Store und Google Play (RevenueCat)
+
+1. In RevenueCat ein Entitlement `premium` und die Produkte aus beiden Stores anlegen.
+2. In der App RevenueCat mit der Familien-ID als App-User-ID konfigurieren.
+3. Webhook `https://<PUBLIC_URL>/api/billing/revenuecat`, Autorisierungsheader-Wert in `REVENUECAT_WEBHOOK_AUTH` (in RevenueCat unter Integrationen, Webhooks eintragen; vor dem Start in der aktuellen RevenueCat-Dokumentation prüfen).
+4. Ereignisse: Kauf, Verlängerung, Ablauf, Abrechnungsproblem. Eine Kündigung lässt den Zugang bis zum Ablauf bestehen.
+5. Käufe über die Stores nutzen Apple Offer Codes und Google-Promocodes. Das Stripe-Feld gilt nur im Web.
+
+Die Anbindung des RevenueCat-SDK in der Capacitor-App ist noch offen (braucht Store-Konten und Produkte). Der Server ist vorbereitet und getestet.

@@ -23,7 +23,7 @@ check("unbekannte Adresse zeigt 404-Seite", (await pg.$("a.btn.primary")) !== nu
 ctx = await b.newContext();
 pg = await ctx.newPage();
 await pg.addInitScript((t) => localStorage.setItem("ls.family", t), fam);
-for (const [path, title] of [[`/learn/${cid}`, /./], [`/learn/${cid}/me`, /./], [`/learn/${cid}/courses`, /./], [`/learn/${cid}/words`, /./]]) {
+for (const [path, title] of [[`/learn/${cid}`, /./], [`/learn/${cid}/me`, /./], [`/learn/${cid}/courses`, /./], [`/learn/${cid}/words`, /./], [`/learn/${cid}/membership`, /./]]) {
   await pg.goto(BASE + path);
   await pg.waitForSelector("main");
   check(`Direktlink ${path.replace(cid, ":cid")}`, pg.url().includes(path) && title.test(await pg.title()) && (await pg.title()).includes("LernSelf"));

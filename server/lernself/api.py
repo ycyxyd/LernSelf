@@ -24,6 +24,7 @@ from . import mastery as M
 from . import rewards as RW
 from . import themes as TH
 from .auth import hash_secret, make_token, read_token, verify_secret
+from . import billing_rules as BR
 from . import tokens as TK
 from .config import Settings
 from .google_login import GoogleLogin
@@ -539,10 +540,11 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
     def membership_public(fid: str) -> dict[str, Any]:
         m = store.membership(fid)
         now = time.time()
-        active_until = max(float(m["promoUntil"]), float(m["paidUntil"]))
+        active_until = max(float(m["promoUntil"]), float(m["paidUntil"]), float(m["storePaidUntil"]))
         return {"plan": "premium" if active_until > now else "free", "active": active_until > now,
                 "activeUntil": active_until, "promoUntil": m["promoUntil"], "paidUntil": m["paidUntil"],
-                "promoCode": bool(m["promoCode"]), "stripeStatus": m["stripeStatus"],
+                "promoCode": bool(m["promoCode"]), "stripeStatus": m["stripeStatus"], "storeStatus": m["storeStatus"],
+                "canManage": bool(m["stripeCustomerId"] and cfg.stripe_secret_key),
                 "stripeConfigured": bool(cfg.stripe_secret_key and cfg.stripe_price_id),
                 "priceLabel": cfg.membership_price_label or None}
 
@@ -587,6 +589,7 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
                 mode="subscription",
                 line_items=[{"price": cfg.stripe_price_id, "quantity": 1}],
                 customer_email=row["email"],
+                allow_promotion_codes=True,
                 success_url=cfg.stripe_success_url,
                 cancel_url=cfg.stripe_cancel_url,
                 metadata={"family_id": fid},
@@ -610,25 +613,68 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
             raise HTTPException(400, "Invalid Stripe webhook")
         obj = event["data"]["object"]
         event_type = event["type"]
+        event_id = str(event.get("id") or "")
+        if event_id and not store.first_time_event("stripe", event_id):
+            return {"received": True}  # wiederholte Zustellung
         family_id = (obj.get("metadata") or {}).get("family_id")
         if not family_id and obj.get("customer"):
             row = store.family_by_stripe_customer(str(obj["customer"]))
             family_id = row["id"] if row else None
-        if not family_id and obj.get("id"):
+        if not family_id and obj.get("subscription"):
+            row = store.family_by_stripe_subscription(str(obj["subscription"]))
+            family_id = row["id"] if row else None
+        if not family_id and event_type.startswith("customer.subscription.") and obj.get("id"):
             row = store.family_by_stripe_subscription(str(obj["id"]))
             family_id = row["id"] if row else None
-        if family_id and event_type == "checkout.session.completed":
-            subscription_id = str(obj.get("subscription") or "")
-            customer_id = str(obj.get("customer") or "")
-            store.upsert_membership(fid=family_id, stripeCustomerId=customer_id,
-                                    stripeSubscriptionId=subscription_id, stripeStatus="active")
-        elif family_id and event_type in {"customer.subscription.created", "customer.subscription.updated"}:
-            current_end = float(obj.get("current_period_end") or 0)
-            store.upsert_membership(fid=family_id, stripeCustomerId=str(obj.get("customer") or ""),
-                                    stripeSubscriptionId=str(obj.get("id") or ""),
-                                    stripeStatus=str(obj.get("status") or ""), paidUntil=current_end)
-        elif family_id and event_type == "customer.subscription.deleted":
-            store.upsert_membership(fid=family_id, stripeStatus="canceled", paidUntil=0)
+        update = BR.stripe_event_update(event_type, obj, time.time())
+        if family_id and not store.family(family_id):
+            log.warning("Stripe-Ereignis %s für unbekannte Familie ignoriert", event_type)  # z. B. gelöschtes Konto; nicht erneut senden lassen
+            family_id = None
+        if family_id and update:
+            try:
+                store.upsert_membership(fid=family_id, **update)
+            except Exception:
+                if event_id:
+                    store.forget_event("stripe", event_id)   # Stripe darf es erneut senden
+                log.exception("Stripe-Ereignis %s konnte nicht gespeichert werden", event_type)
+                raise HTTPException(500, "Could not process event")
+        return {"received": True}
+
+    @app.post("/api/family/membership/portal")
+    def membership_portal(fid: str = Depends(parent_auth)) -> dict[str, str]:
+        m = store.membership(fid)
+        if not cfg.stripe_secret_key or not m["stripeCustomerId"]:
+            raise fail(503, "membership.payment_unconfigured")
+        import stripe
+        stripe.api_key = cfg.stripe_secret_key
+        try:
+            sess = stripe.billing_portal.Session.create(customer=m["stripeCustomerId"],
+                                                        return_url=cfg.stripe_success_url or cfg.public_url or "https://example.invalid/")
+        except Exception:
+            log.exception("Stripe-Portal fehlgeschlagen für Familie %s", fid)
+            raise fail(502, "membership.payment_unavailable")
+        return {"url": sess.url}
+
+    @app.post("/api/billing/revenuecat")
+    async def revenuecat_webhook(request: Request) -> dict[str, bool]:
+        """Käufe aus App Store und Google Play über RevenueCat. app_user_id ist die Familien-ID."""
+        if not cfg.revenuecat_webhook_auth:
+            raise HTTPException(503, "RevenueCat webhook is not configured")
+        got = request.headers.get("authorization", "")
+        if not hmac.compare_digest(got.encode(), cfg.revenuecat_webhook_auth.encode()):
+            raise HTTPException(401, "Unauthorized")
+        try:
+            ev = (await request.json())["event"]
+        except Exception:
+            raise HTTPException(400, "Invalid payload")
+        event_id = str(ev.get("id") or "")
+        if event_id and not store.first_time_event("revenuecat", event_id):
+            return {"received": True}
+        fid = str(ev.get("app_user_id") or "")
+        if fid and store.family(fid):
+            update = BR.revenuecat_update(ev, time.time())
+            if update:
+                store.upsert_membership(fid=fid, **update)
         return {"received": True}
 
     @app.get("/api/family")

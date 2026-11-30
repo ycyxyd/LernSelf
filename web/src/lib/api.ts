@@ -218,6 +218,7 @@ export const api = {
   membership: () => get<Membership>("/api/family/membership"),
   plans: () => get<PlanCatalog>("/api/billing/plans", "none"),
   redeemMembership: (code: string) => post<Membership>("/api/family/membership/redeem", { code }),
+  portalMembership: () => post<{ url: string }>("/api/family/membership/portal", undefined, "parent"),
   checkoutMembership: () => post<{ url: string }>("/api/family/membership/checkout", undefined, "parent"),
   setPin: (pin: string) => {
     // 已有 PIN 时修改 PIN 要带家长令牌

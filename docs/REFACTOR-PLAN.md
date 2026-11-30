@@ -108,4 +108,4 @@ Vorgehen, Module und Teststufen: [V-MODELL.md](V-MODELL.md). Stand:
 | M3 3D-Szenen, Figuren, Belohnungsanzeige | fertig (3D-Hintergrund lazy, Fallback, Reduced Motion; Figuren als SVG) |
 | M4 Seiten und Navigation | fertig (Routentabelle getestet, Direktlinks, Neuladen, Zurück, 404, öffentliche Seiten) |
 | M5 Konto | fertig (E-Mail-Bestätigung, Passwort zurücksetzen, Google-Anmeldung; siehe docs/ACCOUNT.md) |
-| M6 Abo | offen |
+| M6 Abo und Zahlung | fertig (Stripe-Webhook mit Schonfrist, Portal, Rabattcodes über Stripe, RevenueCat-Endpunkt; App-SDK offen, siehe docs/MEMBERSHIP.md) |

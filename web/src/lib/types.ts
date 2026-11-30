@@ -102,6 +102,8 @@ export interface Membership {
   paidUntil: number;
   promoCode: boolean;
   stripeStatus: string;
+  storeStatus?: string;
+  canManage?: boolean;
   stripeConfigured: boolean;
   priceLabel: string | null;
 }

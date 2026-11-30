@@ -81,6 +81,39 @@ def promo_codes(argv: list[str]) -> None:
     store.close()
 
 
+def stripe_promo(argv: list[str]) -> None:
+    """lernself stripe-promo --percent 20 [--months 3 | --forever] [--count 5] [--max 1] [--days 30] [--first-time] [--code NAME] [--name TEXT]."""
+    import argparse
+    import sys
+
+    from .config import Settings
+    from .stripe_promo import PromoSpec, create
+
+    ap = argparse.ArgumentParser(prog="lernself stripe-promo")
+    ap.add_argument("--percent", type=float)
+    ap.add_argument("--amount-cents", type=int)
+    ap.add_argument("--months", type=int, help="Rabatt für die ersten N Monate (repeating)")
+    ap.add_argument("--forever", action="store_true")
+    ap.add_argument("--count", type=int, default=1)
+    ap.add_argument("--max", type=int, dest="max_redemptions", help="max. Einlösungen je Code")
+    ap.add_argument("--days", type=int, help="Code läuft nach N Tagen ab")
+    ap.add_argument("--first-time", action="store_true", help="nur für Erstkäufer")
+    ap.add_argument("--code")
+    ap.add_argument("--name", default="")
+    a = ap.parse_args(argv)
+    cfg = Settings()
+    if not cfg.stripe_secret_key:
+        sys.exit("STRIPE_SECRET_KEY fehlt")
+    duration = "forever" if a.forever else "repeating" if a.months else "once"
+    spec = PromoSpec(percent_off=a.percent, amount_off_cents=a.amount_cents, duration=duration, months=a.months,
+                     max_redemptions=a.max_redemptions, expires_days=a.days, first_time_only=a.first_time, name=a.name)
+    try:
+        for code in create(cfg.stripe_secret_key, spec, a.count, [a.code] if a.code else None):
+            print(code)
+    except ValueError as e:
+        sys.exit(str(e))
+
+
 def main() -> None:
     import sys
 
@@ -89,6 +122,9 @@ def main() -> None:
 
     if sys.argv[1:2] == ["promo-code"]:
         return promo_codes(sys.argv[2:])
+
+    if sys.argv[1:2] == ["stripe-promo"]:
+        return stripe_promo(sys.argv[2:])
 
     if sys.argv[1:2] == ["reports"]:
         return reports(sys.argv[2:])

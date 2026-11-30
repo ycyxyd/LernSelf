@@ -81,6 +81,7 @@ class Settings:
     smtp_password: str = field(default_factory=lambda: os.environ.get("SMTP_PASSWORD", ""))
     google_client_id: str = field(default_factory=lambda: os.environ.get("GOOGLE_CLIENT_ID", ""))
     google_client_secret: str = field(default_factory=lambda: os.environ.get("GOOGLE_CLIENT_SECRET", ""))
+    revenuecat_webhook_auth: str = field(default_factory=lambda: os.environ.get("REVENUECAT_WEBHOOK_AUTH", ""))
     membership_price_label: str = field(default_factory=lambda: os.environ.get("MEMBERSHIP_PRICE_LABEL", ""))
 
     def __post_init__(self) -> None:
