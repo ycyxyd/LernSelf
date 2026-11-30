@@ -5,6 +5,7 @@ import { PinPad } from "../components/PinPad";
 import { Avatar, ChildShell, ErrorBox, Footer, Loading, useLoad } from "../components/ui";
 import { LANG_NAMES, t, useLang, type Key, type Lang } from "../i18n";
 import { api, session } from "../lib/api";
+import { TreasureCard } from "../components/TreasureCard";
 import { applyTheme, rememberChildTheme } from "../lib/theme";
 
 export function Me() {
@@ -42,6 +43,7 @@ export function Me() {
             </div>
           </section>
         )}
+        <TreasureCard cid={cid} />
         {home.data?.child.theme && (
           <StylePicker cid={cid} theme={home.data.child.theme} onChanged={home.reload} />
         )}

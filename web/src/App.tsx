@@ -1,9 +1,10 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import { Footer } from "./components/ui";
 import { childLangs, setOverride, t, useLang, type Key } from "./i18n";
 import { onSessionChange, session } from "./lib/api";
-import { applyTheme, childThemes } from "./lib/theme";
+import { applyTheme, childThemes, onChildThemesChange } from "./lib/theme";
+import { SceneBackdrop } from "./components/SceneBackdrop";
 import { MetaProvider } from "./lib/meta";
 import { About, DeleteAccount, Imprint, Privacy } from "./pages/Legal";
 import { DiagnoseRun, DiagnoseStart } from "./pages/Diagnose";
@@ -102,11 +103,14 @@ function NotFound() {
 /** Im Kinderbereich gelten Stufe und Stil des Kindes (zuletzt bekannte Werte, damit nichts aufblitzt); sonst neutral. */
 function ThemeScope() {
   const { pathname } = useLocation();
+  const m = pathname.match(/^\/learn\/([^/]+)/);
+  const cid = m?.[1] ?? "";
+  const raw = useSyncExternalStore(onChildThemesChange, () => (cid ? JSON.stringify(childThemes()[cid] ?? null) : "null"));
+  const theme = useMemo(() => JSON.parse(raw) as ReturnType<typeof childThemes>[string] | null, [raw]);
   useEffect(() => {
-    const m = pathname.match(/^\/learn\/([^/]+)/);
-    applyTheme(m ? (childThemes()[m[1]] ?? null) : null);
-  }, [pathname]);
-  return null;
+    applyTheme(theme);
+  }, [raw]);
+  return <SceneBackdrop theme={theme} />;
 }
 
 export function App() {

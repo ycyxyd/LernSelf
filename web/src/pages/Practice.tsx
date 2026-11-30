@@ -2,11 +2,14 @@ import { Check, Clock, Lightbulb, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { QuestionView, type SubmitPayload } from "../components/QuestionView";
+import { RewardBanner } from "../components/RewardBanner";
 import { ReportButton } from "../components/ReportButton";
 import { TutorPanel } from "../components/TutorPanel";
 import { ErrorBox, Loading, Mastery, TopBar, useLoad } from "../components/ui";
 import { t } from "../i18n";
 import { ApiError, api } from "../lib/api";
+import { rewardView } from "../lib/rewardText";
+import { BUDDIES, childThemes } from "../lib/theme";
 import { unitLabel } from "./Topic";
 import type { AttemptResult, Question } from "../lib/types";
 
@@ -84,6 +87,9 @@ export function Practice() {
   const name = topic.data?.name ?? "";
   const sub = topic.data ? `${topic.data.gradeLabel} · ${topic.data.pathTitle || unitLabel(topic.data.unit)}` : undefined;
   const correctCount = log.filter(Boolean).length;
+  const rv = res ? rewardView(res.correct, res.reward) : null;
+  const ct = childThemes()[cid];
+  const buddy = ct ? BUDDIES[ct.stage] : undefined;
 
   if (timeUp)
     return (
@@ -145,6 +151,7 @@ export function Practice() {
                     </span>
                   </div>
                 </section>
+                {rv && <RewardBanner view={rv} buddy={buddy} />}
                 <ReportButton key={`r${seq}`} cid={cid} kind="question" refId={q.id} excerpt={q.prompt}
                   label={t("report.question")} />
                 {res.suggest && (

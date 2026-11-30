@@ -123,3 +123,48 @@
 @media (prefers-reduced-motion: reduce) {
   :root[data-stage] .btn:active:not(:disabled) { transform: none; }
 }
+
+/* 3D-Hintergrund (M3): liegt über der Seitenfarbe (html), unter dem Inhalt, fängt keine Eingaben ab */
+:root[data-stage] body { background: transparent; }
+.backdrop3d {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* Begleitfigur und Belohnungsanzeige (M3) */
+.reward {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: var(--radius, 14px);
+  background: var(--surface, #fff);
+  border: 1px solid var(--line, rgba(0,0,0,.08));
+}
+.reward .head { font-weight: 700; }
+.reward-chips { flex-wrap: wrap; gap: 6px; }
+.buddy { flex: none; overflow: visible; }
+.buddy.mood-cheer { animation: buddy-hop .7s ease-out 1; }
+.buddy.mood-comfort { animation: buddy-sway 1.4s ease-in-out 1; }
+.buddy .ring { transform-origin: 50px 52px; animation: buddy-spin 6s linear infinite; }
+.buddy .sparkle { animation: buddy-twinkle 1s ease-in-out infinite alternate; }
+@keyframes buddy-hop { 0% { transform: translateY(0); } 35% { transform: translateY(-14px) rotate(-4deg); } 70% { transform: translateY(0) rotate(3deg); } 100% { transform: none; } }
+@keyframes buddy-sway { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-5deg); } 60% { transform: rotate(4deg); } }
+@keyframes buddy-spin { to { transform: rotate(360deg); } }
+@keyframes buddy-twinkle { from { opacity: .5; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .buddy, .buddy .ring, .buddy .sparkle { animation: none !important; }
+}
+
+.xpbar { height: 12px; border-radius: 999px; background: var(--line, rgba(0,0,0,.1)); overflow: hidden; }
+.xpbar > span { display: block; height: 100%; border-radius: inherit; background: var(--accent, #4f8cff); transition: width .6s ease; }
+.medals { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.medals li { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+.medals li.locked { opacity: .55; }
+.medals li.earned svg { color: #e0a800; }
+@media (prefers-reduced-motion: reduce) { .xpbar > span { transition: none; } }

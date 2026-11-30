@@ -62,4 +62,12 @@ export function rememberChildTheme(cid: string, t: Pick<ThemeInfo, "stage" | "st
   if (map[cid]?.stage === t.stage && map[cid]?.style === t.style) return;
   map[cid] = { stage: t.stage, style: t.style };
   save(K_CHILD_THEMES, JSON.stringify(map));
+  listeners.forEach((f) => f());
+}
+
+const listeners = new Set<() => void>();
+/** Für useSyncExternalStore: meldet, wenn sich gemerkte Stile ändern. */
+export function onChildThemesChange(f: () => void): () => void {
+  listeners.add(f);
+  return () => listeners.delete(f);
 }

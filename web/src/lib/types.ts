@@ -256,6 +256,7 @@ export interface AttemptResult {
   starsAfter: number;
   message: string;
   suggest?: { id: string; name: string; text: string };
+  reward?: RewardSummary;
 }
 
 export type DiagStatus = "mastered" | "shaky" | "weak" | "unknown";
