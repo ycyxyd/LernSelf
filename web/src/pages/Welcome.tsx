@@ -6,6 +6,7 @@ import { rich, t, useLang } from "../i18n";
 import { api, apiBase, session } from "../lib/api";
 import { useMeta } from "../lib/meta";
 import { isNative } from "../lib/native";
+import { GoogleButton } from "./Account";
 
 const BUILT_IN_SERVER = !!(import.meta.env.VITE_API_BASE as string | undefined);
 
@@ -140,6 +141,8 @@ export function Login() {
         <button className="btn primary lg block" disabled={busy}>
           {busy ? t("login.busy") : t("login.submit")}
         </button>
+        <p className="center small"><Link to="/forgot-password">{t("account.forgot.link")}</Link></p>
+        <GoogleButton consent={false} />
       </form>
       <p className="center small soft">
         {rich("login.noAccount", { link: <Link to="/register">{t("register.title")}</Link> })}
@@ -204,6 +207,7 @@ export function Register() {
         <button className="btn primary lg block" disabled={busy}>
           {busy ? t("register.busy") : t("register.submit")}
         </button>
+        <GoogleButton consent={consent && adult} needConsent />
       </form>
     </AuthFrame>
   );

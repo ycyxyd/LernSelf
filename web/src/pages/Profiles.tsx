@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { PinPad } from "../components/PinPad";
 import { Avatar, ErrorBox, Footer, LangSwitch, Loading, useLoad } from "../components/ui";
-import { rememberChildLang, t } from "../i18n";
+import { rememberChildLang, t, useLang } from "../i18n";
 import { applyTheme, rememberChildTheme } from "../lib/theme";
 import { api, session } from "../lib/api";
 import { gradeLabel, useMeta } from "../lib/meta";
@@ -36,6 +36,7 @@ export function Profiles() {
         </div>
         {loading && <Loading />}
         {!!error && <ErrorBox error={error} onRetry={reload} />}
+        {data && data.emailVerified === false && <VerifyBanner />}
         {data && (
           <div className="stack">
             {data.children.map((c) => (
@@ -90,5 +91,28 @@ export function Profiles() {
         />
       )}
     </>
+  );
+}
+
+function VerifyBanner() {
+  useLang();
+  const [state, setState] = useState<"idle" | "sent" | "err">("idle");
+  async function resend() {
+    try {
+      await api.verifySend();
+      setState("sent");
+    } catch {
+      setState("err");
+    }
+  }
+  return (
+    <div className="notice info" role="status" data-testid="verify-banner">
+      <div className="stack tight">
+        <span>{t("account.verify.banner")}</span>
+        {state === "sent" ? <span className="small soft">{t("account.verify.resent")}</span> : (
+          <button className="btn" onClick={resend}>{t("account.verify.resend")}</button>
+        )}
+      </div>
+    </div>
   );
 }

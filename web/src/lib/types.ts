@@ -87,6 +87,7 @@ export interface Child extends ChildBrief {
 }
 
 export interface Family {
+  emailVerified?: boolean;
   children: ChildBrief[];
   hasPin: boolean;
   email: string;

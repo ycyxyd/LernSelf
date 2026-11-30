@@ -24,7 +24,10 @@ from . import mastery as M
 from . import rewards as RW
 from . import themes as TH
 from .auth import hash_secret, make_token, read_token, verify_secret
+from . import tokens as TK
 from .config import Settings
+from .google_login import GoogleLogin
+from .mailer import Mailer
 from .content import ContentStore
 from .generate import GenerationError, PathSpec, build_completer, generate_path
 from .i18n import (ALL_LANGS, LANG_NAMES, PATH_SUBJECTS, SCHOOL_TYPES, STATES, SUBJECTS, catalog, default_lang,
@@ -149,6 +152,19 @@ class ReportBody(BaseModel):
     excerpt: str = Field(default="", max_length=2000)
 
 
+class EmailBody(BaseModel):
+    email: str
+
+
+class TokenBody(BaseModel):
+    token: str = Field(max_length=200)
+
+
+class ResetBody(BaseModel):
+    token: str = Field(max_length=200)
+    password: str = Field(min_length=8, max_length=200)
+
+
 class DeleteFamilyBody(BaseModel):
     password: str
 
@@ -202,8 +218,13 @@ class PathBody(BaseModel):
 
 # ---------------------------------------------------------------------- App
 
-def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = None, completer=None) -> FastAPI:
+def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = None, completer=None,
+               mailer: Optional[Mailer] = None, google: Optional[GoogleLogin] = None) -> FastAPI:
     cfg = cfg or Settings()
+    mailer = mailer or Mailer(backend=cfg.mail_backend, sender=cfg.mail_from, host=cfg.smtp_host, port=cfg.smtp_port,
+                              user=cfg.smtp_user, password=cfg.smtp_password, file_dir=cfg.mail_file_dir)
+    if google is None and cfg.google_client_id and cfg.google_client_secret:
+        google = GoogleLogin(cfg.google_client_id, cfg.google_client_secret)
     content = ContentStore(cfg.packs_dir, cfg.commercial)
     vocab = VocabStore(cfg.vocab_dir, cfg.commercial)
     store = Store(cfg.db_path)
@@ -266,6 +287,9 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
             raise fail(401, "auth.login_required")
         payload = read_token(cfg.secret, authorization[7:].strip())
         if not payload or not store.family(payload["f"]):
+            raise fail(401, "auth.expired")
+        # nach Passwortwechsel gelten ältere Sitzungen nicht mehr
+        if payload.get("i", 0) < store.family_settings(payload["f"]).get("sessionsFrom", 0):
             raise fail(401, "auth.expired")
         return payload
 
@@ -367,6 +391,13 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
         }
 
     # ------------------------------------------------------------------ Konto
+    def base_url(request: Request) -> str:
+        return cfg.public_url or str(request.base_url).rstrip("/")
+
+    def send_verification(request: Request, fid: str, email: str) -> bool:
+        raw = TK.issue(store, fid, "verify")
+        return mailer.send("verify", email, lang(), link=f"{base_url(request)}/verify-email?token={raw}")
+
     @app.post("/api/auth/register")
     def register(body: RegisterBody, request: Request) -> dict[str, Any]:
         check_rate(f"reg:{client_ip(request)}", 10, 3600)
@@ -380,6 +411,7 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
             raise fail(409, "auth.email_taken")
         fid = store.create_family(email, hash_secret(body.password))
         store.update_family_settings(fid, {"consentVersion": CONSENT_VERSION, "lang": lang()})
+        send_verification(request, fid, email)
         return {"token": make_token(cfg.secret, fid, "family", FAMILY_TTL), "hasPin": False}
 
     @app.post("/api/auth/login")
@@ -393,6 +425,111 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
             raise fail(401, "auth.bad_login")
         limiter.reset(key)
         return {"token": make_token(cfg.secret, row["id"], "family", FAMILY_TTL), "hasPin": bool(row["pin_hash"])}
+
+    # ------------------------------------------------------------------ E-Mail bestätigen, Passwort zurücksetzen
+    @app.post("/api/auth/verify/send")
+    def verify_send(request: Request, fid: str = Depends(family_auth)) -> dict[str, Any]:
+        check_rate(f"vsend:{fid}", 5, 3600)
+        limiter.hit(f"vsend:{fid}")
+        if store.family_settings(fid).get("emailVerified"):
+            return {"sent": False, "verified": True}
+        return {"sent": send_verification(request, fid, store.family(fid)["email"]), "verified": False}
+
+    @app.post("/api/auth/verify")
+    def verify(body: TokenBody, request: Request) -> dict[str, Any]:
+        check_rate(f"verify:{client_ip(request)}", 20, 3600)
+        limiter.hit(f"verify:{client_ip(request)}")
+        fid = TK.redeem(store, body.token, "verify")
+        if not fid:
+            raise fail(400, "auth.token_invalid")
+        store.update_family_settings(fid, {"emailVerified": True})
+        return {"verified": True}
+
+    @app.post("/api/auth/password/forgot")
+    def password_forgot(body: EmailBody, request: Request) -> dict[str, Any]:
+        email = body.email.strip().lower()
+        key = f"forgot:{client_ip(request)}:{email}"
+        check_rate(key, 5, 3600)
+        limiter.hit(key)
+        row = store.family_by_email(email)
+        if row:
+            raw = TK.issue(store, row["id"], "reset")
+            mailer.send("reset", row["email"], lang(), link=f"{base_url(request)}/reset-password?token={raw}")
+        return {"sent": True}  # gleiche Antwort, egal ob die Adresse existiert
+
+    @app.post("/api/auth/password/reset")
+    def password_reset(body: ResetBody, request: Request) -> dict[str, Any]:
+        check_rate(f"reset:{client_ip(request)}", 10, 3600)
+        limiter.hit(f"reset:{client_ip(request)}")
+        fid = TK.redeem(store, body.token, "reset")
+        if not fid:
+            raise fail(400, "auth.token_invalid")
+        store.set_password_hash(fid, hash_secret(body.password))
+        # ältere Sitzungen ungültig; wer den Link aus der Mail öffnen konnte, besitzt die Adresse
+        store.update_family_settings(fid, {"sessionsFrom": round(time.time(), 3), "emailVerified": True})
+        mailer.send("password_changed", store.family(fid)["email"], lang())
+        return {"ok": True}
+
+    # ------------------------------------------------------------------ Google-Anmeldung (nur Eltern)
+    @app.get("/api/auth/google/config")
+    def google_config() -> dict[str, bool]:
+        return {"enabled": google is not None}
+
+    @app.get("/api/auth/google/start")
+    async def google_start(request: Request, consent: bool = False) -> JSONResponse:
+        if google is None:
+            raise fail(503, "auth.google_off")
+        check_rate(f"gstart:{client_ip(request)}", 30, 3600)
+        limiter.hit(f"gstart:{client_ip(request)}")
+        nonce = TK.new_token()[:24]
+        state = make_token(cfg.secret, f"{nonce}:{int(consent)}", "oauth-state", 600)
+        url = await google.authorize_url(f"{base_url(request)}/api/auth/google/callback", state)
+        resp = JSONResponse({"url": url})
+        resp.set_cookie("ls_oauth", nonce, max_age=600, httponly=True, samesite="lax",
+                        secure=base_url(request).startswith("https"), path="/api/auth/google")
+        return resp
+
+    @app.get("/api/auth/google/callback")
+    async def google_callback(request: Request, code: str = "", state: str = "", error: str = "") -> Any:
+        from fastapi.responses import RedirectResponse
+
+        def back(**q: str) -> RedirectResponse:
+            frag = "&".join(f"{k}={v}" for k, v in q.items())
+            r = RedirectResponse(f"{base_url(request)}/auth/callback#{frag}", status_code=303)
+            r.delete_cookie("ls_oauth", path="/api/auth/google")
+            return r
+
+        if google is None:
+            return back(error="auth.google_off")
+        st = read_token(cfg.secret, state)
+        nonce, _, consent = (st["f"] if st and st.get("s") == "oauth-state" else "").partition(":")
+        if not st or not nonce or not hmac.compare_digest(nonce, request.cookies.get("ls_oauth", "")):
+            return back(error="auth.google_failed")
+        if error or not code:
+            return back(error="auth.google_failed")
+        try:
+            prof = await google.profile(code, f"{base_url(request)}/api/auth/google/callback")
+        except Exception:
+            log.exception("Google-Anmeldung fehlgeschlagen")
+            return back(error="auth.google_failed")
+        if not prof:
+            return back(error="auth.google_failed")
+        if not prof.verified:
+            return back(error="auth.google_unverified")
+        row = store.family_by_email(prof.email)
+        if row:
+            fid = row["id"]
+            if not store.family_settings(fid).get("emailVerified"):
+                # Schutz vor vorab angelegten Konten: Passwort, das jemand ohne Besitz der Adresse gesetzt hat, wird ungültig
+                store.set_password_hash(fid, hash_secret(TK.new_token()))
+                store.update_family_settings(fid, {"sessionsFrom": round(time.time(), 3), "emailVerified": True})
+        else:
+            if consent != "1":
+                return back(error="auth.consent_required")
+            fid = store.create_family(prof.email, hash_secret(TK.new_token()))
+            store.update_family_settings(fid, {"consentVersion": CONSENT_VERSION, "lang": lang(), "emailVerified": True})
+        tok = make_token(cfg.secret, fid, "family", FAMILY_TTL)
+        return back(token=tok, pin="1" if store.family(fid)["pin_hash"] else "0")
 
     def family_settings_public(fid: str) -> dict[str, Any]:
         s = store.family_settings(fid)
@@ -498,7 +635,8 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
     def family(fid: str = Depends(family_auth)) -> dict[str, Any]:
         row = store.family(fid)
         return {"children": [child_brief(c) for c in store.children(fid)],
-                "hasPin": bool(row["pin_hash"]), "email": row["email"], "settings": family_settings_public(fid)}
+                "hasPin": bool(row["pin_hash"]), "email": row["email"], "settings": family_settings_public(fid),
+                "emailVerified": bool(store.family_settings(fid).get("emailVerified"))}
 
     @app.post("/api/family/pin")
     def set_pin(body: PinBody, authorization: Optional[str] = Header(default=None)) -> dict[str, Any]:

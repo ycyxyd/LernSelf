@@ -12,6 +12,9 @@ export const TITLES: [RegExp, Key][] = [
   [/^\/imprint/, "footer.imprint"],
   [/^\/about/, "footer.about"],
   [/^\/login/, "login.title"],
+  [/^\/forgot-password/, "account.forgot.title"],
+  [/^\/reset-password/, "account.reset.title"],
+  [/^\/verify-email/, "account.verify.title"],
   [/^\/parent/, "parent.center"],
 ];
 
@@ -21,7 +24,7 @@ export function titleKeyFor(pathname: string): Key | null {
 }
 
 /** Seiten, die ohne Anmeldung erreichbar sein müssen (Impressum, Datenschutz, rechtliche Pflicht). */
-export const PUBLIC_PATHS = ["/welcome", "/login", "/register", "/about", "/privacy", "/imprint", "/delete-account"] as const;
+export const PUBLIC_PATHS = ["/welcome", "/login", "/register", "/about", "/privacy", "/imprint", "/delete-account", "/forgot-password", "/reset-password", "/verify-email", "/auth/callback"] as const;
 
 /** Pfad im Kinderbereich: erkennt die Kind-ID. */
 export function childIdFromPath(pathname: string): string | null {

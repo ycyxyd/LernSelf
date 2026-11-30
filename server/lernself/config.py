@@ -70,6 +70,17 @@ class Settings:
     stripe_price_id: str = field(default_factory=lambda: os.environ.get("STRIPE_PRICE_ID", ""))
     stripe_success_url: str = field(default_factory=lambda: os.environ.get("STRIPE_SUCCESS_URL", ""))
     stripe_cancel_url: str = field(default_factory=lambda: os.environ.get("STRIPE_CANCEL_URL", ""))
+    # Konto: öffentliche Adresse der Web-App, E-Mail (SMTP) und Google-Anmeldung
+    public_url: str = field(default_factory=lambda: os.environ.get("PUBLIC_URL", "").rstrip("/"))
+    mail_backend: str = field(default_factory=lambda: os.environ.get("MAIL_BACKEND", "log"))
+    mail_from: str = field(default_factory=lambda: os.environ.get("MAIL_FROM", "LernSelf <noreply@localhost>"))
+    mail_file_dir: str = field(default_factory=lambda: os.environ.get("MAIL_FILE_DIR", ""))
+    smtp_host: str = field(default_factory=lambda: os.environ.get("SMTP_HOST", ""))
+    smtp_port: int = field(default_factory=lambda: int(os.environ.get("SMTP_PORT", "587")))
+    smtp_user: str = field(default_factory=lambda: os.environ.get("SMTP_USER", ""))
+    smtp_password: str = field(default_factory=lambda: os.environ.get("SMTP_PASSWORD", ""))
+    google_client_id: str = field(default_factory=lambda: os.environ.get("GOOGLE_CLIENT_ID", ""))
+    google_client_secret: str = field(default_factory=lambda: os.environ.get("GOOGLE_CLIENT_SECRET", ""))
     membership_price_label: str = field(default_factory=lambda: os.environ.get("MEMBERSHIP_PRICE_LABEL", ""))
 
     def __post_init__(self) -> None:

@@ -207,6 +207,13 @@ export const api = {
   login: (email: string, password: string) =>
     post<{ token: string; hasPin: boolean }>("/api/auth/login", { email, password }, "none"),
 
+  forgotPassword: (email: string) => post<{ sent: boolean }>("/api/auth/password/forgot", { email }, "none"),
+  resetPassword: (token: string, password: string) => post<{ ok: boolean }>("/api/auth/password/reset", { token, password }, "none"),
+  verifyEmail: (token: string) => post<{ verified: boolean }>("/api/auth/verify", { token }, "none"),
+  verifySend: () => post<{ sent: boolean; verified: boolean }>("/api/auth/verify/send", {}),
+  googleConfig: () => get<{ enabled: boolean }>("/api/auth/google/config", "none"),
+  googleStart: (consent: boolean) => get<{ url: string }>(`/api/auth/google/start?consent=${consent}`, "none"),
+
   family: () => get<Family>("/api/family"),
   membership: () => get<Membership>("/api/family/membership"),
   plans: () => get<PlanCatalog>("/api/billing/plans", "none"),

@@ -147,6 +147,13 @@ CREATE TABLE IF NOT EXISTS reward_events (
     created_at REAL NOT NULL,
     UNIQUE (child_id, kind, ref)
 );
+CREATE TABLE IF NOT EXISTS auth_tokens (
+    token_hash TEXT PRIMARY KEY,
+    family_id TEXT NOT NULL REFERENCES families(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL,
+    expires_at REAL NOT NULL,
+    used_at REAL
+);
 CREATE TABLE IF NOT EXISTS medals (
     child_id TEXT NOT NULL REFERENCES children(id) ON DELETE CASCADE,
     medal_id TEXT NOT NULL,
@@ -238,6 +245,27 @@ class Store:
         cur.update(patch)
         self._exec("UPDATE families SET settings=? WHERE id=?", (json.dumps(cur, ensure_ascii=False), fid))
         return cur
+
+    # --------------------------------------------------------------- Einmal-Token (E-Mail-Bestätigung, Passwort zurücksetzen)
+    def add_auth_token(self, token_hash: str, fid: str, kind: str, expires_at: float) -> None:
+        # alte, unbenutzte Token derselben Art ersetzen: es gilt immer der zuletzt gesendete Link
+        self._exec("DELETE FROM auth_tokens WHERE family_id=? AND kind=? AND used_at IS NULL", (fid, kind))
+        self._exec("INSERT INTO auth_tokens (token_hash, family_id, kind, expires_at) VALUES (?,?,?,?)",
+                   (token_hash, fid, kind, expires_at))
+
+    def consume_auth_token(self, token_hash: str, kind: str) -> Optional[str]:
+        """Gibt die Familien-ID zurück und markiert den Token als benutzt, genau einmal."""
+        with self._lock:
+            row = self.db.execute("SELECT family_id FROM auth_tokens WHERE token_hash=? AND kind=? AND used_at IS NULL AND expires_at>?",
+                                  (token_hash, kind, _now())).fetchone()
+            if not row:
+                return None
+            cur = self.db.execute("UPDATE auth_tokens SET used_at=? WHERE token_hash=? AND used_at IS NULL", (_now(), token_hash))
+            self.db.commit()
+            return row["family_id"] if cur.rowcount == 1 else None
+
+    def set_password_hash(self, fid: str, pw_hash: str) -> None:
+        self._exec("UPDATE families SET pw_hash=? WHERE id=?", (pw_hash, fid))
 
     def delete_family(self, fid: str) -> None:
         self._exec("DELETE FROM families WHERE id=?", (fid,))

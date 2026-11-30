@@ -20,6 +20,7 @@ import { Profiles } from "./pages/Profiles";
 import { ServerSettings } from "./pages/ServerSettings";
 import { SetupPin } from "./pages/SetupPin";
 import { TopicPage } from "./pages/Topic";
+import { AuthCallback, ForgotPassword, ResetPassword, VerifyEmail } from "./pages/Account";
 import { Login, Register, Welcome } from "./pages/Welcome";
 import { WordList, WordSession, Words } from "./pages/Words";
 
@@ -112,6 +113,10 @@ export function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/server" element={<ServerSettings />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
+          <Route path="/verify-email" element={<VerifyEmail />} />
+          <Route path="/auth/callback" element={<AuthCallback />} />
           <Route path="/about" element={<About />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/imprint" element={<Imprint />} />

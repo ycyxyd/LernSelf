@@ -40,7 +40,7 @@ def _unb64(s: str) -> bytes:
 
 
 def make_token(secret: str, family_id: str, scope: str, ttl: int) -> str:
-    payload = {"f": family_id, "s": scope, "e": int(time.time()) + ttl}
+    payload = {"f": family_id, "s": scope, "e": int(time.time()) + ttl, "i": round(time.time(), 3)}
     body = _b64(json.dumps(payload, separators=(",", ":")).encode())
     sig = _b64(hmac.new(secret.encode(), body.encode(), hashlib.sha256).digest())
     return f"{body}.{sig}"
