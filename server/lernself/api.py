@@ -21,6 +21,7 @@ from starlette.routing import Route
 
 from . import diagnosis as diag
 from . import mastery as M
+from . import rewards as RW
 from .auth import hash_secret, make_token, read_token, verify_secret
 from .config import Settings
 from .content import ContentStore
@@ -627,6 +628,40 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
             d -= timedelta(days=1)
         return n
 
+    # ------------------------------------------------------------------ Belohnungen (Regeln in rewards.py)
+    def reward_stats(cid: str) -> RW.Stats:
+        states = store.states(cid)
+        mastered_ids = {t for t, st in states.items() if st.p >= M.MASTERED and content.visible(t, cid)}
+        units: dict[tuple, list[bool]] = {}
+        grades: dict[tuple, list[bool]] = {}
+        for t in content.topics.values():
+            if not content.visible(t.id, cid) or not content.testable(t.id):
+                continue
+            done = t.id in mastered_ids
+            units.setdefault((t.subject, t.grade, t.unit), []).append(done)
+            grades.setdefault((t.subject, t.grade), []).append(done)
+        return RW.Stats(
+            mastered_topics=len(mastered_ids),
+            diagnoses_done=sum(1 for d in store.diagnoses(cid) if d["done"]),
+            units_mastered=sum(1 for v in units.values() if len(v) >= 2 and all(v)),
+            grades_mastered=sum(1 for v in grades.values() if len(v) >= 5 and all(v)),
+            streak_days=streak(cid),
+            words_learned=sum(1 for v in store.vocab_states(cid).values() if v.reps > 0),
+        )
+
+    def reward_summary(cid: str, new_medals: Optional[list[str]] = None, gained: int = 0,
+                       flower: bool = False, level_before: Optional[int] = None) -> dict[str, Any]:
+        xp = store.reward_total(cid, "xp")
+        lp = RW.level_progress(xp)
+        return {"xp": xp, "gained": gained, "level": lp["level"], "levelProgress": lp,
+                "levelUp": level_before is not None and lp["level"] > level_before,
+                "flowers": store.reward_total(cid, "flower"), "flowerEarned": flower,
+                "newMedals": new_medals or []}
+
+    def check_medals(cid: str) -> list[str]:
+        stats = reward_stats(cid)
+        return [m for m in RW.earned_medals(stats) if store.grant_medal(cid, m)]
+
     def diag_fix_list(cid: str) -> list[str]:
         ids: list[str] = []
         seen_subjects = set()
@@ -985,6 +1020,16 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
             d["pathTitle"] = pp["title"] if pp else ""
         return d
 
+    @app.get("/api/children/{cid}/rewards")
+    def rewards(cid: str, fid: str = Depends(family_auth)) -> dict[str, Any]:
+        own_child(cid, fid)
+        stats = reward_stats(cid)
+        got = store.medals(cid)
+        medals = [{"id": m.id, "tier": m.tier, "earned": m.id in got, "earnedAt": got.get(m.id),
+                   "progress": RW.medal_progress(m, stats)} for m in RW.MEDALS]
+        return {**reward_summary(cid), "medals": medals, "streak": stats.streak_days,
+                "stage": RW.stage_for_grade(store.child(cid)["grade"])}
+
     @app.post("/api/children/{cid}/practice/{tid}/next")
     def next_practice(cid: str, tid: str, fid: str = Depends(family_auth)) -> dict[str, Any]:
         child = own_child(cid, fid)
@@ -1027,9 +1072,21 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
         after = M.stars(st.p)
         n = st.attempts
         msgs = tr("praise") if ok else tr("comfort")
+        level_before = RW.level_for(store.reward_total(cid, "xp"))
+        row_n = RW.correct_in_row(store.recent_results(cid, 5))
+        gained = RW.xp_for_answer(ok, q.type == "self", row_n)
+        attempt_ref = f"a:{store.attempt_count(cid)}"
+        store.award(cid, "xp", gained, attempt_ref)
+        flower = False
+        if body.context in ("practice", "review") and not body.skip:
+            cnt = store.practice_count_today(cid)
+            if RW.round_completed(cnt):
+                flower = store.award(cid, "flower", 1, f"round:{date.today().isoformat()}:{cnt}")
+        new_medals = check_medals(cid)
         out: dict[str, Any] = {
             "correct": ok, "reason": reason, "reveal": q.reveal(), "state": st.public(),
             "starsBefore": before, "starsAfter": after, "message": msgs[n % len(msgs)],
+            "reward": reward_summary(cid, new_medals, gained, flower, level_before),
         }
         if not ok and st.attempts >= 3 and st.p < 0.25:
             pre_states = store.states(cid, [p for p, _ in content.prereqs.get(q.topic, [])])
@@ -1121,7 +1178,10 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
         st = store.vocab_states(cid).get(body.wordId)
         st = apply_result(st, body.wordId, body.result)
         store.save_vocab(cid, st, body.result, body.mode, body.kind)
-        return {"state": st.public()}
+        level_before = RW.level_for(store.reward_total(cid, "xp"))
+        gained = RW.XP_WORD if body.result in ("good", "hard") else RW.XP_EFFORT
+        store.award(cid, "xp", gained, f"v:{body.wordId}:{st.reps}")
+        return {"state": st.public(), "reward": reward_summary(cid, check_medals(cid), gained, False, level_before)}
 
     @app.get("/api/children/{cid}/vocab/words")
     def vocab_words(cid: str, which: str = Query(default="wrong", alias="list"),

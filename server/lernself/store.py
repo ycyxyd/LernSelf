@@ -138,6 +138,21 @@ CREATE TABLE IF NOT EXISTS reports (
     created_at REAL NOT NULL
 );
 CREATE INDEX IF NOT EXISTS reports_created ON reports(created_at);
+CREATE TABLE IF NOT EXISTS reward_events (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    child_id TEXT NOT NULL REFERENCES children(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL,
+    amount INTEGER NOT NULL,
+    ref TEXT NOT NULL,
+    created_at REAL NOT NULL,
+    UNIQUE (child_id, kind, ref)
+);
+CREATE TABLE IF NOT EXISTS medals (
+    child_id TEXT NOT NULL REFERENCES children(id) ON DELETE CASCADE,
+    medal_id TEXT NOT NULL,
+    earned_at REAL NOT NULL,
+    PRIMARY KEY (child_id, medal_id)
+);
 CREATE TABLE IF NOT EXISTS memberships (
     family_id TEXT PRIMARY KEY REFERENCES families(id) ON DELETE CASCADE,
     promo_code TEXT NOT NULL DEFAULT '',
@@ -357,6 +372,39 @@ class Store:
         self._exec("INSERT INTO attempts (child_id, question_id, topic_id, correct, answer, context, created_at) "
                    "VALUES (?,?,?,?,?,?,?)",
                    (cid, qid, tid, None if correct is None else int(correct), answer[:500], context, _now()))
+
+    # ------------------------------------------------------------------ Belohnungen
+    def award(self, cid: str, kind: str, amount: int, ref: str) -> bool:
+        """Belohnung buchen. Gleiche (Kind, Art, Referenz) wird nur einmal gebucht; Rückgabe: wirklich neu?"""
+        if amount <= 0:
+            return False
+        cur = self._exec("INSERT OR IGNORE INTO reward_events (child_id, kind, amount, ref, created_at) VALUES (?,?,?,?,?)",
+                         (cid, kind, int(amount), ref[:120], _now()))
+        return cur.rowcount == 1
+
+    def reward_total(self, cid: str, kind: str) -> int:
+        r = self._one("SELECT COALESCE(SUM(amount), 0) AS n FROM reward_events WHERE child_id=? AND kind=?", (cid, kind))
+        return int(r["n"]) if r else 0
+
+    def grant_medal(self, cid: str, medal_id: str) -> bool:
+        cur = self._exec("INSERT OR IGNORE INTO medals (child_id, medal_id, earned_at) VALUES (?,?,?)", (cid, medal_id, _now()))
+        return cur.rowcount == 1
+
+    def medals(self, cid: str) -> dict[str, float]:
+        return {r["medal_id"]: r["earned_at"] for r in self._all("SELECT medal_id, earned_at FROM medals WHERE child_id=?", (cid,))}
+
+    def practice_count_today(self, cid: str) -> int:
+        start = time.mktime(time.localtime()[:3] + (0, 0, 0, 0, 0, -1))
+        r = self._one("SELECT COUNT(*) AS n FROM attempts WHERE child_id=? AND created_at>=? AND context IN ('practice','review')",
+                      (cid, start))
+        return int(r["n"]) if r else 0
+
+    def attempt_count(self, cid: str) -> int:
+        r = self._one("SELECT COALESCE(MAX(id), 0) AS n FROM attempts WHERE child_id=?", (cid,))
+        return int(r["n"]) if r else 0
+
+    def recent_results(self, cid: str, limit: int = 5) -> list[Optional[int]]:
+        return [r["correct"] for r in self._all("SELECT correct FROM attempts WHERE child_id=? ORDER BY id DESC LIMIT ?", (cid, limit))]
 
     def recent_questions(self, cid: str, tid: str, limit: int = 6) -> set[str]:
         rows = self._all("SELECT question_id FROM attempts WHERE child_id=? AND topic_id=? "

@@ -96,3 +96,16 @@
 - 每步一个提交；提交前跑 `pytest`、`tsc`、`npm run build`
 - 不删除现有功能；URL 改动保留旧地址跳转
 - 每个阶段结束更新本文件状态和 RELEASE-CHECKLIST 状态表
+
+## Entwicklung nach V-Modell (ab 2026-11-30)
+
+Vorgehen, Module und Teststufen: [V-MODELL.md](V-MODELL.md). Stand:
+
+| Modul | Stand |
+|---|---|
+| M1 Belohnungen (Server) | fertig: Regeln, Tabellen, API, 47 Tests |
+| M2 Themes und Figuren | offen |
+| M3 3D-Szenen | offen |
+| M4 Seiten | offen |
+| M5 Konto und Sicherheit | offen |
+| M6 Abo | offen |
