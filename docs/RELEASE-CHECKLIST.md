@@ -141,6 +141,64 @@
 
 ---
 
+## 10. 商业流程（账号、邮件、支付、优惠码）
+
+原则：用成熟服务和库，不自己写支付、令牌、催款。版本和许可在接入时核对。
+
+### 10.1 账号
+- [必须] 注册 + 邮箱验证（双重确认，DSGVO）；验证链接一次性、有过期时间。库：fastapi-users
+- [必须] 密码重置：令牌一次性、短有效期，重置后旧会话失效；响应不泄露邮箱是否存在
+- [必须] Google 登录（仅家长）。库：httpx-oauth（经 fastapi-users）或 Authlib。state 校验、只信任已验证邮箱
+- [必须] iOS 提供第三方登录时同时提供 Sign in with Apple（App Store 4.8）
+- [不做] X、Facebook 登录和分享按钮（儿童 App 不加追踪 SDK）
+- [应该] 同一邮箱的密码账号和 Google 账号合并规则写清楚并有测试
+- [应该] 删除账号入口（邮件确认），数据按期限删除
+
+### 10.2 邮件
+- [必须] 事务邮件走服务商（Resend、Postmark 或 Amazon SES 欧盟区），不自建 SMTP
+- [必须] 域名 SPF、DKIM、DMARC 通过
+- [必须] 模板三语（de/en/zh）：验证、重置、欢迎、收据、扣款失败、订阅将到期、已退订、账号删除
+- [必须] 营销邮件和事务邮件分开；营销需明确同意并带退订链接
+- [应该] 邮件发送失败有重试和日志，不阻塞请求
+
+### 10.3 支付和订阅（Stripe）
+- [必须] Stripe Checkout + 签名 Webhook；Webhook 幂等（事件 ID 去重）
+- [必须] 会员状态只由 Webhook 更新，客户端不能自报
+- [必须] 欠款和重试用 Stripe Billing 的 Smart Retries 和失败通知；本地只处理 `invoice.payment_failed`、`customer.subscription.updated/deleted`
+- [必须] 订阅管理、改卡、退订用 Stripe Customer Portal
+- [必须] 德国退订按钮（§ 312k BGB）：订阅页有两步以内的退订入口
+- [必须] 价格含税显示，撤回权说明和确认（§ 312j、§ 356 BGB）
+- [应该] Stripe Tax（欧盟 OSS）、发票和收据由 Stripe 生成
+- [应该] 支付方式含 SEPA 直接借记（核对 Stripe 当前支持情况）
+- [必须] 测试模式全流程：成功、失败、欠款、退订、重新订阅、退款
+
+### 10.4 优惠码
+- [必须] 用 Stripe Coupons + Promotion Codes，不自写金额逻辑
+- [必须] 规则覆盖：百分比或金额、once/repeating/forever、最大兑换次数、过期、仅首单、指定客户、最低消费
+- [必须] Checkout 开启 `allow_promotion_codes`
+- [必须] 无效、过期、用完的码给出清楚的三语提示
+- [应该] 渠道码：一个 Coupon 对应多个 Promotion Code，便于统计
+- [应该] 旧自写码迁移完成后删除旧逻辑
+- 已知限制（Stripe 文档）：最低消费只检查首次付款；码到期或用完后永久失效；永久券过期后已领取者仍有折扣
+
+### 10.5 手机内购
+- [必须] iOS 和 Android 的数字内容订阅走商店内购。统一用 RevenueCat，Webhook 更新会员状态
+- [必须] 应用内说明不引导到网页支付（按商店规则）
+- [应该] Apple Offer Codes 和 Google 促销码的用法单独核对
+
+### 10.6 社交媒体
+- [不做] App 内不放社交 SDK 和分享追踪
+- [应该] 运营发帖在 App 外，用 Postiz 或 Buffer 之类工具
+
+**来源**
+- Stripe 优惠码: https://docs.stripe.com/billing/subscriptions/coupons
+- fastapi-users: https://github.com/fastapi-users/fastapi-users
+- httpx-oauth: https://github.com/frankie567/httpx-oauth
+- RevenueCat: https://www.revenuecat.com/docs/
+- Apple 4.8: https://developer.apple.com/app-store/review/guidelines/#sign-in-with-apple
+
+---
+
 ## 来源
 
 - Apple App Review Guidelines: https://developer.apple.com/app-store/review/guidelines/
@@ -173,6 +231,7 @@
 | 4 运维 | | | |
 | 5 测试 | | | |
 | 6 网站 | | | |
+| 10 商业流程 | | | |
 | 7 Android | | | |
 | 8 iOS | | | |
 | 9 发布 | | | |
