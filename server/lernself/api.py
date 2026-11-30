@@ -147,6 +147,10 @@ class DeleteFamilyBody(BaseModel):
     password: str
 
 
+class PromoCodeBody(BaseModel):
+    code: str = Field(min_length=4, max_length=64, pattern=r"^[A-Za-z0-9_-]+$")
+
+
 class DiagnosisBody(BaseModel):
     subject: str = ""
     grade: int = 0
@@ -387,6 +391,101 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
         s = store.family_settings(fid)
         return {"aiTutor": s.get("aiTutor", True), "childPaths": s.get("childPaths", True),
                 "lang": s.get("lang") or default_lang()}
+
+    def membership_public(fid: str) -> dict[str, Any]:
+        m = store.membership(fid)
+        now = time.time()
+        active_until = max(float(m["promoUntil"]), float(m["paidUntil"]))
+        return {"plan": "premium" if active_until > now else "free", "active": active_until > now,
+                "activeUntil": active_until, "promoUntil": m["promoUntil"], "paidUntil": m["paidUntil"],
+                "promoCode": bool(m["promoCode"]), "stripeStatus": m["stripeStatus"],
+                "stripeConfigured": bool(cfg.stripe_secret_key and cfg.stripe_price_id),
+                "priceLabel": cfg.membership_price_label or None}
+
+    @app.get("/api/billing/plans")
+    def billing_plans() -> dict[str, Any]:
+        return {"plans": [{"id": "free", "priceLabel": None},
+                           {"id": "premium", "priceLabel": cfg.membership_price_label or None,
+                            "stripeConfigured": bool(cfg.stripe_secret_key and cfg.stripe_price_id)}]}
+
+    @app.get("/api/family/membership")
+    def family_membership(fid: str = Depends(family_auth)) -> dict[str, Any]:
+        return membership_public(fid)
+
+    @app.post("/api/family/membership/redeem")
+    def redeem_membership(body: PromoCodeBody, fid: str = Depends(family_auth)) -> dict[str, Any]:
+        code = body.code.upper().strip()
+        promo = store.promo_code(code)
+        now = time.time()
+        if not promo or not promo["active"] or (promo["expires_at"] and promo["expires_at"] <= now):
+            raise fail(400, "membership.bad_code")
+        if store.promo_redemption(fid, code):
+            return membership_public(fid)
+        until = now + 365 * 86400
+        result = store.redeem_promo(fid, code, until)
+        if result == "already":
+            return membership_public(fid)
+        if result == "full":
+            raise fail(400, "membership.code_used")
+        if result != "applied":
+            raise fail(400, "membership.bad_code")
+        return membership_public(fid)
+
+    @app.post("/api/family/membership/checkout")
+    def membership_checkout(fid: str = Depends(parent_auth)) -> dict[str, str]:
+        if not cfg.stripe_secret_key or not cfg.stripe_price_id or not cfg.stripe_success_url or not cfg.stripe_cancel_url:
+            raise fail(503, "membership.payment_unconfigured")
+        import stripe
+        stripe.api_key = cfg.stripe_secret_key
+        row = store.family(fid)
+        try:
+            checkout = stripe.checkout.Session.create(
+                mode="subscription",
+                line_items=[{"price": cfg.stripe_price_id, "quantity": 1}],
+                customer_email=row["email"],
+                success_url=cfg.stripe_success_url,
+                cancel_url=cfg.stripe_cancel_url,
+                metadata={"family_id": fid},
+                subscription_data={"metadata": {"family_id": fid}},
+            )
+        except Exception:
+            log.exception("Stripe checkout creation failed for family %s", fid)
+            raise fail(502, "membership.payment_unavailable")
+        return {"url": checkout.url}
+
+    @app.post("/api/billing/webhook")
+    async def billing_webhook(request: Request) -> dict[str, bool]:
+        if not cfg.stripe_webhook_secret:
+            raise HTTPException(503, "Stripe webhook is not configured")
+        import stripe
+        payload = await request.body()
+        signature = request.headers.get("stripe-signature", "")
+        try:
+            event = stripe.Webhook.construct_event(payload, signature, cfg.stripe_webhook_secret)
+        except (ValueError, stripe.error.SignatureVerificationError):
+            raise HTTPException(400, "Invalid Stripe webhook")
+        obj = event["data"]["object"]
+        event_type = event["type"]
+        family_id = (obj.get("metadata") or {}).get("family_id")
+        if not family_id and obj.get("customer"):
+            row = store.family_by_stripe_customer(str(obj["customer"]))
+            family_id = row["id"] if row else None
+        if not family_id and obj.get("id"):
+            row = store.family_by_stripe_subscription(str(obj["id"]))
+            family_id = row["id"] if row else None
+        if family_id and event_type == "checkout.session.completed":
+            subscription_id = str(obj.get("subscription") or "")
+            customer_id = str(obj.get("customer") or "")
+            store.upsert_membership(fid=family_id, stripeCustomerId=customer_id,
+                                    stripeSubscriptionId=subscription_id, stripeStatus="active")
+        elif family_id and event_type in {"customer.subscription.created", "customer.subscription.updated"}:
+            current_end = float(obj.get("current_period_end") or 0)
+            store.upsert_membership(fid=family_id, stripeCustomerId=str(obj.get("customer") or ""),
+                                    stripeSubscriptionId=str(obj.get("id") or ""),
+                                    stripeStatus=str(obj.get("status") or ""), paidUntil=current_end)
+        elif family_id and event_type == "customer.subscription.deleted":
+            store.upsert_membership(fid=family_id, stripeStatus="canceled", paidUntil=0)
+        return {"received": True}
 
     @app.get("/api/family")
     def family(fid: str = Depends(family_auth)) -> dict[str, Any]:

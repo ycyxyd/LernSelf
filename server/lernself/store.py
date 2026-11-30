@@ -138,8 +138,36 @@ CREATE TABLE IF NOT EXISTS reports (
     created_at REAL NOT NULL
 );
 CREATE INDEX IF NOT EXISTS reports_created ON reports(created_at);
+CREATE TABLE IF NOT EXISTS memberships (
+    family_id TEXT PRIMARY KEY REFERENCES families(id) ON DELETE CASCADE,
+    promo_code TEXT NOT NULL DEFAULT '',
+    promo_until REAL NOT NULL DEFAULT 0,
+    paid_until REAL NOT NULL DEFAULT 0,
+    stripe_customer_id TEXT NOT NULL DEFAULT '',
+    stripe_subscription_id TEXT NOT NULL DEFAULT '',
+    stripe_status TEXT NOT NULL DEFAULT '',
+    updated_at REAL NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS memberships_stripe_customer ON memberships(stripe_customer_id)
+    WHERE stripe_customer_id <> '';
+CREATE UNIQUE INDEX IF NOT EXISTS memberships_stripe_subscription ON memberships(stripe_subscription_id)
+    WHERE stripe_subscription_id <> '';
+CREATE TABLE IF NOT EXISTS promo_codes (
+    code TEXT PRIMARY KEY,
+    expires_at REAL NOT NULL DEFAULT 0,
+    max_redemptions INTEGER NOT NULL DEFAULT 1,
+    redemptions INTEGER NOT NULL DEFAULT 0,
+    active INTEGER NOT NULL DEFAULT 1,
+    created_at REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS promo_redemptions (
+    code TEXT NOT NULL REFERENCES promo_codes(code) ON DELETE CASCADE,
+    family_id TEXT NOT NULL REFERENCES families(id) ON DELETE CASCADE,
+    redeemed_at REAL NOT NULL,
+    PRIMARY KEY (code, family_id)
+);
+CREATE INDEX IF NOT EXISTS promo_redemptions_family ON promo_redemptions(family_id);
 """
-
 
 def _now() -> float:
     return time.time()
@@ -198,6 +226,74 @@ class Store:
 
     def delete_family(self, fid: str) -> None:
         self._exec("DELETE FROM families WHERE id=?", (fid,))
+
+    # --------------------------------------------------------------- 会员
+    def membership(self, fid: str) -> dict[str, Any]:
+        row = self._one("SELECT * FROM memberships WHERE family_id=?", (fid,))
+        if not row:
+            return {"familyId": fid, "promoCode": "", "promoUntil": 0.0, "paidUntil": 0.0,
+                    "stripeCustomerId": "", "stripeSubscriptionId": "", "stripeStatus": ""}
+        return {"familyId": row["family_id"], "promoCode": row["promo_code"], "promoUntil": row["promo_until"],
+                "paidUntil": row["paid_until"], "stripeCustomerId": row["stripe_customer_id"],
+                "stripeSubscriptionId": row["stripe_subscription_id"], "stripeStatus": row["stripe_status"]}
+
+    def upsert_membership(self, fid: str, **fields: Any) -> dict[str, Any]:
+        current = self.membership(fid)
+        current.update(fields)
+        self._exec(
+            "INSERT INTO memberships (family_id, promo_code, promo_until, paid_until, stripe_customer_id, "
+            "stripe_subscription_id, stripe_status, updated_at) VALUES (?,?,?,?,?,?,?,?) "
+            "ON CONFLICT(family_id) DO UPDATE SET promo_code=excluded.promo_code, promo_until=excluded.promo_until, "
+            "paid_until=excluded.paid_until, stripe_customer_id=excluded.stripe_customer_id, "
+            "stripe_subscription_id=excluded.stripe_subscription_id, stripe_status=excluded.stripe_status, "
+            "updated_at=excluded.updated_at",
+            (fid, current["promoCode"], current["promoUntil"], current["paidUntil"], current["stripeCustomerId"],
+             current["stripeSubscriptionId"], current["stripeStatus"], _now()),
+        )
+        return self.membership(fid)
+
+    def promo_code(self, code: str) -> Optional[sqlite3.Row]:
+        return self._one("SELECT * FROM promo_codes WHERE code=?", (code.upper().strip(),))
+
+    def create_promo_code(self, code: str, expires_at: float = 0, max_redemptions: int = 1) -> None:
+        self._exec("INSERT INTO promo_codes (code, expires_at, max_redemptions, created_at) VALUES (?,?,?,?)",
+                   (code.upper().strip(), expires_at, max_redemptions, _now()))
+
+    def redeem_promo(self, fid: str, code: str, until: float) -> str:
+        code = code.upper().strip()
+        with self._lock:
+            self.db.execute("BEGIN IMMEDIATE")
+            row = self.db.execute("SELECT * FROM promo_codes WHERE code=?", (code,)).fetchone()
+            now = _now()
+            if not row or not row["active"] or (row["expires_at"] and row["expires_at"] <= now):
+                self.db.rollback()
+                return "invalid"
+            if self.db.execute("SELECT 1 FROM promo_redemptions WHERE code=? AND family_id=?", (code, fid)).fetchone():
+                self.db.rollback()
+                return "already"
+            if row["max_redemptions"] > 0 and row["redemptions"] >= row["max_redemptions"]:
+                self.db.rollback()
+                return "full"
+            self.db.execute("INSERT INTO promo_redemptions (code, family_id, redeemed_at) VALUES (?,?,?)",
+                            (code, fid, now))
+            self.db.execute("UPDATE promo_codes SET redemptions=redemptions+1 WHERE code=?", (code,))
+            self.db.execute("""INSERT INTO memberships (family_id, promo_code, promo_until, updated_at)
+                              VALUES (?,?,?,?) ON CONFLICT(family_id) DO UPDATE SET promo_code=excluded.promo_code,
+                              promo_until=excluded.promo_until, updated_at=excluded.updated_at""",
+                            (fid, code, until, now))
+            self.db.commit()
+            return "applied"
+
+    def promo_redemption(self, fid: str, code: str) -> Optional[sqlite3.Row]:
+        return self._one("SELECT * FROM promo_redemptions WHERE family_id=? AND code=?", (fid, code.upper().strip()))
+
+    def family_by_stripe_customer(self, customer_id: str) -> Optional[sqlite3.Row]:
+        return self._one("SELECT f.* FROM families f JOIN memberships m ON m.family_id=f.id WHERE m.stripe_customer_id=?",
+                         (customer_id,))
+
+    def family_by_stripe_subscription(self, subscription_id: str) -> Optional[sqlite3.Row]:
+        return self._one("SELECT f.* FROM families f JOIN memberships m ON m.family_id=f.id WHERE m.stripe_subscription_id=?",
+                         (subscription_id,))
 
     # ------------------------------------------------------------------ 孩子
     def add_child(self, fid: str, nickname: str, avatar: int, grade: int, settings: dict[str, Any]) -> str:

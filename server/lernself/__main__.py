@@ -51,11 +51,44 @@ def review_account(argv: list[str]) -> None:
     print(f"Testkonto angelegt: {email} (PIN {pin}, Kind Mia, Klasse 4)")
 
 
+def promo_codes(argv: list[str]) -> None:
+    """lernself promo-code [Anzahl] [Gültigkeitstage] [max. Einlösungen]."""
+    import secrets
+    import sys
+    import time
+
+    from .config import Settings
+    from .store import Store
+
+    if len(argv) > 3:
+        sys.exit("Aufruf: lernself promo-code [Anzahl 1-100] [Gültigkeitstage 0=unbegrenzt] [max. Einlösungen]")
+    count = int(argv[0]) if argv else 1
+    days = int(argv[1]) if len(argv) > 1 else 0
+    max_redemptions = int(argv[2]) if len(argv) > 2 else 1
+    if not 1 <= count <= 100 or days < 0 or max_redemptions < 1:
+        sys.exit("Anzahl 1-100, Gültigkeitstage >= 0, max. Einlösungen >= 1")
+    store = Store(Settings().db_path)
+    expires_at = time.time() + days * 86400 if days else 0
+    for _ in range(count):
+        while True:
+            code = "LS-" + secrets.token_hex(5).upper()
+            try:
+                store.create_promo_code(code, expires_at, max_redemptions)
+                print(code)
+                break
+            except Exception:
+                continue
+    store.close()
+
+
 def main() -> None:
     import sys
 
     if sys.argv[1:2] == ["review-account"]:
         return review_account(sys.argv[2:])
+
+    if sys.argv[1:2] == ["promo-code"]:
+        return promo_codes(sys.argv[2:])
 
     if sys.argv[1:2] == ["reports"]:
         return reports(sys.argv[2:])

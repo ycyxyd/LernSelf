@@ -12,6 +12,7 @@ dependencies = [
     "pydantic>=2.6",
     # 和 DeepTutor 用同一个大版本（DeepTutor 要求 mcp>=1.26,<2）
     "mcp>=1.26,<2",
+    "stripe>=14.0,<15",
 ]
 
 [project.optional-dependencies]

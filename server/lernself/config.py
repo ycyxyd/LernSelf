@@ -64,6 +64,13 @@ class Settings:
         "address": os.environ.get("OPERATOR_ADDRESS", ""),
         "email": os.environ.get("OPERATOR_EMAIL", ""),
     })
+    # Stripe 只在配置密钥和价格 ID 后启用；优惠码兑换不依赖 Stripe。
+    stripe_secret_key: str = field(default_factory=lambda: os.environ.get("STRIPE_SECRET_KEY", ""))
+    stripe_webhook_secret: str = field(default_factory=lambda: os.environ.get("STRIPE_WEBHOOK_SECRET", ""))
+    stripe_price_id: str = field(default_factory=lambda: os.environ.get("STRIPE_PRICE_ID", ""))
+    stripe_success_url: str = field(default_factory=lambda: os.environ.get("STRIPE_SUCCESS_URL", ""))
+    stripe_cancel_url: str = field(default_factory=lambda: os.environ.get("STRIPE_CANCEL_URL", ""))
+    membership_price_label: str = field(default_factory=lambda: os.environ.get("MEMBERSHIP_PRICE_LABEL", ""))
 
     def __post_init__(self) -> None:
         self.data_dir = Path(self.data_dir)

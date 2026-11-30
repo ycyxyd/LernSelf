@@ -8,8 +8,10 @@ import type {
   Family,
   Home,
   Meta,
+  Membership,
   PathBrief,
   PathDetail,
+  PlanCatalog,
   Question,
   Report,
   ReportKind,
@@ -203,6 +205,10 @@ export const api = {
     post<{ token: string; hasPin: boolean }>("/api/auth/login", { email, password }, "none"),
 
   family: () => get<Family>("/api/family"),
+  membership: () => get<Membership>("/api/family/membership"),
+  plans: () => get<PlanCatalog>("/api/billing/plans", "none"),
+  redeemMembership: (code: string) => post<Membership>("/api/family/membership/redeem", { code }),
+  checkoutMembership: () => post<{ url: string }>("/api/family/membership/checkout", undefined, "parent"),
   setPin: (pin: string) => {
     // 已有 PIN 时修改 PIN 要带家长令牌
     const auth: Auth = session.parent ? "parent" : "family";

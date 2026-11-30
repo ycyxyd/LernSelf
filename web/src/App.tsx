@@ -10,6 +10,7 @@ import { Parent, ParentChild, ParentNewPath } from "./pages/Parent";
 import { PathNew, PathView } from "./pages/Paths";
 import { Courses } from "./pages/Courses";
 import { Me } from "./pages/Me";
+import { Membership } from "./pages/Membership";
 import { Practice } from "./pages/Practice";
 import { Profiles } from "./pages/Profiles";
 import { ServerSettings } from "./pages/ServerSettings";
@@ -100,6 +101,7 @@ export function App() {
           <Route path="/learn/:cid/words/session" element={<NeedFamily><WordSession /></NeedFamily>} />
           <Route path="/learn/:cid/words/list/:which" element={<NeedFamily><WordList /></NeedFamily>} />
           <Route path="/learn/:cid/me" element={<NeedFamily><Me /></NeedFamily>} />
+          <Route path="/learn/:cid/membership" element={<NeedFamily><Membership /></NeedFamily>} />
           <Route path="/learn/:cid/paths/new" element={<NeedFamily><PathNew /></NeedFamily>} />
           <Route path="/learn/:cid/paths/:pid" element={<NeedFamily><PathView /></NeedFamily>} />
           <Route

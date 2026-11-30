@@ -184,11 +184,20 @@ def test_vocab_settings_and_validation(client):
     assert client.get(f"/api/children/{cid}/vocab", headers=other_fam).status_code == 404
 
 
-def test_vocab_respects_time_limit(client):
+def test_vocab_respects_time_limit(client, monkeypatch):
     fam, parent, cid = family(client)
     client.patch(f"/api/family/children/{cid}", headers=parent, json={"dailyMinutes": 15})
     store = client.app.state.store
     t0 = time.time() - 20 * 60
+    import lernself.api as api_module
+    real_date = api_module.date
+
+    class TestDate(real_date):
+        @classmethod
+        def today(cls):
+            return real_date.fromtimestamp(t0)
+
+    monkeypatch.setattr(api_module, "date", TestDate)
     for i in range(12):                                  # 每 100 秒复习一个词，共约 20 分钟
         st = V.apply_result(None, f"w{i}", "good", t0 + i * 100)
         store.save_vocab(cid, st, "good", "card", "new")

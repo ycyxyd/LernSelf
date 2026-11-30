@@ -46,7 +46,7 @@ cd server && pip install -e ".[dev]" && python -m lernself      # http://localho
 cd web && npm install && npm run dev                              # http://localhost:5173
 ```
 
-服务器部署见 [docs/DEPLOY.md](docs/DEPLOY.md)，App 打包见 [docs/APP.md](docs/APP.md)，上架步骤见 [docs/RELEASE.md](docs/RELEASE.md)，架构说明见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+服务器部署见 [docs/DEPLOY.md](docs/DEPLOY.md)，会员和优惠码见 [docs/MEMBERSHIP.md](docs/MEMBERSHIP.md)，App 打包见 [docs/APP.md](docs/APP.md)，上架步骤见 [docs/RELEASE.md](docs/RELEASE.md)，架构说明见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 
 ## 测试
 

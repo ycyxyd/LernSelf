@@ -90,6 +90,22 @@ export interface Family {
   settings: { aiTutor: boolean; childPaths: boolean; lang: string };
 }
 
+export interface Membership {
+  plan: "free" | "premium";
+  active: boolean;
+  activeUntil: number;
+  promoUntil: number;
+  paidUntil: number;
+  promoCode: boolean;
+  stripeStatus: string;
+  stripeConfigured: boolean;
+  priceLabel: string | null;
+}
+
+export interface PlanCatalog {
+  plans: { id: "free" | "premium"; priceLabel: string | null; stripeConfigured?: boolean }[];
+}
+
 export interface PlanItem {
   topic: string;
   name: string;

@@ -3,6 +3,7 @@ __pycache__/
 .venv/
 venv/
 server/data/
+server/data-test/
 *.sqlite3
 node_modules/
 web/dist/
@@ -24,3 +25,6 @@ mobile/android/keystore.properties
 *.p12
 *.mobileprovision
 release/
+
+# Graphify keeps reusable AST cache beside generated reports; cache is not source.
+graphify-out/cache/

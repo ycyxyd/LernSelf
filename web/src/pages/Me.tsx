@@ -1,4 +1,4 @@
-import { ChevronRight, ClipboardCheck, FileText, Languages, Lock, Scale, Server, Users } from "lucide-react";
+import { ChevronRight, ClipboardCheck, CreditCard, FileText, Languages, Lock, Scale, Server, Users } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { PinPad } from "../components/PinPad";
@@ -16,6 +16,7 @@ export function Me() {
   const rows = [
     { to: "/", icon: Users, title: t("me.switch"), meta: t("me.switchMeta") },
     { to: `/learn/${cid}/diagnose`, icon: ClipboardCheck, title: t("me.diag"), meta: t("me.diagMeta") },
+    { to: `/learn/${cid}/membership`, icon: CreditCard, title: t("membership.title"), meta: t("membership.premium") },
   ];
   const info = [
     { to: "/about", icon: Scale, title: t("footer.about") },
