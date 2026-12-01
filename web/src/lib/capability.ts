@@ -8,15 +8,15 @@ export interface Env {
   hidden?: boolean;
 }
 
-export type Decision = { use3D: true } | { use3D: false; reason: "reduced-motion" | "save-data" | "low-end" | "no-webgl" | "hidden" };
+/** Bei reduzierter Bewegung bleibt die Szene sichtbar, steht aber still (animate = false). */
+export type Decision = { use3D: true; animate: boolean } | { use3D: false; reason: "save-data" | "low-end" | "no-webgl" | "hidden" };
 
 export function decide3D(e: Env): Decision {
-  if (e.reducedMotion) return { use3D: false, reason: "reduced-motion" };
   if (e.saveData) return { use3D: false, reason: "save-data" };
   if (e.hidden) return { use3D: false, reason: "hidden" };
   if (!e.webgl) return { use3D: false, reason: "no-webgl" };
   if ((e.deviceMemory !== undefined && e.deviceMemory < 2) || (e.cores !== undefined && e.cores < 2)) return { use3D: false, reason: "low-end" };
-  return { use3D: true };
+  return { use3D: true, animate: !e.reducedMotion };
 }
 
 export function hasWebGL(doc: Document = document): boolean {

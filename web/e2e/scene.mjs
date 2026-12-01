@@ -1,4 +1,4 @@
-// Systemtest M3: 3D-Hintergrund lädt normal, entfällt bei "Bewegung reduzieren"; Belohnung nach Antwort.
+// Systemtest M3: 3D-Hintergrund lädt normal, steht bei "Bewegung reduzieren" still; Szenen auch ausserhalb des Kinderbereichs; Belohnung nach Antwort.
 import { BASE, LAUNCH, chromium, checker, newFamily } from "./lib.mjs";
 const { check, done } = checker();
 const { fam, cid } = await newFamily(2);
@@ -16,14 +16,17 @@ await pg.goto(`${BASE}/learn/${cid}`);
 await pg.waitForFunction(() => document.documentElement.dataset.stage);
 const has3d = await pg.waitForSelector('[data-testid="backdrop3d"]', { timeout: 8000 }).then(() => true, () => false);
 check("3D-Hintergrund erscheint", has3d);
+check("Szene läuft", has3d && (await pg.getAttribute('[data-testid="backdrop3d"]', "data-animate")) === "1");
 await pg.goto(`${BASE}/welcome`);
-check("kein 3D ausserhalb des Kinderbereichs", (await pg.$('[data-testid="backdrop3d"]')) === null);
+check("Startszene auf der Willkommensseite", await pg.waitForSelector('[data-testid="backdrop3d"]', { timeout: 8000 }).then(() => true, () => false));
+await pg.goto(`${BASE}/`);
+check("Startszene auf der Profilauswahl", await pg.waitForSelector('[data-testid="backdrop3d"]', { timeout: 8000 }).then(() => true, () => false));
 
 pg = await page(true);
 await pg.goto(`${BASE}/learn/${cid}`);
 await pg.waitForFunction(() => document.documentElement.dataset.stage);
 await pg.waitForTimeout(1500);
-check("kein 3D bei Bewegung reduzieren", (await pg.$('[data-testid="backdrop3d"]')) === null);
+check("Standbild bei Bewegung reduzieren", (await pg.$('[data-testid="backdrop3d"][data-animate="0"]')) !== null);
 
 // Belohnung nach einer Antwort
 pg = await page(true);

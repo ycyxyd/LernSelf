@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { STYLES } from "../lib/theme";
-import { sceneConfig } from "./config";
+import { PARENT_SCENE, START_SCENE, sceneConfig } from "./config";
 
 describe("sceneConfig", () => {
   it("hat für jeden Stil jeder Stufe eine eigene Szene", () => {
@@ -19,5 +19,10 @@ describe("sceneConfig", () => {
   });
   it("hält die Objektzahl klein genug für mobile Geräte", () => {
     for (const s of Object.values(STYLES).flat()) expect(sceneConfig(1, s).count).toBeLessThanOrEqual(300);
+  });
+  it("hat ruhige Szenen für Start und Elternbereich", () => {
+    expect(START_SCENE.count).toBeGreaterThan(0);
+    expect(PARENT_SCENE.alpha).toBeLessThan(1);
+    expect(PARENT_SCENE.speed).toBeLessThan(START_SCENE.speed);
   });
 });

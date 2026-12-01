@@ -3,7 +3,7 @@ import * as THREE from "three";
 import type { SceneConfig } from "./config";
 
 /** Ruhiger 3D-Hintergrund. Wird nur geladen, wenn decide3D es erlaubt (siehe SceneBackdrop). */
-export default function Backdrop3D({ config }: { config: SceneConfig }) {
+export default function Backdrop3D({ config, animate = true }: { config: SceneConfig; animate?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -73,6 +73,7 @@ export default function Backdrop3D({ config }: { config: SceneConfig }) {
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      if (!animate) renderer.render(scene, camera);
     };
     resize();
     const ro = new ResizeObserver(resize);
@@ -93,8 +94,10 @@ export default function Backdrop3D({ config }: { config: SceneConfig }) {
       renderer.render(scene, camera);
       raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
+    if (animate) raf = requestAnimationFrame(tick);
+    else renderer.render(scene, camera);
     const onVis = () => {
+      if (!animate) return;
       if (document.visibilityState === "hidden") { running = false; cancelAnimationFrame(raf); }
       else if (!running) { running = true; last = performance.now(); raf = requestAnimationFrame(tick); }
     };
@@ -108,7 +111,7 @@ export default function Backdrop3D({ config }: { config: SceneConfig }) {
       disposables.forEach((d) => d.dispose());
       renderer.dispose();
     };
-  }, [config]);
+  }, [config, animate]);
 
-  return <canvas ref={ref} className="backdrop3d" aria-hidden="true" data-testid="backdrop3d" />;
+  return <canvas ref={ref} className="backdrop3d" aria-hidden="true" data-testid="backdrop3d" data-animate={animate ? "1" : "0"} style={config.alpha !== undefined ? { opacity: config.alpha } : undefined} />;
 }

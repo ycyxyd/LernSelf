@@ -7,6 +7,7 @@ export interface SceneConfig {
   count: number;
   speed: number;
   fog: number;           // Nebelfarbe, passt zum Seitenhintergrund (Fläche bleibt durchsichtig)
+  alpha?: number;        // Deckkraft der Zeichenfläche, Standard 1
 }
 
 const C: Record<string, SceneConfig> = {
@@ -21,6 +22,10 @@ const C: Record<string, SceneConfig> = {
   synth: { kind: "network", colors: [0xff4fd8, 0x4fd8ff], count: 60, speed: 0.2, fog: 0x1a0b2e },
   tusche: { kind: "floaters", colors: [0x2b2b2b, 0x6b6b6b, 0xb23a2e], count: 9, speed: 0.2, fog: 0xf3efe6 },
 };
+
+/** Szenen ausserhalb des Kinderbereichs. Der Seitenhintergrund bleibt der neutrale Standard. */
+export const START_SCENE: SceneConfig = { kind: "floaters", colors: [0xa8c4ff, 0xa8e6cf, 0xffe0a8, 0xffc4d6], count: 14, speed: 0.4, fog: 0xf6f7f9 };
+export const PARENT_SCENE: SceneConfig = { kind: "network", colors: [0x4f6bff, 0x9aa8d6], count: 40, speed: 0.1, fog: 0xf6f7f9, alpha: 0.45 };
 
 export function sceneConfig(stage: Stage, style: string): SceneConfig {
   const c = C[style];

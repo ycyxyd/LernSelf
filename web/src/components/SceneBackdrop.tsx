@@ -1,29 +1,31 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { decide3D, readEnv } from "../lib/capability";
-import type { ThemeInfo } from "../lib/theme";
-import { sceneConfig } from "../scenes/config";
+import type { SceneConfig } from "../scenes/config";
 
 const Backdrop3D = lazy(() => import("../scenes/Backdrop3D"));
 
-/** Lädt die 3D-Szene nur bei Bedarf. Sonst bleibt der CSS-Hintergrund des Stils (themes.css). */
-export function SceneBackdrop({ theme }: { theme: Pick<ThemeInfo, "stage" | "style"> | null | undefined }) {
-  const [ok, setOk] = useState(false);
+/** Lädt die 3D-Szene nur bei Bedarf. Sonst bleibt der CSS-Hintergrund (themes.css). Bei reduzierter Bewegung steht die Szene still. */
+export function SceneBackdrop({ scene }: { scene: SceneConfig | null }) {
+  const [mode, setMode] = useState<"off" | "still" | "live">("off");
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    if (!theme) { setOk(false); return; }
+    if (!scene) { setMode("off"); return; }
     const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    const eval3D = () => setOk(decide3D(readEnv()).use3D);
+    const eval3D = () => {
+      const d = decide3D(readEnv());
+      setMode(!d.use3D ? "off" : d.animate ? "live" : "still");
+    };
     eval3D();
     mq?.addEventListener?.("change", eval3D);
     return () => mq?.removeEventListener?.("change", eval3D);
-  }, [theme?.stage, theme?.style]);
+  }, [scene]);
 
-  if (!theme || !ok || failed) return null;
+  if (!scene || mode === "off" || failed) return null;
   return (
     <ErrorCatcher onError={() => setFailed(true)}>
       <Suspense fallback={null}>
-        <Backdrop3D config={sceneConfig(theme.stage, theme.style)} />
+        <Backdrop3D config={scene} animate={mode === "live"} />
       </Suspense>
     </ErrorCatcher>
   );

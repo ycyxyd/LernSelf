@@ -6,6 +6,7 @@ import { onSessionChange, session } from "./lib/api";
 import { applyTheme, childThemes, onChildThemesChange } from "./lib/theme";
 import { titleKeyFor } from "./lib/routes";
 import { SceneBackdrop } from "./components/SceneBackdrop";
+import { PARENT_SCENE, START_SCENE, sceneConfig } from "./scenes/config";
 import { MetaProvider } from "./lib/meta";
 import { About, DeleteAccount, Imprint, Privacy } from "./pages/Legal";
 import { DiagnoseRun, DiagnoseStart } from "./pages/Diagnose";
@@ -97,7 +98,11 @@ function ThemeScope() {
   useEffect(() => {
     applyTheme(theme);
   }, [raw]);
-  return <SceneBackdrop theme={theme} />;
+  const scene = useMemo(() => {
+    if (cid) return theme ? sceneConfig(theme.stage, theme.style) : null;
+    return /^\/parent(\/|$)/.test(pathname) ? PARENT_SCENE : START_SCENE;
+  }, [cid, theme, pathname.startsWith("/parent")]);
+  return <SceneBackdrop scene={scene} />;
 }
 
 export function App() {
