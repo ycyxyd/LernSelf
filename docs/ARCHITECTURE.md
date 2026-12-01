@@ -1,5 +1,7 @@
 # 架构：两个项目怎么融合成一个
 
+> cn-math-taxonomy 和 DeepTutor 是 LernSelf 的核心，不能更换（见 [CLAUDE.md](../CLAUDE.md)「核心」一节）。
+
 ## 两个项目各自负责什么
 
 | | cn-math-taxonomy | DeepTutor |

@@ -42,6 +42,12 @@ async function loadMaps(cid: string, subject: string, grade: number, want: numbe
   return out;
 }
 
+/** Lange Einheitennamen kürzen: „五年级上册 第1单元 观察简单组合体“ wird zu „观察简单组合体“. */
+export function shortUnit(name: string): string {
+  const m = name.match(/第\s*\d+\s*单元\s*(.+)$/);
+  return (m ? m[1] : name).trim();
+}
+
 function stations(cid: string, data: Home, map: SubjectMap | undefined): Station[] {
   if (!map) return [];
   const units = map.units.filter((u) => u.topics.length).slice(0, 6);
@@ -54,7 +60,7 @@ function stations(cid: string, data: Home, map: SubjectMap | undefined): Station
     const all = done === u.topics.length;
     const state: Station["state"] = all && i !== cur ? "done" : i === cur ? "current" : "locked";
     const href = i === cur && data.plan[0] && u.topics.some((x) => x.id === planTopic) ? planHref(cid, data.plan[0]) : course;
-    return { name: u.unit, state, prog: `${done}/${u.topics.length}`, href };
+    return { name: shortUnit(u.unit), state, prog: `${done}/${u.topics.length}`, href };
   });
 }
 

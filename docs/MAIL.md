@@ -26,7 +26,7 @@ Der Befehl zeigt Server, Verbindungsart und Absender und meldet `gesendet` oder 
 
 [Mailpit](https://github.com/axllent/mailpit) fängt alle Mails ab und zeigt sie in einem Postfach im Browser. Nichts geht nach außen.
 
-1. Mailpit starten (Windows: `mailpit.exe` aus den GitHub-Releases, oder `docker run -p 8025:8025 -p 1025:1025 axllent/mailpit`).
+1. Mailpit starten (Windows: `mailpit.exe` aus den GitHub-Releases nach `D:\testProejekt\mailpit`, Prüfsumme mit dem `digest` der Release vergleichen; oder `docker run -p 8025:8025 -p 1025:1025 axllent/mailpit`). Unter Windows erledigt `tools/start-local.ps1` Start und Einstellungen.
 2. Server so starten:
    ```
    MAIL_BACKEND=smtp SMTP_HOST=127.0.0.1 SMTP_PORT=1025 SMTP_SECURITY=none PUBLIC_URL=http://127.0.0.1:5173
@@ -34,6 +34,9 @@ Der Befehl zeigt Server, Verbindungsart und Absender und meldet `gesendet` oder 
 3. Postfach: http://127.0.0.1:8025
 
 ## Betrieb: Anbieter
+
+Entscheidung (Dezember 2026): in der Entwicklung nur Mailpit, kostenlos und lokal. Zum Start Brevo oder der Mailserver des gemieteten Servers, je nachdem, was besser zugestellt wird.
+
 
 Für eine App für Kinder in Deutschland einen Anbieter mit Verarbeitung in der EU wählen und den Auftragsverarbeitungsvertrag (Art. 28 DSGVO) abschließen. Alle unten bieten SMTP; die Werte vor der Einrichtung im Konto des Anbieters prüfen.
 

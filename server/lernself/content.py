@@ -190,8 +190,10 @@ def _question_from(q: dict[str, Any]) -> Question:
 class ContentStore:
     """Alle geladenen Pakete und KI-Lernpfade als ein Graph."""
 
-    def __init__(self, packs_dir: Path, commercial: bool) -> None:
-        self.packs_dir = Path(packs_dir)
+    def __init__(self, packs_dir: Path | str, commercial: bool) -> None:
+        # Mehrere Verzeichnisse mit os.pathsep trennen (Windows ";", sonst ":"), z. B. content/packs und editions/cn/packs
+        self.packs_dirs = [Path(x) for x in str(packs_dir).split(os.pathsep) if x.strip()]
+        self.packs_dir = self.packs_dirs[0] if self.packs_dirs else Path(packs_dir)
         self.commercial = commercial
         self.packs: dict[str, Pack] = {}
         self.blocked: list[dict[str, Any]] = []
@@ -207,10 +209,12 @@ class ContentStore:
 
     # ------------------------------------------------------------------ Laden
     def load(self) -> None:
-        if not self.packs_dir.exists():
-            log.warning("Inhaltsverzeichnis fehlt: %s", self.packs_dir)
-            return
-        dirs = sorted(p for p in self.packs_dir.iterdir() if (p / "pack.json").exists())
+        dirs = []
+        for base in self.packs_dirs:
+            if not base.exists():
+                log.warning("Inhaltsverzeichnis fehlt: %s", base)
+                continue
+            dirs += sorted(p for p in base.iterdir() if (p / "pack.json").exists())
         enabled = {x.strip() for x in os.environ.get("LERNSELF_PACKS", "").split(",") if x.strip()}
         metas = []
         for d in dirs:
