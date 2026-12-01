@@ -12,7 +12,7 @@ async function page(reducedMotion) {
 }
 
 let pg = await page(false);
-await pg.goto(`${BASE}/learn/${cid}`);
+await pg.goto(`${BASE}/learn/${cid}/me`);
 await pg.waitForFunction(() => document.documentElement.dataset.stage);
 const has3d = await pg.waitForSelector('[data-testid="backdrop3d"]', { timeout: 8000 }).then(() => true, () => false);
 check("3D-Hintergrund erscheint", has3d);
@@ -23,7 +23,7 @@ await pg.goto(`${BASE}/`);
 check("Startszene auf der Profilauswahl", await pg.waitForSelector('[data-testid="backdrop3d"]', { timeout: 8000 }).then(() => true, () => false));
 
 pg = await page(true);
-await pg.goto(`${BASE}/learn/${cid}`);
+await pg.goto(`${BASE}/learn/${cid}/me`);
 await pg.waitForFunction(() => document.documentElement.dataset.stage);
 await pg.waitForTimeout(1500);
 check("Standbild bei Bewegung reduzieren", (await pg.$('[data-testid="backdrop3d"][data-animate="0"]')) !== null);

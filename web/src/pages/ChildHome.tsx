@@ -1,11 +1,13 @@
 import { BookOpen, ChevronRight, CircleAlert, CirclePlus, Clock, Plus, RefreshCw, Route as RouteIcon, type LucideIcon } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Avatar, ChildShell, ErrorBox, Footer, Loading, SUBJECT_ICON, greeting, todayLabel, useLoad } from "../components/ui";
 import { rememberChildLang, setOverride, t, type Key, type Lang } from "../i18n";
 import { applyTheme, rememberChildTheme } from "../lib/theme";
 import { api } from "../lib/api";
 import type { Home, PathBrief, PlanItem } from "../lib/types";
+import { decide3D, readEnv } from "../lib/capability";
+import { WorldHome, listViewPreferred, setListView, worldAvailable } from "../world/WorldHome";
 
 const KIND: Record<PlanItem["kind"], { icon: LucideIcon; label: Key; tone: string }> = {
   review: { icon: RefreshCw, label: "kind.review", tone: "good" },
@@ -48,14 +50,30 @@ export function ChildHome() {
     return () => clearInterval(id);
   }, [pending, reload]);
 
+  const [list, setList] = useState(listViewPreferred);
+  const world = !!data && !list && !!data.child.theme && worldAvailable(data.child.theme.stage) && decide3D(readEnv()).use3D;
+
   return (
     <ChildShell cid={cid}>
-      <main className="page">
-        {loading && !data && <Loading />}
-        {!!error && !data && <ErrorBox error={error} onRetry={reload} />}
-        {data && <HomeBody cid={cid} data={data} />}
-      </main>
-      <Footer />
+      {world && data ? (
+        <WorldHome cid={cid} data={data} onList={() => setList(true)} />
+      ) : (
+        <>
+          <main className="page">
+            {loading && !data && <Loading />}
+            {!!error && !data && <ErrorBox error={error} onRetry={reload} />}
+            {data && (
+              <>
+                {!!data.child.theme && worldAvailable(data.child.theme.stage) && decide3D(readEnv()).use3D && (
+                  <button type="button" className="btn small" onClick={() => { setListView(false); setList(false); }}>{t("world.worldView")}</button>
+                )}
+                <HomeBody cid={cid} data={data} />
+              </>
+            )}
+          </main>
+          <Footer />
+        </>
+      )}
     </ChildShell>
   );
 }

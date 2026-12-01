@@ -7,6 +7,7 @@ import { applyTheme, childThemes, onChildThemesChange } from "./lib/theme";
 import { titleKeyFor } from "./lib/routes";
 import { SceneBackdrop } from "./components/SceneBackdrop";
 import { PARENT_SCENE, START_SCENE, sceneConfig } from "./scenes/config";
+import { onWorldActive, worldActive } from "./lib/worldActive";
 import { MetaProvider } from "./lib/meta";
 import { About, DeleteAccount, Imprint, Privacy } from "./pages/Legal";
 import { DiagnoseRun, DiagnoseStart } from "./pages/Diagnose";
@@ -102,7 +103,8 @@ function ThemeScope() {
     if (cid) return theme ? sceneConfig(theme.stage, theme.style) : null;
     return /^\/parent(\/|$)/.test(pathname) ? PARENT_SCENE : START_SCENE;
   }, [cid, theme, pathname.startsWith("/parent")]);
-  return <SceneBackdrop scene={scene} />;
+  const world = useSyncExternalStore(onWorldActive, worldActive);
+  return <SceneBackdrop scene={world ? null : scene} />;
 }
 
 export function App() {

@@ -125,7 +125,8 @@
 }
 
 /* 3D-Hintergrund (M3): liegt über der Seitenfarbe (html), unter dem Inhalt, fängt keine Eingaben ab */
-:root[data-stage] body { background: transparent; }
+:root[data-stage] body,
+body:has(.backdrop3d) { background: transparent; }
 .backdrop3d {
   position: fixed;
   inset: 0;
