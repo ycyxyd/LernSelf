@@ -2,6 +2,8 @@
 
 Backends: "outbox" (Speicher, für Tests), "file" (je Mail eine Textdatei, für Browsertests und lokale Entwicklung),
 "log" (nur ins Log), "smtp".
+SMTP-Sicherheit: "starttls" (Port 587, Standard), "ssl" (Port 465, TLS von Anfang an), "none" (nur für Mailpit auf localhost).
+Einrichtung und Anbieter: docs/MAIL.md.
 Vorlagen: Jinja2 mit Autoescape, je Art und Sprache (de, en, zh).
 """
 from __future__ import annotations
@@ -12,7 +14,7 @@ import ssl
 import time
 from dataclasses import dataclass, field
 from email.message import EmailMessage
-from email.utils import formataddr, make_msgid
+from email.utils import formataddr, formatdate, make_msgid
 from typing import Any
 
 from jinja2 import Environment
@@ -78,6 +80,7 @@ class Mailer:
     user: str = ""
     password: str = ""
     starttls: bool = True
+    security: str = ""          # "starttls", "ssl" oder "none"; leer = aus starttls bzw. Port ableiten
     file_dir: str = ""
     outbox: list[Mail] = field(default_factory=list)
 
@@ -110,9 +113,23 @@ class Mailer:
         msg["Message-ID"] = make_msgid()
         msg.set_content(mail.text)
         msg.add_alternative(mail.html, subtype="html")
-        with smtplib.SMTP(self.host, self.port, timeout=15) as s:
-            if self.starttls:
-                s.starttls(context=ssl.create_default_context())
+        msg["Date"] = formatdate(localtime=False)
+        mode = smtp_security(self.security, self.port, self.starttls)
+        ctx = ssl.create_default_context()
+        conn = smtplib.SMTP_SSL(self.host, self.port, timeout=15, context=ctx) if mode == "ssl" else smtplib.SMTP(self.host, self.port, timeout=15)
+        with conn as s:
+            if mode == "starttls":
+                s.starttls(context=ctx)
             if self.user:
                 s.login(self.user, self.password)
             s.send_message(msg)
+
+
+def smtp_security(security: str, port: int, starttls: bool = True) -> str:
+    """Verbindungsart. Ausdrücklich gesetzt gilt; sonst Port 465 = ssl, sonst starttls (oder none, wenn abgeschaltet)."""
+    s = (security or "").strip().lower()
+    if s in ("starttls", "ssl", "none"):
+        return s
+    if port == 465:
+        return "ssl"
+    return "starttls" if starttls else "none"

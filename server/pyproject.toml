@@ -18,7 +18,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "aiosmtpd>=1.4"]
 
 [project.scripts]
 lernself = "lernself.__main__:main"

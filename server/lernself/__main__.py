@@ -114,8 +114,32 @@ def stripe_promo(argv: list[str]) -> None:
         sys.exit(str(e))
 
 
+def mail_test(argv: list[str]) -> None:
+    """lernself mail-test <adresse> [de|en|zh]: schickt eine Testmail mit den Einstellungen aus der Umgebung."""
+    import sys
+
+    from .config import Settings
+    from .mailer import Mailer, smtp_security
+
+    if not argv or "@" not in argv[0]:
+        sys.exit("Aufruf: python -m lernself mail-test <adresse> [de|en|zh]")
+    cfg = Settings()
+    m = Mailer(backend=cfg.mail_backend, sender=cfg.mail_from, host=cfg.smtp_host, port=cfg.smtp_port,
+               user=cfg.smtp_user, password=cfg.smtp_password, security=cfg.smtp_security, file_dir=cfg.mail_file_dir)
+    print(f"Backend {m.backend}, Server {m.host}:{m.port} ({smtp_security(m.security, m.port, m.starttls)}), Absender {m.sender}")
+    link = (cfg.public_url or "http://localhost:5173").rstrip("/") + "/verify-email?token=test"
+    ok = m.send("verify", argv[0], argv[1] if len(argv) > 1 else "de", link=link)
+    print("gesendet" if ok else "fehlgeschlagen, Details im Log oben")
+    if not ok:
+        sys.exit(1)
+
+
 def main() -> None:
     import sys
+
+    if sys.argv[1:2] == ["mail-test"]:
+        logging.basicConfig(level=logging.INFO)
+        return mail_test(sys.argv[2:])
 
     if sys.argv[1:2] == ["review-account"]:
         return review_account(sys.argv[2:])

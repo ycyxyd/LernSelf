@@ -223,7 +223,7 @@ def create_app(cfg: Optional[Settings] = None, tutor: Optional[TutorService] = N
                mailer: Optional[Mailer] = None, google: Optional[GoogleLogin] = None) -> FastAPI:
     cfg = cfg or Settings()
     mailer = mailer or Mailer(backend=cfg.mail_backend, sender=cfg.mail_from, host=cfg.smtp_host, port=cfg.smtp_port,
-                              user=cfg.smtp_user, password=cfg.smtp_password, file_dir=cfg.mail_file_dir)
+                              user=cfg.smtp_user, password=cfg.smtp_password, security=cfg.smtp_security, file_dir=cfg.mail_file_dir)
     if google is None and cfg.google_client_id and cfg.google_client_secret:
         google = GoogleLogin(cfg.google_client_id, cfg.google_client_secret)
     content = ContentStore(cfg.packs_dir, cfg.commercial)

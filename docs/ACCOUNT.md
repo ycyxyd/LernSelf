@@ -27,7 +27,7 @@ Umsetzung von Abschnitt 10.1 und 10.2 der Release-Checkliste.
 ## Einrichtung E-Mail
 
 1. Domain beim Dienst verifizieren, SPF, DKIM und DMARC setzen.
-2. `MAIL_BACKEND=smtp`, `SMTP_*` und `MAIL_FROM` in `deploy/.env`.
+2. `MAIL_BACKEND=smtp`, `SMTP_*` und `MAIL_FROM` in `deploy/.env`. Anbieter, DNS (SPF, DKIM, DMARC), Mailpit und Testbefehl: [MAIL.md](MAIL.md).
 3. Testlauf: Registrieren, Mail kommt an, Link bestätigt.
 
 ## Tests

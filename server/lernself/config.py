@@ -79,6 +79,7 @@ class Settings:
     smtp_port: int = field(default_factory=lambda: int(os.environ.get("SMTP_PORT", "587")))
     smtp_user: str = field(default_factory=lambda: os.environ.get("SMTP_USER", ""))
     smtp_password: str = field(default_factory=lambda: os.environ.get("SMTP_PASSWORD", ""))
+    smtp_security: str = field(default_factory=lambda: os.environ.get("SMTP_SECURITY", ""))
     google_client_id: str = field(default_factory=lambda: os.environ.get("GOOGLE_CLIENT_ID", ""))
     google_client_secret: str = field(default_factory=lambda: os.environ.get("GOOGLE_CLIENT_SECRET", ""))
     revenuecat_webhook_auth: str = field(default_factory=lambda: os.environ.get("REVENUECAT_WEBHOOK_AUTH", ""))

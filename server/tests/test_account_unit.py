@@ -82,3 +82,46 @@ def test_file_backend_writes_one_text_file_per_mail(tmp_path):
     assert len(files) == 1
     body = files[0].read_text()
     assert "To: a@b.de" in body and "https://x/t?token=abc" in body
+
+
+def test_smtp_security_modes():
+    assert ML.smtp_security("", 587) == "starttls"
+    assert ML.smtp_security("", 465) == "ssl"
+    assert ML.smtp_security("none", 1025) == "none"
+    assert ML.smtp_security("SSL", 2525) == "ssl"
+    assert ML.smtp_security("", 1025, starttls=False) == "none"
+    assert ML.smtp_security("quatsch", 587) == "starttls"
+
+
+def test_smtp_ssl_uses_implicit_tls(monkeypatch):
+    sent = {}
+
+    class FakeSSL:
+        def __init__(self, host, port, timeout=0, context=None): sent["ssl"] = (host, port)
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def starttls(self, context=None): sent["starttls"] = True
+        def login(self, u, p): sent["login"] = (u, p)
+        def send_message(self, msg): sent["msg"] = msg
+
+    monkeypatch.setattr(smtplib, "SMTP_SSL", FakeSSL)
+    m = ML.Mailer(backend="smtp", host="smtp.test", port=465, user="u", password="p")
+    assert m.send("verify", "x@y.de", "de", link="L") is True
+    assert sent["ssl"] == ("smtp.test", 465) and "starttls" not in sent and sent["msg"]["Date"]
+
+
+def test_smtp_none_skips_tls_and_login_without_user(monkeypatch):
+    sent = {}
+
+    class Fake:
+        def __init__(self, host, port, timeout=0): sent["hp"] = (host, port)
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def starttls(self, context=None): sent["tls"] = True
+        def login(self, u, p): sent["login"] = True
+        def send_message(self, msg): sent["msg"] = msg
+
+    monkeypatch.setattr(smtplib, "SMTP", Fake)
+    m = ML.Mailer(backend="smtp", host="127.0.0.1", port=1025, security="none")
+    assert m.send("reset", "a@b.de", "zh", link="L") is True
+    assert "tls" not in sent and "login" not in sent and sent["hp"] == ("127.0.0.1", 1025)

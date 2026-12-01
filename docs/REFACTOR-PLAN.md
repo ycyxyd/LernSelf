@@ -108,4 +108,6 @@ Vorgehen, Module und Teststufen: [V-MODELL.md](V-MODELL.md). Stand:
 | M3 3D-Szenen, Figuren, Belohnungsanzeige | fertig (3D-Hintergrund lazy, Fallback, Reduced Motion; Figuren als SVG) |
 | M4 Seiten und Navigation | fertig (Routentabelle getestet, Direktlinks, Neuladen, Zurück, 404, öffentliche Seiten) |
 | M5 Konto | fertig (E-Mail-Bestätigung, Passwort zurücksetzen, Google-Anmeldung; siehe docs/ACCOUNT.md) |
+| M3b Lernwelt 3D | fertig: Startseite des Kindes je Stufe als 3D-Welt nach den Entwürfen (Lerninsel, Expedition, Wissensnetz) mit echten Daten, Listenansicht als Ausweg, Systemtest `e2e/world.mjs` |
+| M5b Mailversand | fertig: SMTP mit starttls/ssl/none, `mail-test`, Integrationstest mit echtem SMTP-Server, Anbieter und DNS in docs/MAIL.md |
 | M6 Abo und Zahlung | fertig (Stripe-Webhook mit Schonfrist, Portal, Rabattcodes über Stripe, RevenueCat-Endpunkt; App-SDK offen, siehe docs/MEMBERSHIP.md) |
