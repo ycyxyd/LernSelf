@@ -7,6 +7,7 @@ import { greeting, todayLabel } from "../components/ui";
 import { t, useLang, type Key, type Lang } from "../i18n";
 import type { NetNode, NodeStatus, PlanStone, Stage2IO, Stage3IO, Station, WorldHandle, WorldIO } from "./types";
 import { setWorldActive } from "../lib/worldActive";
+import { Glass, SegmentedControl } from "../ui";
 import "./world.css";
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -228,7 +229,7 @@ function World({ cid, data, onList, lang }: { cid: string; data: Home; onList: (
 
   return (
     <div className={`world s${stage}`} ref={refs.root} data-stage={stage} data-style={style}>
-      <canvas ref={refs.canvas} className="world-canvas" data-testid="world-canvas"
+      <canvas ref={refs.canvas} className="world-canvas" data-testid="world-canvas" data-glisse-backdrop=""
         aria-label={t(stage === 1 ? "world.canvas" : stage === 2 ? "world.s2.canvas" : "world.s3.canvas")} />
       <div className="labels" ref={refs.labels} />
 
@@ -289,12 +290,22 @@ function World({ cid, data, onList, lang }: { cid: string; data: Home; onList: (
             {stage === 3 ? <><small ref={refs.toastText as React.RefObject<HTMLElement>} /><b ref={refs.toastTitle as React.RefObject<HTMLElement>} /></> : <><h2 ref={refs.toastTitle} /><p ref={refs.toastText} /></>}
           </div>
           <div className="dock">
-            <div className="coach glass" ref={refs.coach} role="status" aria-live="polite">
-              {stage === 2 ? <Teacher /> : <div className="orb" aria-hidden="true" />}
-              <div><small ref={refs.coachHead} /><p ref={refs.coachText} /></div>
-            </div>
+            {stage === 2 ? (
+              <Glass className="coach lg" ref={refs.coach} role="status" aria-live="polite" data-testid="coach-glass">
+                <Teacher />
+                <div><small ref={refs.coachHead} /><p ref={refs.coachText} /></div>
+              </Glass>
+            ) : (
+              <div className="coach glass" ref={refs.coach} role="status" aria-live="polite">
+                <div className="orb" aria-hidden="true" />
+                <div><small ref={refs.coachHead} /><p ref={refs.coachText} /></div>
+              </div>
+            )}
             <div className={stage === 2 ? "side" : "panel glass"}>
-              {stage === 2 ? <div className="glass styles-wrap">{styleSwitch}</div> : styleSwitch}
+              {stage === 2 ? (
+                <SegmentedControl size="lg" aria-label={t("style.title")} value={style} onValueChange={choose}
+                  items={styles.map((k) => ({ value: k, label: t(`style.${k}` as Key) }))} />
+              ) : styleSwitch}
               {stage === 3 && sel && (
                 <>
                   <div className="top"><h2>{sel.name}</h2><span className={`chip ${sel.status}`}>{t(`world.s3.${sel.status}` as Key)}</span></div>

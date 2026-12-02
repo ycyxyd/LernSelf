@@ -16,7 +16,7 @@ for (const [grade, stage, next] of [[2, 1, "meer"], [5, 2, "sterne"], [8, 3, "he
   await pg.waitForTimeout(1500);
   check(`Stufe ${stage}: kein zweiter 3D-Hintergrund`, (await pg.$('[data-testid="backdrop3d"]')) === null);
   check(`Stufe ${stage}: Figur spricht`, ((await pg.textContent(stage === 1 ? ".world .bubble" : ".world .coach p")) || "").length > 5);
-  await pg.click(`.world .styles button:has-text("${{ meer: "Meer", sterne: "Sternenreise", hell: "Hell" }[next]}")`);
+  await pg.locator(".world").getByText({ meer: "Meer", sterne: "Sternenreise", hell: "Hell" }[next], { exact: true }).first().click();
   await pg.waitForTimeout(800);
   const me = await j("GET", `/api/children/${cid}/home`, null, { Authorization: `Bearer ${fam}` });
   check(`Stufe ${stage}: Stil gespeichert`, me.child.theme?.style === next);

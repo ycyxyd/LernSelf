@@ -192,3 +192,7 @@
   .world .dock { padding-bottom: 18px !important; }
 }
 @media (prefers-reduced-motion: reduce) { .world .coach.pop, .world .toast.show, .world.s3 .orb { animation: none; } }
+
+/* M7.1 Liquid Glass (Glisse) in der Expedition: Form über border-radius, Farbe über --lg-* */
+.world.s2 { --lg-fill: var(--gold); --lg-foreground: #fff; --lg-glass: rgb(16 24 58 / 0.35); }
+.world.s2 .coach.lg { border-radius: 22px; }

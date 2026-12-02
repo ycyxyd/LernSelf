@@ -8,6 +8,8 @@ import { titleKeyFor } from "./lib/routes";
 import { SceneBackdrop } from "./components/SceneBackdrop";
 import { PARENT_SCENE, START_SCENE, sceneConfig } from "./scenes/config";
 import { onWorldActive, worldActive } from "./lib/worldActive";
+import { applyRefraction, FpsProbe, refractionOn } from "./ui";
+import { readEnv } from "./lib/capability";
 import { MetaProvider } from "./lib/meta";
 import { About, DeleteAccount, Imprint, Privacy } from "./pages/Legal";
 import { DiagnoseRun, DiagnoseStart } from "./pages/Diagnose";
@@ -107,9 +109,12 @@ function ThemeScope() {
   return <SceneBackdrop scene={world ? null : scene} />;
 }
 
+applyRefraction(refractionOn(readEnv(), typeof location !== "undefined" ? location.search : ""));
+
 export function App() {
   return (
     <MetaProvider>
+      <FpsProbe />
       <BrowserRouter>
         <ScrollTop />
         <LangScope />
