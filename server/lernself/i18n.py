@@ -117,13 +117,15 @@ SUBJECTS: dict[str, dict[str, str]] = {
     "computer": {"de": "Informatik", "en": "Computer science", "zh": "信息技术"},
     "politics": {"de": "Politik", "en": "Politics", "zh": "政治"},
     "chinese": {"de": "Chinesisch", "en": "Chinese", "zh": "语文"},
+    "morality": {"de": "Moral und Recht", "en": "Morality and law", "zh": "道德与法治"},
+    "science": {"de": "Naturwissenschaften", "en": "Science", "zh": "科学"},
     "other": {"de": "Sonstiges", "en": "Other", "zh": "其他"},
 }
 # Fächer, für die man KI-Lernpfade anlegen kann (deutsches Schulsystem)
 PATH_SUBJECTS = ["math", "german", "english", "sachunterricht", "biology", "physics", "chemistry",
                  "history", "geography", "french", "latin", "computer", "politics", "other"]
-SUBJECT_ORDER = ["math", "german", "english", "chinese", "sachunterricht", "physics", "chemistry",
-                 "biology", "history", "geography", "french", "latin", "computer", "politics", "other"]
+SUBJECT_ORDER = ["math", "german", "english", "chinese", "sachunterricht", "science", "physics", "chemistry",
+                 "biology", "history", "geography", "morality", "french", "latin", "computer", "politics", "other"]
 
 STATES: dict[str, dict[str, str]] = {
     "BW": {"de": "Baden-Württemberg", "en": "Baden-Württemberg", "zh": "巴登-符腾堡"},

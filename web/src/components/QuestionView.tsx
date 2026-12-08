@@ -96,7 +96,7 @@ export function QuestionView({ cid, question, checked, busy, onSubmit, allowSkip
 
       {question.type === "choice" && (
         <div className="stack">
-          <div className="choices" role="radiogroup" aria-label={t("q.options")}>
+          <div className={`choices${question.choices?.some((c) => c.figure) ? " with-figures" : ""}`} role="radiogroup" aria-label={t("q.options")}>
             {(question.choices ?? []).map((c) => {
               const isAnswer = done && checked?.reveal.answer.toUpperCase() === c.key.toUpperCase();
               const isWrongPick = done && choice === c.key && !isAnswer;
@@ -111,7 +111,8 @@ export function QuestionView({ cid, question, checked, busy, onSubmit, allowSkip
                   onClick={() => setChoice(c.key)}
                 >
                   <span className="key">{c.key}</span>
-                  <span>{c.text}</span>
+                  {c.figure && <Figure svg={c.figure} label={question.hideChoiceText ? `${t("q.option")} ${c.key}` : c.text} />}
+                  {!(question.hideChoiceText && c.figure) && <span>{c.text}</span>}
                 </button>
               );
             })}

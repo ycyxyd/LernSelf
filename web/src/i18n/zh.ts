@@ -702,4 +702,5 @@ export const zh: Record<keyof typeof de, string> = {
   "world.s3.streak": "天连续",
   "world.s3.today": "今天",
   "world.s3.canvas": "知识网络：每个点是一个知识点，连线表示先后顺序。拖动旋转，点按查看详情。",
+  "q.option": "选项",
 };

@@ -702,4 +702,5 @@ export const en: Record<keyof typeof de, string> = {
   "world.s3.streak": "day streak",
   "world.s3.today": "today",
   "world.s3.canvas": "Knowledge network: each point is a topic, lines show the order. Drag to rotate, tap for details.",
+  "q.option": "Option",
 };

@@ -1991,3 +1991,9 @@ textarea.input { min-height: 88px; padding-block: 12px; resize: vertical; line-h
 
 /* Drei Schaltflächen nebeneinander: lange Beschriftungen umbrechen statt überlaufen */
 .btn-row.wrap .btn { white-space: normal; line-height: 1.2; padding: 6px 8px; text-align: center; }
+
+/* Auswahl mit Bildern (cn-math-taxonomy: z. B. „Welcher Körper ist ein Quader?“) */
+.choices.with-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.choices.with-figures .choice { flex-direction: column; align-items: center; gap: 6px; }
+.choices.with-figures .choice .figure { width: 100%; max-width: 180px; }
+.choices.with-figures .choice .figure svg { width: 100%; height: auto; }

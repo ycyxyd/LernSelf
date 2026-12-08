@@ -1,7 +1,7 @@
 {
   "id": "cn-taxonomy",
   "name": "中小学知识图谱（人教版对齐）",
-  "version": "ddea0bfd0dbe",
+  "version": "3ddb72aac13d",
   "subjects": [
     {
       "id": "math",
@@ -18,6 +18,34 @@
     {
       "id": "physics",
       "name": "物理"
+    },
+    {
+      "id": "morality",
+      "name": "道德与法治"
+    },
+    {
+      "id": "science",
+      "name": "科学"
+    },
+    {
+      "id": "history",
+      "name": "历史"
+    },
+    {
+      "id": "biology",
+      "name": "生物"
+    },
+    {
+      "id": "geography",
+      "name": "地理"
+    },
+    {
+      "id": "politics",
+      "name": "思想政治"
+    },
+    {
+      "id": "chemistry",
+      "name": "化学"
     }
   ],
   "license": {
@@ -27,12 +55,13 @@
     "commercial_grant": null,
     "attribution": "知识图谱与题库来自 xiaoyang111222/cn-math-taxonomy（CC BY-NC 4.0），已转换为 LernSelf 内容包格式。AI 生成初稿，未经教师审核。",
     "source": "https://github.com/xiaoyang111222/cn-math-taxonomy",
-    "source_commit": "ddea0bfd0dbe7bf728e9ea1a6baf866fe5f736f9"
+    "source_commit": "3ddb72aac13d0a4b84d3ad215616835f479fde32"
   },
   "review_status": "ai-draft",
   "counts": {
-    "topics": 2222,
-    "edges": 3453,
-    "questions": 9035
-  }
+    "topics": 4234,
+    "edges": 6671,
+    "questions": 17104
+  },
+  "skipped": {}
 }

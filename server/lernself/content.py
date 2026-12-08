@@ -71,6 +71,9 @@ class Topic:
     order: int
     owner: str = ""          # Kind-ID bei KI-Lernpfaden, sonst leer (für alle sichtbar)
     path_id: str = ""
+    diagnostic: dict[str, Any] | None = None   # Diagnosefrage aus cn-math-taxonomy (Frage, Antwort)
+    standards: list[str] = field(default_factory=list)
+    links: list[dict[str, str]] = field(default_factory=list)   # Querbezüge zu anderen Themen mit Begründung
 
     @property
     def name(self) -> str:
@@ -101,6 +104,7 @@ class Topic:
             "name": self.name, "grade": self.grade, "gradeLabel": grade_label(self.grade), "term": self.term,
             "unit": self.unit, "domain": self.domain, "kind": self.kind,
             "summary": self.summary, "goals": self.goals, "path": self.path_id or None,
+            "standards": self.standards, "links": self.links,
         }
 
 
@@ -118,6 +122,7 @@ class Question:
     unordered: bool = False
     percent: bool = False
     figure: str = ""
+    hide_choice_text: bool = False   # Auswahl nur über Bilder (Text würde die Lösung verraten)
 
     @property
     def prompt(self) -> str:
@@ -133,7 +138,13 @@ class Question:
 
     @property
     def choices(self) -> list[dict[str, str]]:
-        return [{"key": c["key"], "text": str(loc(c.get("text", "")))} for c in self.choices_]
+        out = []
+        for c in self.choices_:
+            item = {"key": c["key"], "text": str(loc(c.get("text", "")))}
+            if c.get("figure"):
+                item["figure"] = c["figure"]
+            out.append(item)
+        return out
 
     @property
     def accept(self) -> list[str]:
@@ -150,6 +161,8 @@ class Question:
             out["choices"] = self.choices
         if self.figure:
             out["figure"] = self.figure
+        if self.hide_choice_text:
+            out["hideChoiceText"] = True
         if self.percent:
             out["percent"] = True
         return out
@@ -175,6 +188,8 @@ def _topic_from(raw: dict[str, Any], pack: str, order: int, owner: str = "", pat
         grade=int(raw.get("grade") or 0), term=str(raw.get("term", "")), unit_=raw.get("unit", ""),
         domain_=raw.get("domain", ""), kind=raw.get("kind", ""), summary_=raw.get("summary", ""),
         goals_=raw.get("goals", []), order=order, owner=owner, path_id=path_id,
+        diagnostic=raw.get("diagnostic"), standards=list(raw.get("standards", [])),
+        links=[{"id": x["id"], "reason": str(x.get("reason", ""))} for x in raw.get("links", []) if x.get("id")],
     )
 
 
@@ -184,6 +199,7 @@ def _question_from(q: dict[str, Any]) -> Question:
         prompt_=q.get("prompt", ""), answer_=q.get("answer", ""), explanation_=q.get("explanation", ""),
         choices_=list(q.get("choices", [])), accept_=q.get("accept", []),
         unordered=bool(q.get("unordered")), percent=bool(q.get("percent")), figure=q.get("figure", ""),
+        hide_choice_text=bool(q.get("hideChoiceText")),
     )
 
 

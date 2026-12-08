@@ -719,4 +719,5 @@ export const de = {
   "world.s3.streak": "Tage Serie",
   "world.s3.today": "heute",
   "world.s3.canvas": "Wissensnetz: jeder Punkt ist ein Thema, Linien zeigen die Reihenfolge. Ziehen zum Drehen, antippen für Details.",
+  "q.option": "Antwort",
 };

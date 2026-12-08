@@ -18,15 +18,20 @@ import subprocess
 import sys
 from pathlib import Path
 
-SUBJECT_BY_PREFIX = {"cnm": "math", "cne": "english", "cnc": "chinese", "cnp": "physics"}
-SUBJECT_NAMES = {"math": "数学", "english": "英语", "chinese": "语文", "physics": "物理"}
+SUBJECT_BY_PREFIX = {"cnm": "math", "cne": "english", "cnc": "chinese", "cnp": "physics", "cnd": "morality",
+                     "cns": "science", "cnh": "history", "cnb": "biology", "cng": "geography", "cnz": "politics",
+                     "cnk": "chemistry"}
+SUBJECT_NAMES = {"math": "数学", "english": "英语", "chinese": "语文", "physics": "物理", "morality": "道德与法治",
+                 "science": "科学", "history": "历史", "biology": "生物", "geography": "地理", "politics": "思想政治",
+                 "chemistry": "化学"}
 LEVELS = {"basic": 1, "standard": 2, "advanced": 3}
 
 
-def subject_of(topic: dict) -> str:
+def subject_of(topic: dict) -> str | None:
+    """Fach aus dem Feld subject oder dem ID-Präfix. Unbekannt: None (wird übersprungen, nie still Mathe)."""
     if topic.get("subject") in SUBJECT_NAMES:
         return topic["subject"]
-    return SUBJECT_BY_PREFIX.get(str(topic["id"]).split("_")[0], "math")
+    return SUBJECT_BY_PREFIX.get(str(topic["id"]).split("_")[0])
 
 
 def git_commit(repo: Path) -> str:
@@ -43,13 +48,19 @@ def convert(src: Path, out: Path, commercial_license: Path | None) -> dict:
 
     topics = []
     known = set()
+    skipped: dict[str, int] = {}
     for order, t in enumerate(topics_raw):
         if t.get("external"):
             continue
+        subj = subject_of(t)
+        if subj is None:
+            key = str(t.get("subject") or t["id"].split("_")[0])
+            skipped[key] = skipped.get(key, 0) + 1
+            continue
         known.add(t["id"])
-        topics.append({
+        item = {
             "id": t["id"],
-            "subject": subject_of(t),
+            "subject": subj,
             "name": t["name"],
             "grade": t.get("grade"),
             "term": t.get("semester") or "",
@@ -59,7 +70,17 @@ def convert(src: Path, out: Path, commercial_license: Path | None) -> dict:
             "summary": t.get("description") or "",
             "goals": list(t.get("mastery_criteria") or []),
             "order": order,
-        })
+        }
+        dq = t.get("diagnostic_question") or {}
+        if dq.get("question"):
+            item["diagnostic"] = {"question": dq["question"], "answer": str(dq.get("answer", ""))}
+        if t.get("standards"):
+            item["standards"] = [s["id"] for s in t["standards"] if s.get("id")]
+        if t.get("mathLinks"):
+            item["links"] = [{"id": x["id"], "reason": x.get("reason", "")} for x in t["mathLinks"] if x.get("id")]
+        if t.get("lesson"):
+            item["lesson"] = t["lesson"]
+        topics.append(item)
 
     edges = []
     seen = set()
@@ -84,7 +105,10 @@ def convert(src: Path, out: Path, commercial_license: Path | None) -> dict:
             "explanation": q.get("explanation", ""),
         }
         if q.get("choices"):
-            item["choices"] = [{"key": c["key"], "text": c["text"]} for c in q["choices"]]
+            item["choices"] = [{"key": c["key"], "text": c["text"], **({"figure": c["figure"]} if c.get("figure") else {})}
+                               for c in q["choices"]]
+        if q.get("hideChoiceText"):
+            item["hideChoiceText"] = True
         for key in ("accept",):
             if q.get(key):
                 item[key] = list(q[key])
@@ -115,6 +139,7 @@ def convert(src: Path, out: Path, commercial_license: Path | None) -> dict:
         },
         "review_status": "ai-draft",
         "counts": {"topics": len(topics), "edges": len(edges), "questions": len(questions)},
+        "skipped": skipped,
     }
 
     out.mkdir(parents=True, exist_ok=True)
@@ -139,6 +164,8 @@ def main() -> int:
     pack = convert(args.source, args.out, args.commercial_license)
     print(json.dumps(pack["counts"], ensure_ascii=False), "->", args.out)
     print("commercial =", pack["license"]["commercial"])
+    if pack["skipped"]:
+        print("übersprungen (unbekanntes Fach):", pack["skipped"], file=sys.stderr)
     return 0
 
 

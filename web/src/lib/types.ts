@@ -231,6 +231,7 @@ export interface TopicDetail {
 export interface Choice {
   key: string;
   text: string;
+  figure?: string;
 }
 
 export interface Question {
@@ -241,6 +242,7 @@ export interface Question {
   prompt: string;
   choices?: Choice[];
   figure?: string;
+  hideChoiceText?: boolean;
   percent?: boolean;
 }
 
