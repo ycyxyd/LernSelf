@@ -28,3 +28,12 @@ release/
 
 # Graphify keeps reusable AST cache beside generated reports; cache is not source.
 graphify-out/cache/
+
+# Lokale Laufzeit (tools/start-local.ps1), Datenbank-Sicherungen, Werkzeug-Caches
+/server.log
+/server.err.log
+/web.log
+/web.err.log
+server/data-*/
+.codex/
+graphify-out/
