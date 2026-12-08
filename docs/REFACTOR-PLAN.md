@@ -111,3 +111,4 @@ Vorgehen, Module und Teststufen: [V-MODELL.md](V-MODELL.md). Stand:
 | M3b Lernwelt 3D | fertig: Startseite des Kindes je Stufe als 3D-Welt nach den Entwürfen (Lerninsel, Expedition, Wissensnetz) mit echten Daten, Listenansicht als Ausweg, Systemtest `e2e/world.mjs` |
 | M5b Mailversand | fertig: SMTP mit starttls/ssl/none, `mail-test`, Integrationstest mit echtem SMTP-Server, Anbieter und DNS in docs/MAIL.md |
 | M6 Abo und Zahlung | fertig (Stripe-Webhook mit Schonfrist, Portal, Rabattcodes über Stripe, RevenueCat-Endpunkt; App-SDK offen, siehe docs/MEMBERSHIP.md) |
+| M7 Liquid Glass (Glisse) | M7.1 fertig: glisse 1.0.2 fest, Hülle `web/src/ui`, Messung auf RTX 2070 Max-Q: Brechung 54 bis 56 fps, Milchglas 60 fps, daher Brechung an (schwache Geräte nur Milchglas). M7.2 fertig: Glasfarben je Stufe und Stil (`ui/glassTheme.ts`), 3D-Hintergrund als Glas-Hintergrund markiert. Weiter: M7.3 Rahmen (Sidebar, TabBar, Toolbar) |

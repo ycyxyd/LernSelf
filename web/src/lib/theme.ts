@@ -1,3 +1,4 @@
+import { applyGlassTheme, glassTheme } from "../ui/glassTheme";
 // Altersstufen und Stile der Oberfläche. Gleiche Regeln wie server/lernself/themes.py (dort getestet).
 import { load, save } from "./storage";
 
@@ -36,6 +37,7 @@ export function themeFor(grade: number, chosen?: string | null): ThemeInfo {
 
 /** Stufe und Stil als Attribute am Wurzelelement; die Farben und Formen kommen aus themes.css. */
 export function applyTheme(t: Pick<ThemeInfo, "stage" | "style"> | null, root: HTMLElement = document.documentElement): void {
+  applyGlassTheme(glassTheme(t?.stage, t?.style), root);
   if (!t) {
     delete root.dataset.stage;
     delete root.dataset.style;

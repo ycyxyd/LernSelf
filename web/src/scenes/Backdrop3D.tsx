@@ -113,5 +113,5 @@ export default function Backdrop3D({ config, animate = true }: { config: SceneCo
     };
   }, [config, animate]);
 
-  return <canvas ref={ref} className="backdrop3d" aria-hidden="true" data-testid="backdrop3d" data-animate={animate ? "1" : "0"} style={config.alpha !== undefined ? { opacity: config.alpha } : undefined} />;
+  return <canvas ref={ref} className="backdrop3d" aria-hidden="true" data-testid="backdrop3d" data-glisse-backdrop="" data-animate={animate ? "1" : "0"} style={config.alpha !== undefined ? { opacity: config.alpha } : undefined} />;
 }

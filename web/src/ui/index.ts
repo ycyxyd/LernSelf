@@ -5,3 +5,4 @@
 export { Button, Dialog, Glass, Input, Menu, Modal, Progress, ScrollArea, SearchField, SegmentedControl, Select, Sheet, Spinner, Stepper, Switch, TabBar, Toolbar, ToolbarTitle } from "glisse";
 export { applyRefraction, refractionOn } from "./refraction";
 export { FpsProbe } from "./FpsProbe";
+export { applyGlassTheme, glassTheme, NEUTRAL } from "./glassTheme";
